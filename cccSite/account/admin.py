@@ -30,6 +30,12 @@ class AccountCreationAdminForm(forms.ModelForm):
             self.add_error("new_password", "Enter a password.")
         elif password != cleaned_data.get("confirm_password"):
             self.add_error("confirm_password", "The passwords do not match.")
+        if (
+            "status" in self.changed_data
+            and cleaned_data.get("status") == "accepted"
+            and not self.instance.email_verified
+        ):
+            self.add_error("status", "The email address must be verified before approval.")
         return cleaned_data
 
 
@@ -40,7 +46,7 @@ class AccountCreationAdmin(admin.ModelAdmin):
     list_filter = ('status', 'created')
     search_fields = ('email', 'username', 'displayname')
     ordering = ('created',)  # Oldest to newest
-    readonly_fields = ('created', 'email_verified', 'member', 'status')
+    readonly_fields = ('created', 'email_verified', 'member')
     actions = ['accept_requests', 'reject_requests']
 
     fieldsets = (
@@ -63,16 +69,29 @@ class AccountCreationAdmin(admin.ModelAdmin):
         password = form.cleaned_data["new_password"]
         if password:
             obj.set_password(password)
-        if change:
-            update_fields = [
-                field for field in form.changed_data
-                if field not in ("new_password", "confirm_password")
-            ]
-            if password:
-                update_fields.append("password")
-            obj.save(update_fields=update_fields)
-        else:
+        if not change:
             super().save_model(request, obj, form, change)
+            return
+
+        update_fields = [
+            field for field in form.changed_data
+            if field not in ("new_password", "confirm_password")
+        ]
+        if password:
+            update_fields.append("password")
+
+        should_approve = obj.status == "accepted" and "status" in update_fields
+        if should_approve:
+            update_fields.remove("status")
+        obj.save(update_fields=update_fields)
+
+        if should_approve and not approve_signup(obj, from_status=form.initial["status"]):
+            obj.refresh_from_db(fields=("status", "member"))
+            self.message_user(
+                request,
+                "Could not approve the request. Check that its email is verified and available.",
+                messages.WARNING,
+            )
 
     def accept_requests(self, request, queryset):
         pending = list(queryset.filter(status="pending"))

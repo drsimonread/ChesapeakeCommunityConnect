@@ -28,6 +28,7 @@ from django.contrib.auth import login
 from django.contrib.auth.models import User
 from PIL import Image
 from .models import Member, GLogIn, AccountCreation
+from .services import approve_signup
 
 logger = logging.getLogger(__name__)
 
@@ -204,8 +205,10 @@ def signin_form(request):
             # Spend comparable time checking credentials for unknown users.
             AccountCreation().set_password(password)
         elif account.check_password(password):
+            if account.member_id is None:
+                approve_signup(account, from_status="accepted")
             member = account.member
-            if member is None or not account.email_verified:
+            if member is None:
                 return render(request, "account/signin_form.html", {
                     "error": "This account is not ready to sign in. Contact an administrator for help.",
                     "next_url": next_url,

@@ -2,6 +2,7 @@ import re
 from unittest.mock import patch
 from urllib.parse import urlsplit
 
+from django.contrib.auth import get_user_model
 from django.contrib.auth.hashers import identify_hasher, make_password
 from django.core import mail
 from django.db import IntegrityError, transaction
@@ -465,6 +466,22 @@ class SignupPasswordTest(TestCase):
         self.assertIsNone(account.member)
         self.assertFalse(approve_signup(account))
 
+        admin_client = Client()
+        admin_client.force_login(get_user_model().objects.create_superuser(username="reviewer"))
+        approval_url = reverse("admin:account_accountcreation_change", args=[account.pk])
+        approval_data = {
+            "email": account.email,
+            "username": account.username,
+            "displayname": account.displayname,
+            "status": "accepted",
+            "_save": "Save",
+        }
+        response = admin_client.post(approval_url, approval_data)
+        self.assertContains(response, "The email address must be verified before approval.")
+        account.refresh_from_db()
+        self.assertEqual(account.status, "pending")
+        self.assertIsNone(account.member_id)
+
         signin_response = self.client.post(reverse("account:signin_form"), {
             "username": account.username,
             "password": "verified-password",
@@ -477,7 +494,8 @@ class SignupPasswordTest(TestCase):
         self.assertContains(response, "Your email is confirmed")
         account.refresh_from_db()
         self.assertTrue(account.email_verified)
-        self.assertTrue(approve_signup(account))
+        response = admin_client.post(approval_url, approval_data)
+        self.assertRedirects(response, reverse("admin:account_accountcreation_changelist"))
         account.refresh_from_db()
         self.assertEqual(account.status, "accepted")
         self.assertIsNotNone(account.member_id)
@@ -492,6 +510,33 @@ class SignupPasswordTest(TestCase):
             reverse("account:default"),
             fetch_redirect_response=False,
         )
+        self.assertEqual(self.client.session["user"], account.member_id)
+
+    def test_signin_restores_member_for_previous_approval(self):
+        account = AccountCreation.objects.create(
+            email="previously-approved@example.com",
+            username="previously-approved",
+            displayname="Previously Approved",
+            password=make_password("verified-password", hasher="bcrypt_sha256"),
+            email_verified=True,
+            status="accepted",
+        )
+        signin_url = reverse("account:signin_form")
+
+        response = self.client.post(signin_url, {
+            "username": account.username,
+            "password": "incorrect-password",
+        })
+        self.assertContains(response, "The username or password is incorrect.")
+        self.assertFalse(Member.objects.filter(email=account.email).exists())
+
+        response = self.client.post(signin_url, {
+            "username": account.username,
+            "password": "verified-password",
+        })
+        self.assertRedirects(response, reverse("account:default"))
+        account.refresh_from_db()
+        self.assertEqual(account.member.email, account.email)
         self.assertEqual(self.client.session["user"], account.member_id)
 
     def test_database_enforces_case_insensitive_account_identity_uniqueness(self):
