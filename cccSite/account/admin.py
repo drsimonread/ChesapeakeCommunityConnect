@@ -40,7 +40,7 @@ class AccountCreationAdmin(admin.ModelAdmin):
     list_filter = ('status', 'created')
     search_fields = ('email', 'username', 'displayname')
     ordering = ('created',)  # Oldest to newest
-    readonly_fields = ('created', 'email_verified', 'member', 'status')
+    readonly_fields = ('created', 'email_verified', 'member')
     actions = ['accept_requests', 'reject_requests']
 
     fieldsets = (
