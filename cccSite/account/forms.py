@@ -14,6 +14,13 @@ class CreateForumForm(forms.Form):
     firstName = forms.CharField(max_length=75, label="First name")
     lastName = forms.CharField(max_length=75, label="Last name")
     location = forms.CharField(max_length=200, label="Address")
+    google_maps_consent = forms.BooleanField(
+        required=True,
+        label="I agree to send this address to Google Maps to locate this forum.",
+        error_messages={
+            "required": "Choose whether to share this address with Google Maps to create the map location."
+        },
+    )
     content = forms.CharField(label="Description", widget=forms.Textarea)
     tags = forms.ModelMultipleChoiceField(
         queryset=MapTag.objects.all(),
@@ -44,6 +51,8 @@ class CreateForumForm(forms.Form):
 
     def clean(self):
         cleaned_data = super().clean()
+        if self.errors:
+            return cleaned_data
         if not cleaned_data.get("location"):
             return cleaned_data
 

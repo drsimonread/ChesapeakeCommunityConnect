@@ -23,7 +23,7 @@ load_dotenv(BASE_DIR / ".env")
 CCCSITE_MODE = os.getenv('CCCSITE_MODE', 'development')
 
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups" 
-SECURE_REFERRER_POLICY = "same-origin-no-downgrade" # this
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 #BASE_DIR = Path(__file__).resolve().parent.parent

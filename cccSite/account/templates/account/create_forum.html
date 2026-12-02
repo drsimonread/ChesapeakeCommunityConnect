@@ -30,6 +30,7 @@
   <div class="cf-form-layout__main">
     <form class="cf-form cf-gf-form" id="cf-create-forum-form" action="{% if editing_forum %}{% url 'account:edit_forum' editing_forum.pk %}{% else %}{% url 'account:create_forum' %}{% endif %}" method="post" enctype="multipart/form-data" role="form" novalidate>
       {% csrf_token %}
+      {% include "privacy_notice_links.html" %}
 
       <div class="cf-create-shell">
       {% if form.non_field_errors %}
@@ -165,6 +166,26 @@
           <span class="cf-step-intro__eyebrow">Step 3 of 5</span>
           <h2 id="cf-step-3-title" class="cf-step-intro__title" tabindex="-1">Description</h2>
           <p class="cf-step-intro__lede">Explain the purpose of your forum and what visitors should know.</p>
+        </div>
+        <div class="cf-field cf-gf-q">
+          {{ form.google_maps_consent }}
+          <label for="{{ form.google_maps_consent.id_for_label }}">{{ form.google_maps_consent.label }}</label>
+          <p class="cf-field__help">This is needed to place the forum on the map. Address suggestions are optional and only load after you enable them.</p>
+          {{ form.google_maps_consent.errors }}
+          {% if GOOGLE_API_KEY %}
+          <button type="button" class="third-party-choice"
+                  data-google-maps-choice data-google-choice-manual
+                  data-google-choice-no-remember
+                  data-google-choice-storage-key="ccc-google-places-enabled"
+                  data-google-maps-key="{{ GOOGLE_API_KEY }}"
+                  data-google-maps-libraries="places"
+                  data-google-maps-callback="initAutocomplete"
+                  data-requires-google-maps-consent="{{ form.google_maps_consent.id_for_label }}"
+                  data-google-choice-status="google-address-status">
+            Enable Google Maps address suggestions
+          </button>
+          <p id="google-address-status" class="third-party-choice-status" role="status" hidden></p>
+          {% endif %}
         </div>
         <fieldset class="cf-fieldset cf-gf-card">
           <legend class="cf-fieldset__legend"><span class="cf-fieldset__legend-inner"><span class="cf-fieldset__legend-text">Public description</span></span></legend>
@@ -625,11 +646,28 @@
       var el = document.getElementById(requiredIds[i]);
       if (!el || !String(el.value || "").trim()) {
         ok = false;
-        markFieldInvalid(el);
+        if (el) {
+          markFieldInvalid(el);
+          if (!firstFocus) firstFocus = el;
+        }
+      }
+      var mapsConsent = document.getElementById("id_google_maps_consent");
+      if (!mapsConsent || !mapsConsent.checked) {
+        ok = false;
+        if (mapsConsent) {
+          markFieldInvalid(mapsConsent);
+          if (!firstFocus) firstFocus = mapsConsent;
+        }
       }
     }
-    if (!ok) {
-      showClientMsg("Complete the required fields in Step " + stepNum + " (" + LABELS[stepNum - 1] + ").");
+    if (!ok && firstFocus) {
+      try {
+        firstFocus.focus();
+        firstFocus.scrollIntoView({ block: "center", behavior: "smooth" });
+      } catch (err) {
+        firstFocus.focus();
+      }
+      showClientMsg("Please fill in every required field and choose whether to share the address with Google Maps.");
     }
     return ok;
   }
@@ -826,7 +864,4 @@
   updateReview();
 })();
 </script>
-{% if GOOGLE_API_KEY %}
-<script src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_API_KEY|urlencode }}&amp;loading=async&amp;callback=initAutocomplete" async></script>
-{% endif %}
 {% endblock %}

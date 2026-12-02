@@ -7,4 +7,6 @@ urlpatterns = [
    # path("", viewMap, name="viewMap"),
     path("about/", views.about, name="about"),
     path('help/', views.help, name='help'),
+    path("privacy/", views.privacy_notice, name="privacy_notice"),
+    path("cookies/", views.cookie_notice, name="cookie_notice"),
 ]

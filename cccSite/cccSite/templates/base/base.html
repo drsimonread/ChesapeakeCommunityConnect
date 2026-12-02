@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" type="text/css" href="{% static 'base/basestyle.css' %}">
-    <link href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{% static 'base/third-party-choice.css' %}">
+    <link href="{% static 'base/vendor/boxicons/css/boxicons.min.css' %}" rel="stylesheet">
     {% block head%}{%endblock head%}
 </head>
 
@@ -52,9 +53,14 @@
         <div class="footer-content">
             <img src="{%static 'base/assets/smcm-logo.png' %}" alt="SMCM Logo" id="smcm-logo">
             &copy; 2026 SMCM Capstone Website
+            <nav class="footer-privacy-links" aria-label="Privacy information">
+                <a href="{% url 'boiler:privacy_notice' %}">Privacy notice</a>
+                <a href="{% url 'boiler:cookie_notice' %}">Cookie notice</a>
+            </nav>
         </div>
     </footer>
 
+    <script src="{% static 'base/third-party-choice.js' %}" defer></script>
 </body>
 {% endwith %}
 </html>

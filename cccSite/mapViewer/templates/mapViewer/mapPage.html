@@ -4,14 +4,10 @@
 {% block head %}
 <link rel="stylesheet" type="text/css" href="{% static 'base/site-surface.css' %}">
 <link rel="stylesheet" type="text/css" href="{% static 'mapViewer/mappagestyle.css' %}">
-<link href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css" rel="stylesheet">
 <title>Chesapeake Community Connect - Map</title>
 
-<script src="{% static 'mapViewer/map-script.js' %}?v=20261118c" defer></script>
+<script src="{% static 'mapViewer/map-script.js' %}?v=20261202a" defer></script>
 {{ widgets|json_script:"map-data" }}
-<script
-    src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_API_KEY }}&libraries=places&callback=initMap"
-    defer></script>
 {% endblock head %}
 
 {% block content %}
@@ -46,8 +42,21 @@
 
           <!-- MAP -->
           <div class="map-container">
-            <div id="map"></div>
+            {% if GOOGLE_API_KEY %}
+            <p>Loading the interactive map connects to Google Maps. The upload descriptions below remain available without it.</p>
+            <button type="button" class="third-party-choice" data-google-maps-choice
+                    data-google-maps-key="{{ GOOGLE_API_KEY }}"
+                    data-google-maps-callback="initMap"
+                    data-google-choice-status="map-status">
+              Show the map (loads Google Maps)
+            </button>
+            {% else %}
+            <p class="map-status" role="status">The interactive map is not configured. Upload descriptions remain available below.</p>
+            {% endif %}
+            <div id="map" hidden></div>
+            {% if GOOGLE_API_KEY %}
             <p id="map-status" class="map-status" role="status" hidden></p>
+            {% endif %}
           </div>
 
 
@@ -62,6 +71,7 @@
             </div>
 
             <form action="{% url 'mapViewer:default' %}" method="get" class="map-search-form">
+              {% include "privacy_notice_links.html" %}
 
               <div class="map-search-block">
                 <label class="map-search-label"
@@ -73,7 +83,10 @@
 
               <div class="map-search-block map-search-block--tags">
 
-                <span class="map-search-label">Topics</span>
+                <label class="map-search-label" for="topic-search">Topics</label>
+                <!--type to narrow the topic list below (issue #78); ticked topics always stay visible-->
+                <input type="search" id="topic-search" class="map-search-input" placeholder="Type to find a topic..."
+                       autocomplete="off" aria-controls="id_t">
 
                 <div id="scroll-box" class="map-tag-scroll">
                   <div id="id_t">
@@ -86,6 +99,7 @@
                     </div>
                     {% endfor %}
                   </div>
+                  <p id="topic-search-empty" class="map-tag-empty" hidden>No topics match.</p>
                 </div>
 
               </div>
@@ -97,27 +111,25 @@
                   </span>
                 </button>
 
-                {% if request.GET %}
-                <a class="map-filter-clear"
-                   href="{% url 'mapViewer:default' %}">
+                <a class="map-filter-clear" id="clear-filters"
+                   href="{% url 'mapViewer:default' %}"{% if not request.GET.q and not request.GET.t %} hidden{% endif %}>
                   Clear filters
                 </a>
-                {% endif %}
               </div>
+              <p id="filter-count" class="map-filter-count" aria-live="polite"></p>
 
             </form>
           </aside>
 
           <section id="upload-descriptions" aria-labelledby="upload-descriptions-heading">
             <h2 id="upload-descriptions-heading">Upload descriptions</h2>
-            {% for post in posts %}
-              <article class="upload-description">
+            {% for post in all_posts %}
+              <article class="upload-description" data-post-id="{{ post.pk }}"{% if post.pk not in matching_ids %} hidden{% endif %}>
                 <h3>{{ post.title }}</h3>
                 <p>{{ post.description }}</p>
               </article>
-            {% empty %}
-              <p>No uploads match your search.</p>
             {% endfor %}
+            <p id="uploads-empty"{% if matching_ids %} hidden{% endif %}>No uploads match your search.</p>
           </section>
         </div>
 
@@ -157,6 +169,7 @@
             <div id="post-form"{% if not guest_post_open %} hidden{% endif %}>
               <form id="guest-post-form" action="{% url 'mapViewer:default' %}" method="post">
                 {% csrf_token %}
+                {% include "privacy_notice_links.html" %}
                 <input type="hidden" name="action" value="guest_post">
 
                 {% if guest_post_form.non_field_errors %}
@@ -186,6 +199,12 @@
                   <label class="map-search-label" for="{{ guest_post_form.address.id_for_label }}">Address</label>
                   {{ guest_post_form.address }}
                   {{ guest_post_form.address.errors }}
+                </div>
+
+                <div class="map-search-block">
+                  {{ guest_post_form.google_maps_consent }}
+                  <label for="{{ guest_post_form.google_maps_consent.id_for_label }}">{{ guest_post_form.google_maps_consent.label }}</label>
+                  {{ guest_post_form.google_maps_consent.errors }}
                 </div>
 
                 <div class="map-search-block">
