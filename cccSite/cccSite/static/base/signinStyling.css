@@ -392,6 +392,10 @@
     background-color: var(--gray-light);
 }
 
+.user-details {
+    min-width: 0;
+}
+
 /* Username link */
 .user-link {
     font-weight: 700;
@@ -402,6 +406,18 @@
 
 .user-link:hover {
     color: var(--gold-hover);
+}
+
+.user-about {
+    margin: 0.35rem 0 0;
+    color: #555;
+    white-space: pre-wrap;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
 }
 
 /* Forum count badge */

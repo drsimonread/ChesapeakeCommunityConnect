@@ -1,13 +1,18 @@
+import json
 import re
+from datetime import timedelta
+from io import BytesIO
 from unittest.mock import patch
+from zipfile import ZipFile
 
 from django.contrib.auth.hashers import identify_hasher, make_password
 from django.core import mail
 from django.test import TestCase, Client, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from .models import AccountCreation, Member, GLogIn
-from mapViewer.models import MapPost
+from mapViewer.models import MapPost, PostComment
 
 class AccountViewsTest(TestCase):
     def setUp(self):
@@ -30,11 +35,200 @@ class AccountViewsTest(TestCase):
         self.assertContains(response, "Test User")
         self.assertContains(response, reverse("account:create_forum"))
 
+    def test_default_view_searches_and_filters_visible_forums_by_location(self):
+        matching_post = MapPost.objects.create(
+            title="Community project",
+            content="A river cleanup project",
+            author=self.user,
+            description="River cleanup",
+            geoCode={
+                "formatted_address": "Annapolis, Maryland",
+                "geometry": {"location": {"lat": 38.98, "lng": -76.49}},
+            },
+            visibility=1,
+        )
+        MapPost.objects.create(
+            title="River cleanup",
+            content="A local project",
+            author=self.user,
+            description="A local project",
+            geoCode={
+                "formatted_address": "Denton, Maryland",
+                "geometry": {"location": {"lat": 38.88, "lng": -75.83}},
+            },
+            visibility=1,
+        )
+        MapPost.objects.create(
+            title="Pending river project",
+            content="An unpublished project",
+            author=self.user,
+            description="River cleanup",
+            geoCode={"formatted_address": "Annapolis, Maryland"},
+            visibility=0,
+        )
+
+        response = self.client.get(
+            reverse("account:default"),
+            {"q": "river", "location": "Annapolis"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            list(response.context["visible_posts"]),
+            [matching_post],
+        )
+        self.assertContains(response, "Community project")
+        self.assertNotContains(response, "Denton, Maryland")
+        self.assertContains(response, "Filter by location")
+
+    def test_default_view_sorts_visible_forums(self):
+        older_post = MapPost.objects.create(
+            title="Zulu forum",
+            content="Forum",
+            author=self.user,
+            description="Forum",
+            geoCode={},
+            visibility=1,
+        )
+        newer_post = MapPost.objects.create(
+            title="Alpha forum",
+            content="Forum",
+            author=self.user,
+            description="Forum",
+            geoCode={},
+            visibility=1,
+        )
+        MapPost.objects.filter(pk=older_post.pk).update(
+            created=timezone.now() - timedelta(days=2)
+        )
+        MapPost.objects.filter(pk=newer_post.pk).update(
+            created=timezone.now() - timedelta(days=1)
+        )
+
+        for sort, expected_titles in (
+            ("az", ["Alpha forum", "Zulu forum"]),
+            ("za", ["Zulu forum", "Alpha forum"]),
+            ("oldest", ["Zulu forum", "Alpha forum"]),
+        ):
+            with self.subTest(sort=sort):
+                response = self.client.get(
+                    reverse("account:default"),
+                    {"sort": sort},
+                )
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(
+                    [post.title for post in response.context["visible_posts"]],
+                    expected_titles,
+                )
+
+    def test_profile_view_filters_visible_forums(self):
+        matching_post = MapPost.objects.create(
+            title="Community project",
+            content="A river cleanup project",
+            author=self.user,
+            description="River cleanup",
+            geoCode={"formatted_address": "Annapolis, Maryland"},
+            visibility=1,
+        )
+        MapPost.objects.create(
+            title="River cleanup",
+            content="A local project",
+            author=self.user,
+            description="A local project",
+            geoCode={"formatted_address": "Denton, Maryland"},
+            visibility=1,
+        )
+        profile_url = reverse("account:account_view", args=[self.user.pk])
+
+        response = self.client.get(
+            profile_url,
+            {"q": "river", "location": "Annapolis", "sort": "az"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(list(response.context["visible_posts"]), [matching_post])
+        self.assertContains(response, "Filter by location")
+        self.assertContains(response, 'option value="az" selected')
+        self.assertContains(response, "Community project")
+        self.assertNotContains(response, "Denton, Maryland")
+
     def test_manage_view_shows_current_profile_image(self):
         response = self.client.get(reverse("account:manage"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Current profile image:")
         self.assertContains(response, self.user.pic.url)
+        self.assertContains(response, "Download my data")
+
+    def test_download_data_requires_sign_in(self):
+        self.session.flush()
+
+        response = self.client.get(reverse("account:download_data"))
+
+        self.assertRedirects(response, reverse("account:signin"))
+
+    def test_download_data_exports_profile_posts_comments_and_photo(self):
+        other_member = Member.objects.create(
+            name="Other User",
+            email="other@example.com",
+            ranking=1,
+        )
+        own_post = MapPost.objects.create(
+            title="My forum",
+            content="My forum content",
+            author=self.user,
+            description="My forum",
+            geoCode={"lat": 38.98, "lng": -76.49},
+            visibility=0,
+        )
+        other_post = MapPost.objects.create(
+            title="Other forum",
+            content="Other forum content",
+            author=other_member,
+            description="Other forum",
+            geoCode={},
+            visibility=1,
+        )
+        PostComment.objects.create(
+            post=other_post,
+            author=self.user,
+            content="My comment",
+        )
+        PostComment.objects.create(
+            post=own_post,
+            author=other_member,
+            content="Another person's comment",
+        )
+        with self.user.pic.open("rb") as photo:
+            expected_photo = photo.read()
+
+        response = self.client.get(reverse("account:download_data"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "application/zip")
+        self.assertIn("no-store", response["Cache-Control"])
+        with ZipFile(BytesIO(response.content)) as archive:
+            profile = json.loads(archive.read("profile.json"))
+            posts = json.loads(archive.read("posts.json"))
+            comments = json.loads(archive.read("comments.json"))
+            consent = json.loads(archive.read("consent.json"))
+
+            self.assertEqual(
+                set(archive.namelist()),
+                {
+                    "profile.json",
+                    "posts.json",
+                    "comments.json",
+                    "consent.json",
+                    profile["photo_file"],
+                },
+            )
+            self.assertEqual(profile["name"], self.user.name)
+            self.assertEqual(len(posts), 1)
+            self.assertEqual(posts[0]["title"], "My forum")
+            self.assertEqual(posts[0]["visibility_label"], "pending")
+            self.assertEqual([comment["content"] for comment in comments], ["My comment"])
+            self.assertIsNone(consent["record"])
+            self.assertEqual(archive.read(profile["photo_file"]), expected_photo)
 
     def test_signin_redirects_signed_in_user_to_account_page(self):
         response = self.client.get(reverse("account:signin"))
@@ -104,6 +298,8 @@ class AccountViewsTest(TestCase):
         self.assertNotContains(response, 'position:fixed;width: 15%')
 
     def test_account_search_lists_visible_forum_authors(self):
+        self.user.about = "Community organizer and local gardener."
+        self.user.save()
         MapPost.objects.create(
             title="Visible forum",
             content="A visible forum",
@@ -117,7 +313,44 @@ class AccountViewsTest(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Test User")
+        self.assertContains(response, "Community organizer and local gardener.")
         self.assertContains(response, "1 forum")
+        self.assertContains(
+            response,
+            f'class="account-btn account-btn--primary account-btn--compact" href="{reverse("account:default")}">View more</a>',
+        )
+
+    def test_contributor_directory_includes_members_without_forums_and_paginates_them(self):
+        Member.objects.create(
+            name="New Contributor",
+            email="new-contributor@example.com",
+            ranking=1,
+        )
+        for index in range(20):
+            Member.objects.create(
+                name=f"Directory Member {index:02d}",
+                email=f"directory-member-{index}@example.com",
+                ranking=1,
+            )
+
+        first_page = self.client.get(reverse("account:account_list"))
+
+        self.assertEqual(first_page.status_code, 200)
+        self.assertEqual(first_page.context["page_obj"].paginator.count, 22)
+        self.assertEqual(first_page.context["page_obj"].paginator.num_pages, 2)
+        self.assertContains(first_page, 'aria-label="Contributor pages"')
+        self.assertContains(first_page, "Next")
+
+        second_page = self.client.get(reverse("account:account_list"), {"page": "2"})
+
+        self.assertEqual(second_page.status_code, 200)
+        new_contributor = next(
+            member
+            for member in second_page.context["users"]
+            if member.name == "New Contributor"
+        )
+        self.assertEqual(new_contributor.num_forums, 0)
+        self.assertContains(second_page, "0 forums")
 
     def test_contributor_alphabet_navigator_filters_by_first_letter(self):
         MapPost.objects.create(
@@ -166,11 +399,22 @@ class AccountViewsTest(TestCase):
             [member.name for member in response.context["users"]],
             ["Test User", "Alpha User"],
         )
+        self.assertContains(
+            response,
+            f'class="account-btn account-btn--primary account-btn--compact" href="{alpha_user.get_absolute_url}">View more</a>',
+        )
 
     def test_create_forum_page_uses_existing_template(self):
         response = self.client.get(reverse("account:create_forum"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Create a forum")
+        self.assertContains(response, 'data-cf-total-steps="5"')
+        self.assertContains(response, "Step 2 of 5")
+        self.assertContains(response, "Review your forum details")
+        self.assertContains(response, "<legend>Is this forum associated with an organization?</legend>", html=False)
+        self.assertContains(response, "<legend>Visibility</legend>", html=False)
+        self.assertContains(response, 'aria-live="polite" aria-atomic="true"')
+        self.assertContains(response, 'id="cf-location-keyboard-help"')
 
     def test_create_forum_submission_creates_pending_post(self):
         response = self.client.post(reverse("account:create_forum"), {
@@ -188,6 +432,32 @@ class AccountViewsTest(TestCase):
             author=self.user, title="Community forum", visibility=0,
         )
         self.assertEqual(post.geoCode, {"lat": 38.98, "lng": -76.49})
+
+    def test_create_forum_location_errors_are_attached_to_the_location_field(self):
+        with override_settings(GOOGLE_API_KEY="test-key"), patch(
+            "account.forms.googlemaps.Client"
+        ) as client:
+            client.return_value.geocode.return_value = []
+            response = self.client.post(reverse("account:create_forum"), {
+                "title": "Community forum",
+                "firstName": "Test",
+                "lastName": "User",
+                "location": "Unrecognized place",
+                "content": "A forum description",
+                "associated": "yes",
+                "private_public": "public",
+            })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("location", response.context["form"].errors)
+        self.assertContains(response, "Step 2 of 5")
+        error_position = response.content.index(
+            b"The address could not be located. Please check the address and try again."
+        )
+        location_step_position = response.content.index(b'id="cf-section-location"')
+        description_step_position = response.content.index(b'id="cf-section-description"')
+        self.assertGreater(error_position, location_step_position)
+        self.assertLess(error_position, description_step_position)
 
     def test_create_forum_submission_geocodes_typed_address(self):
         with patch("account.forms.googlemaps.Client") as client:

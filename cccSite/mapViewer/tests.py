@@ -150,6 +150,70 @@ class PostCommentTests(TestCase):
         self.assertContains(response, "Comments (0)")
         self.assertContains(response, "Sign in")
 
+    def test_post_detail_lists_nearby_posts_closest_first(self):
+        nearer_post = MapPost.objects.create(
+            title="Nearer post",
+            content="Nearby",
+            author=self.author,
+            description="Nearby",
+            geoCode={"lat": 39.05, "lng": -76.49},
+            visibility=1,
+        )
+        farther_post = MapPost.objects.create(
+            title="Farther post",
+            content="Nearby",
+            description="Nearby",
+            geoCode={
+                "geometry": {
+                    "location": {"lat": 39.15, "lng": -76.49},
+                },
+            },
+            visibility=1,
+        )
+        MapPost.objects.create(
+            title="Outside radius",
+            content="Too far away",
+            description="Too far away",
+            geoCode={"lat": 39.30, "lng": -76.49},
+            visibility=1,
+        )
+        MapPost.objects.create(
+            title="Pending nearby post",
+            content="Not visible",
+            description="Not visible",
+            geoCode={"lat": 39.00, "lng": -76.49},
+            visibility=0,
+        )
+        MapPost.objects.create(
+            title="Post without coordinates",
+            content="No location",
+            description="No location",
+            geoCode={},
+            visibility=1,
+        )
+
+        response = self.client.get(
+            reverse("mapViewer:post_detail", args=[self.post.pk])
+        )
+
+        self.assertEqual(response.status_code, 200)
+        nearby_posts = response.context["nearby_posts"]
+        self.assertEqual(
+            [post.title for post in nearby_posts],
+            ["Another discussion", nearer_post.title, farther_post.title],
+        )
+        self.assertLess(
+            nearby_posts[1].distance_miles,
+            nearby_posts[2].distance_miles,
+        )
+        self.assertContains(response, "Nearby posts")
+        self.assertContains(
+            response,
+            reverse("mapViewer:post_detail", args=[nearer_post.pk]),
+        )
+        self.assertContains(response, "By Post Author")
+        self.assertContains(response, "By Guest contributor")
+
     def test_signed_in_user_can_create_nested_comments(self):
         self.sign_in_as_commenter()
         post_url = reverse("mapViewer:post_detail", args=[self.post.pk])

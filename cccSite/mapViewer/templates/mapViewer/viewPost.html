@@ -9,7 +9,8 @@
 {% block content %}
 
 
-<br>
+<div class="post-detail-layout">
+<main class="post-detail-main">
 <div id="content" class="body">
     <h1>{{post.title}}</h1>
     <br>
@@ -76,5 +77,30 @@
         {% endfor %}
     </div>
 </section>
+
+</main>
+
+<aside class="nearby-posts" aria-labelledby="nearby-posts-title">
+    <h2 id="nearby-posts-title">Nearby posts</h2>
+    <p>Visible posts within 20 miles, closest first.</p>
+    {% if nearby_posts %}
+    <ul class="nearby-posts__list">
+        {% for nearby_post in nearby_posts %}
+        <li class="nearby-posts__item">
+            <div class="nearby-posts__details">
+                <a href="{{ nearby_post.get_absolute_url }}">{{ nearby_post.title }}</a>
+                <span class="nearby-posts__author">
+                    By {% if nearby_post.author %}{{ nearby_post.author.name }}{% else %}Guest contributor{% endif %}
+                </span>
+            </div>
+            <span class="nearby-posts__distance">{{ nearby_post.distance_miles|floatformat:1 }} mi</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No nearby posts found.</p>
+    {% endif %}
+</aside>
+</div>
 
 {% endblock content %}

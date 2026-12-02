@@ -5,6 +5,7 @@ from .models import *
 from django.http import HttpResponse
 from django.http import JsonResponse
 from django.conf import settings
+from math import asin, cos, isfinite, radians, sin, sqrt
 from account.models import Member
 from .forms import *
 from django.db.models import Q
@@ -17,6 +18,74 @@ import logging
 
 
 logger = logging.getLogger(__name__)
+
+
+def _coordinates_from_geocode(geo_code):
+    if isinstance(geo_code, list):
+        geo_code = geo_code[0] if geo_code else None
+    if not isinstance(geo_code, dict):
+        return None
+
+    geometry = geo_code.get("geometry")
+    location = (
+        geometry.get("location")
+        if isinstance(geometry, dict)
+        else None
+    )
+    if not isinstance(location, dict):
+        location = geo_code.get("location")
+    if not isinstance(location, dict):
+        location = geo_code
+
+    try:
+        latitude = float(location["lat"])
+        longitude = float(location["lng"])
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None
+
+    if (
+        not isfinite(latitude)
+        or not isfinite(longitude)
+        or not -90 <= latitude <= 90
+        or not -180 <= longitude <= 180
+    ):
+        return None
+    return latitude, longitude
+
+
+def _distance_in_miles(first, second):
+    latitude1, longitude1 = map(radians, first)
+    latitude2, longitude2 = map(radians, second)
+    latitude_delta = latitude2 - latitude1
+    longitude_delta = longitude2 - longitude1
+    haversine = (
+        sin(latitude_delta / 2) ** 2
+        + cos(latitude1) * cos(latitude2) * sin(longitude_delta / 2) ** 2
+    )
+    return 3958.7613 * 2 * asin(sqrt(min(1, haversine)))
+
+
+def _nearby_posts(post):
+    post_coordinates = _coordinates_from_geocode(post.geoCode)
+    if post_coordinates is None:
+        return []
+
+    nearby_posts = []
+    candidates = (
+        MapPost.objects.filter(visibility=1)
+        .exclude(pk=post.pk)
+        .select_related("author")
+    )
+    for candidate in candidates:
+        candidate_coordinates = _coordinates_from_geocode(candidate.geoCode)
+        if candidate_coordinates is None:
+            continue
+        distance = _distance_in_miles(post_coordinates, candidate_coordinates)
+        if distance <= 20:
+            candidate.distance_miles = distance
+            nearby_posts.append(candidate)
+    return sorted(nearby_posts, key=lambda candidate: candidate.distance_miles)
+
 
 def viewMap(request):
     posts = MapPost.objects.filter(visibility=1) #begin by fetching visible posts from database
@@ -222,7 +291,8 @@ def post_detail(request, want):
                                                                    and lookAt.comments_enabled
                                                                ),
                                                                "comments": comments_by_parent.get(None, []),
-                                                               "comment_count": len(comments)})
+                                                               "comment_count": len(comments),
+                                                               "nearby_posts": _nearby_posts(lookAt)})
     return redirect(reverse("mapViewer:default"))
 
 

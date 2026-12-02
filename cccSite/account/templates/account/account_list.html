@@ -50,7 +50,7 @@
       <div class="contrib-hero__text">
         <span class="contrib-hero__kicker">Community directory</span>
         <h1 id="dir-search-title" class="contrib-hero__title">Contributors</h1>
-        <p class="contrib-hero__lede">People who host at least one <em>visible</em> forum. Search by username or change sort to explore the list.</p>
+        <p class="contrib-hero__lede">All contributors, including people who haven’t posted yet. Search by username or change sort to explore the list.</p>
       </div>
     </div>
   </header>
@@ -119,10 +119,22 @@
             <ul role="list" class="user-list">
                 {% for item in users %}
                 <li role="listitem" class="user-item">
-                    <a href="{{ item.get_absolute_url }}" class="user-link" aria-label="View profile of {{ item.name }}">
-                        {{ item.name }}
-                    </a>
-                    <span class="forum-count">{{ item.num_forums }} forum{{ item.num_forums|pluralize }}</span>
+                    <div class="user-details">
+                        <span class="user-link">
+                            {{ item.name }}
+                        </span>
+                        {% if item.about %}
+                        <p class="user-about">{{ item.about }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="user-actions">
+                        <span class="forum-count">{{ item.num_forums }} forum{{ item.num_forums|pluralize }}</span>
+                        {% if current_user_id == item.pk %}
+                        <a class="account-btn account-btn--primary account-btn--compact" href="{% url 'account:default' %}">View more</a>
+                        {% else %}
+                        <a class="account-btn account-btn--primary account-btn--compact" href="{{ item.get_absolute_url }}">View more</a>
+                        {% endif %}
+                    </div>
                 </li>
                 {% endfor %}
             </ul>
@@ -130,6 +142,21 @@
             <p>No users found.</p>
         {% endif %}
     </section>
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="dir-search__pager" aria-label="Contributor pages">
+        {% if page_obj.has_previous %}
+        <a class="dir-search__pager-link" href="{% url 'account:account_list' %}{{ qs_prev }}">Previous</a>
+        {% else %}
+        <span class="dir-search__pager-link is-disabled" aria-disabled="true">Previous</span>
+        {% endif %}
+        <span class="dir-search__pager-pos">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+        <a class="dir-search__pager-link" href="{% url 'account:account_list' %}{{ qs_next }}">Next</a>
+        {% else %}
+        <span class="dir-search__pager-link is-disabled" aria-disabled="true">Next</span>
+        {% endif %}
+    </nav>
+    {% endif %}
 </div>
 
 {% endif %}

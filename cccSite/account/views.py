@@ -1,3 +1,7 @@
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
 from google.oauth2 import id_token
 from google.auth.transport import requests
 from django.shortcuts import render, redirect, get_object_or_404
@@ -80,7 +84,7 @@ def google_signin(request):
             return JsonResponse({"success": False, "message": "Could not verify Google token"}, status=400)
 
     return JsonResponse({"success": False}, status=405)
-from mapViewer.models import MapPost
+from mapViewer.models import MapPost, PostComment
 from .forms import CreateForumForm, SearchAccountForm
 from urllib.parse import urlencode
 from string import ascii_uppercase
@@ -234,21 +238,54 @@ def authG(request):
     })
 
  
- # default account page. send to sign in if not signed in, otherwise displays user info
+def _visible_forums_context(request, member):
+    forum_query = request.GET.get("q", "").strip()
+    location_query = request.GET.get("location", "").strip()
+    sort = request.GET.get("sort", "newest")
+    sort_fields = {
+        "newest": ("-created", "title"),
+        "oldest": ("created", "title"),
+        "az": ("title", "-created"),
+        "za": ("-title", "-created"),
+    }
+    if sort not in sort_fields:
+        sort = "newest"
+
+    visible_posts = MapPost.objects.filter(author=member, visibility=1)
+    if forum_query:
+        visible_posts = visible_posts.filter(
+            Q(title__icontains=forum_query)
+            | Q(description__icontains=forum_query)
+            | Q(content__icontains=forum_query)
+        )
+    if location_query:
+        visible_posts = visible_posts.filter(
+            geoCode__formatted_address__icontains=location_query
+        )
+    visible_posts = visible_posts.order_by(*sort_fields[sort])
+    return {
+        "visible_posts": visible_posts,
+        "forum_query": forum_query,
+        "location_query": location_query,
+        "sort_value": sort,
+        "has_forum_filters": bool(
+            forum_query or location_query or sort != "newest"
+        ),
+    }
+
+
+# default account page. send to sign in if not signed in, otherwise displays user info
 def default(request):
     if request.session.get('rank',0)==0:
         return redirect(reverse("account:signin"))
     else:
         userInz=Member.objects.get(pk=request.session['user']) #get user from session
-        visible_posts = MapPost.objects.filter(
-            author=userInz, visibility=1
-        ).order_by("-created")
         return render(request, 'account/myaccount.html', {
             'name': userInz.name,
             'email' : userInz.email,
             'image' : userInz.pic,
             'about' : userInz.about,
-            'visible_posts': visible_posts,
+            **_visible_forums_context(request, userInz),
         })
     
 def account_all(request):
@@ -265,7 +302,7 @@ def account_all(request):
             "mappost",
             filter=Q(mappost__visibility=1),
         ),
-    ).filter(num_forums__gt=0)
+    )
     if query:
         members = members.filter(name__icontains=query)
     if letter:
@@ -289,6 +326,11 @@ def account_all(request):
 
     return render(request, "account/account_list.html", {
         "is_signed_in": request.session.get("rank", 0) > 0,
+        "current_user_id": (
+            request.session.get("user")
+            if request.session.get("rank", 0) > 0
+            else None
+        ),
         "search": search,
         "search_query": query,
         "selected_letter": letter,
@@ -315,9 +357,7 @@ def account_view(request, want):
     view_inz = get_object_or_404(Member, pk=want)
     return render(request, "account/profile.html", {
         "profile": view_inz,
-        "visible_posts": MapPost.objects.filter(
-            author=view_inz, visibility=1
-        ).order_by("-created"),
+        **_visible_forums_context(request, view_inz),
     })
     
 
@@ -387,6 +427,82 @@ def manage(request):
         "has_password": password_account_for(userInz) is not None,
         "password_changed": request.GET.get("password") == "changed",
     })
+
+
+def download_data(request):
+    member_id = request.session.get("user")
+    if request.session.get("rank", 0) <= 0 or not member_id:
+        return redirect(reverse("account:signin"))
+
+    member = get_object_or_404(Member, pk=member_id)
+    posts = list(
+        MapPost.objects.filter(author=member)
+        .prefetch_related("tags")
+        .order_by("pk")
+    )
+    comments = PostComment.objects.filter(author=member).select_related("post").order_by("pk")
+    photo_filename = None
+    photo_bytes = None
+    if member.pic and member.pic.name:
+        photo_filename = f"profile_photo{Path(member.pic.name).suffix}"
+        with member.pic.open("rb") as photo:
+            photo_bytes = photo.read()
+
+    export = BytesIO()
+    with ZipFile(export, "w", compression=ZIP_DEFLATED) as archive:
+        def write_json(filename, data):
+            archive.writestr(
+                filename,
+                json.dumps(data, ensure_ascii=False, indent=2),
+            )
+
+        write_json("profile.json", {
+            "id": member.pk,
+            "name": member.name,
+            "email": member.email,
+            "about": member.about,
+            "ranking": member.ranking,
+            "created": member.created.isoformat(),
+            "photo_file": photo_filename,
+        })
+        write_json("posts.json", [
+            {
+                "id": post.pk,
+                "title": post.title,
+                "content": post.content,
+                "description": post.description,
+                "geoCode": post.geoCode,
+                "created": post.created.isoformat(),
+                "visibility": post.visibility,
+                "visibility_label": post.get_visibility_display(),
+                "comments_enabled": post.comments_enabled,
+                "tags": list(post.tags.order_by("name").values_list("name", flat=True)),
+            }
+            for post in posts
+        ])
+        write_json("comments.json", [
+            {
+                "id": comment.pk,
+                "post_id": comment.post_id,
+                "post_title": comment.post.title,
+                "parent_id": comment.parent_id,
+                "content": comment.content,
+                "created": comment.created.isoformat(),
+            }
+            for comment in comments
+        ])
+        write_json("consent.json", {
+            "record": None,
+            "note": "The application does not currently store a consent record.",
+        })
+        if photo_bytes is not None:
+            archive.writestr(photo_filename, photo_bytes)
+
+    response = HttpResponse(export.getvalue(), content_type="application/zip")
+    response["Content-Disposition"] = f'attachment; filename="ccc-data-export-{member.pk}.zip"'
+    response["Cache-Control"] = "private, no-store"
+    return response
+
 
 # a lot of this code is from google btw. this view verifies google one touch log in credentials
 #view for creating forums

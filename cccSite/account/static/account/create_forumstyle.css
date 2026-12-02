@@ -8,6 +8,13 @@
   --cf-invalid: #b91c1c;
 }
 
+#create-forum-page a:focus-visible,
+#create-forum-page button:focus-visible,
+#create-forum-page gmp-place-autocomplete:focus-visible {
+  outline: 3px solid var(--blue, #00205c);
+  outline-offset: 3px;
+}
+
 /* Client-side validation (wizard) */
 .cf-client-validation-msg {
   margin: 0 0 1rem;
@@ -112,6 +119,11 @@
   line-height: 1.2;
 }
 
+.cf-step-intro__title:focus {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
 .cf-step-intro__lede {
   margin: 0;
   font-size: 0.95rem;
@@ -161,6 +173,11 @@
   #create-forum-page .cf-create-shell .cf-wizard__slide .cf-gf-card {
     margin-left: 0.75rem;
     margin-right: 0.75rem;
+  }
+
+  .cf-review-list > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
   }
 }
 
@@ -308,7 +325,7 @@
 .cf-wizard__track-fill {
   display: block;
   height: 100%;
-  width: calc(100% / 3);
+  width: calc(100% / 5);
   border-radius: 999px;
   background: linear-gradient(90deg, #001a4d 0%, var(--blue) 55%, #1a4a8c 100%);
   transition: width 0.28s ease;
@@ -642,6 +659,50 @@
 
 #create-forum-page .cf-fieldset__body {
   padding: 1rem 1.25rem 1.35rem;
+}
+
+#create-forum-page .cf-choice-fieldset {
+  min-width: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+#create-forum-page .cf-choice-fieldset legend {
+  float: none;
+  width: auto;
+  margin: 0 0 0.35rem;
+  padding: 0;
+  color: var(--blue);
+  font-weight: 700;
+}
+
+#create-forum-page .cf-review-card {
+  padding: 1.25rem 1.5rem;
+}
+
+.cf-review-list {
+  margin: 1rem 0 0;
+}
+
+.cf-review-list > div {
+  display: grid;
+  grid-template-columns: minmax(9rem, 0.35fr) minmax(0, 1fr);
+  gap: 0.65rem 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cf-review-list dt {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.cf-review-list dd {
+  margin: 0;
+  color: #334155;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 /* Subsections within a fieldset — breaks up long columns of fields */
