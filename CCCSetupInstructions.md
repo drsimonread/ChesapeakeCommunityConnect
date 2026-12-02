@@ -190,3 +190,12 @@ the deployment checks. [Django deployment checklist](https://docs.djangoproject.
 CCCSITE_MODE=production cccSite/.venv/bin/python cccSite/manage.py migrate --noinput
 CCCSITE_MODE=production cccSite/.venv/bin/python cccSite/manage.py check --deploy
 ```
+
+### Python version investigation
+
+The backup VM is running Ubuntu 24.04.5 LTS with Python 3.12.3.
+The existing CCC virtual environment (`cccSite/venv`) also uses Python 3.12.3.
+The setup script checks for Python 3.10 or newer, so Python 3.12.3 meets
+the stated minimum requirement. A downgrade does not appear necessary.
+This was an initial investigation; no Python installation or environment
+changes were made.
