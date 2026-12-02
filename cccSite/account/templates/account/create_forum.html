@@ -642,6 +642,8 @@
   function validateRequiredFields(stepNum) {
     var requiredIds = REQUIRED_FIELDS[stepNum] || [];
     var ok = true;
+    var firstFocus = null;
+    var consentMissing = false;
     for (var i = 0; i < requiredIds.length; i++) {
       var el = document.getElementById(requiredIds[i]);
       if (!el || !String(el.value || "").trim()) {
@@ -651,23 +653,32 @@
           if (!firstFocus) firstFocus = el;
         }
       }
+    }
+    if (stepNum === 3) {
       var mapsConsent = document.getElementById("id_google_maps_consent");
       if (!mapsConsent || !mapsConsent.checked) {
         ok = false;
+        consentMissing = true;
         if (mapsConsent) {
           markFieldInvalid(mapsConsent);
           if (!firstFocus) firstFocus = mapsConsent;
         }
       }
     }
-    if (!ok && firstFocus) {
-      try {
-        firstFocus.focus();
-        firstFocus.scrollIntoView({ block: "center", behavior: "smooth" });
-      } catch (err) {
-        firstFocus.focus();
+    if (!ok) {
+      if (firstFocus) {
+        try {
+          firstFocus.focus();
+          firstFocus.scrollIntoView({ block: "center", behavior: "smooth" });
+        } catch (err) {
+          firstFocus.focus();
+        }
       }
-      showClientMsg("Please fill in every required field and choose whether to share the address with Google Maps.");
+      var message = "Complete the required fields in Step " + stepNum + " (" + LABELS[stepNum - 1] + ").";
+      if (consentMissing) {
+        message += " Choose whether to share the address with Google Maps.";
+      }
+      showClientMsg(message);
     }
     return ok;
   }
