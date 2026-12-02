@@ -114,7 +114,7 @@ Enter a username, email address, and password when prompted. Then open the
 forwarded development URL, append `/DJadmin/` to that URL.
 
 This account uses Django's admin login at `/DJadmin/`. The website's regular
-login and custom admin area at `/admin/` use separate accounts.
+login and moderation dashboard at `/moderator/` use separate accounts.
 
 ## Running the production server
 

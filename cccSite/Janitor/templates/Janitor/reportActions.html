@@ -1,0 +1,11 @@
+<ul>
+  {% for report in reports %}
+    <li>{{ report.reason|linebreaksbr }}</li>
+  {% endfor %}
+</ul>
+<form action="{% url 'Janitor:reportList' %}" method="post">
+  {% csrf_token %}
+  <input type="hidden" name="type" value="{{ report_type }}">
+  <input type="hidden" name="pk" value="{{ target.pk }}">
+  <button type="submit">Clear reports</button>
+</form>
