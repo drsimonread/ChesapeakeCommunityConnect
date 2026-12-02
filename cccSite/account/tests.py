@@ -448,6 +448,7 @@ class AccountViewsTest(TestCase):
                 "firstName": "Test",
                 "lastName": "User",
                 "location": "Unrecognized place",
+                "google_maps_consent": "on",
                 "content": "A forum description",
                 "associated": "yes",
                 "private_public": "public",

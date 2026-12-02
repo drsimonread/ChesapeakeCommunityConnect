@@ -204,6 +204,20 @@
                 <div class="map-search-block">
                   {{ guest_post_form.google_maps_consent }}
                   <label for="{{ guest_post_form.google_maps_consent.id_for_label }}">{{ guest_post_form.google_maps_consent.label }}</label>
+                  {% if GOOGLE_API_KEY %}
+                  <button type="button" class="third-party-choice"
+                          data-google-maps-choice data-google-choice-manual
+                          data-google-choice-no-remember
+                          data-google-choice-storage-key="ccc-google-places-enabled"
+                          data-google-maps-key="{{ GOOGLE_API_KEY }}"
+                          data-google-maps-libraries="places"
+                          data-google-maps-callback="initGuestAddressAutocomplete"
+                          data-requires-google-maps-consent="{{ guest_post_form.google_maps_consent.id_for_label }}"
+                          data-google-choice-status="google-address-status">
+                    Enable Google Maps address suggestions
+                  </button>
+                  <p id="google-address-status" class="third-party-choice-status" role="status" hidden></p>
+                  {% endif %}
                   {{ guest_post_form.google_maps_consent.errors }}
                 </div>
 

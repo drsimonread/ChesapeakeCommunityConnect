@@ -202,6 +202,80 @@ async function initMap() {
     }
 }
 
+function setAddressStatus(message) {
+    const status = document.getElementById("google-address-status");
+    if (status) {
+        status.hidden = false;
+        status.textContent = message;
+    }
+}
+
+async function initGuestAddressAutocomplete() {
+    const address = document.getElementById("address");
+    if (!address || address.tagName === "GMP-PLACE-AUTOCOMPLETE") return;
+
+    try {
+        const { PlaceAutocompleteElement } = await google.maps.importLibrary("places");
+        const autocomplete = new PlaceAutocompleteElement({
+            name: address.name,
+            maxlength: address.maxLength,
+            value: address.value,
+            placeholder: address.labels[0]?.textContent.replace(/:\s*$/, "") || "Address",
+            noInputIcon: true,
+        });
+        autocomplete.id = address.id;
+        autocomplete.className = address.className;
+
+        let selectedPlace;
+        autocomplete.addEventListener("input", () => {
+            if (selectedPlace) {
+                document.getElementById("city").value = "";
+                document.getElementById("state").value = "";
+                document.getElementById("zipcode").value = "";
+            }
+            selectedPlace = undefined;
+        });
+        autocomplete.addEventListener("gmp-select", async ({ placePrediction }) => {
+            const place = placePrediction.toPlace();
+            selectedPlace = place;
+            autocomplete.value = placePrediction.text.toString();
+            autocomplete.dispatchEvent(new Event("input", { bubbles: true }));
+            selectedPlace = place;
+
+            try {
+                await place.fetchFields({ fields: ["addressComponents", "formattedAddress"] });
+            } catch (error) {
+                console.warn("Could not retrieve the selected address details.", error);
+                setAddressStatus("Address details could not be filled. You can enter them manually.");
+                return;
+            }
+            if (selectedPlace !== place) return;
+
+            autocomplete.value = place.formattedAddress || autocomplete.value;
+            const components = place.addressComponents || [];
+            const component = (type) => components.find((item) => item.types.includes(type));
+            const city = component("locality") || component("postal_town");
+            const state = component("administrative_area_level_1");
+            const postalCode = component("postal_code");
+            const postalSuffix = component("postal_code_suffix");
+
+            if (city) document.getElementById("city").value = city.longText;
+            if (state) document.getElementById("state").value = state.shortText;
+            if (postalCode) {
+                document.getElementById("zipcode").value =
+                    `${postalCode.longText}${postalSuffix ? `-${postalSuffix.longText}` : ""}`;
+            }
+            setAddressStatus("Address suggestions are enabled. City, state, and ZIP fill when available.");
+        });
+
+        address.replaceWith(autocomplete);
+        setAddressStatus("Address suggestions are enabled. Choose a suggestion to fill address details.");
+    } catch (error) {
+        console.error("Unable to enable Google Maps address suggestions.", error);
+        setAddressStatus("Address suggestions could not be loaded. You can enter the address manually.");
+    }
+}
+
 // ---- map filter (issue #78) ----
 // filters the pins and the "Upload descriptions" list as the user types or ticks topics, without reloading
 // the page. it matches what the server does for ?q= and t=: the text must appear in the title or content,
