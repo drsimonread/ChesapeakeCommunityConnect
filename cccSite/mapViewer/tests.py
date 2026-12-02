@@ -406,3 +406,52 @@ class GuestPostTests(TestCase):
         self.assertTrue(response.context["guest_post_open"])
         self.assertContains(response, "We couldn&#x27;t find that address.")
         self.assertFalse(MapPost.objects.exists())
+
+
+# issue #78: the map filter works on the page without reloading, so the page sends every visible post
+# (with its text and topics), and the topics list has a search box
+class MapFilterTests(TestCase):
+    def setUp(self):
+        self.oysters = MapTag.objects.create(name="Oysters")
+        self.history = MapTag.objects.create(name="History")
+        self.reef = MapPost.objects.create(title="Reef restoration", content="Rebuilding the oyster reef",
+                                           description="reef", geoCode={"lat": 38.1, "lng": -76.4}, visibility=1)
+        self.reef.tags.set([self.oysters])
+        self.walk = MapPost.objects.create(title="History walk", content="Colonial sites",
+                                           description="walk", geoCode={"lat": 38.2, "lng": -76.4}, visibility=1)
+        self.walk.tags.set([self.history])
+        MapPost.objects.create(title="Pending post", content="oyster", description="p",
+                               geoCode={"lat": 38.3, "lng": -76.4}, visibility=0)
+
+    def map_data(self, response):
+        import json
+        return {item["fields"]["title"]: item["fields"] for item in json.loads(response.context["widgets"])}
+
+    def test_page_sends_every_visible_post_with_text_and_topics(self):
+        response = self.client.get(reverse("mapViewer:default") + "?q=oyster")
+        data = self.map_data(response)
+        self.assertEqual(set(data), {"Reef restoration", "History walk"})  # filtered on the page, not the server
+        self.assertEqual(data["Reef restoration"]["content"], "Rebuilding the oyster reef")
+        self.assertEqual(data["Reef restoration"]["tags"], [self.oysters.pk])
+
+    def test_url_filter_still_hides_non_matching_uploads(self):
+        response = self.client.get(reverse("mapViewer:default") + f"?q=oyster&t={self.oysters.pk}")
+        self.assertContains(response, f'data-post-id="{self.reef.pk}">', html=False)
+        self.assertContains(response, f'data-post-id="{self.walk.pk}" hidden>', html=False)
+        self.assertNotContains(response, "Pending post")
+        self.assertContains(response, '<p id="uploads-empty" hidden>', html=False)
+
+    def test_no_matches_shows_message(self):
+        response = self.client.get(reverse("mapViewer:default") + "?q=nothing-matches")
+        self.assertContains(response, '<p id="uploads-empty">', html=False)
+
+    def test_topics_can_be_searched(self):
+        response = self.client.get(reverse("mapViewer:default"))
+        self.assertContains(response, 'id="topic-search"')
+        self.assertContains(response, 'id="filter-count"')
+
+    def test_clear_filters_hidden_until_a_filter_is_set(self):
+        self.assertContains(self.client.get(reverse("mapViewer:default")), 'id="clear-filters"')
+        self.assertRegex(self.client.get(reverse("mapViewer:default")).content.decode(), r'id="clear-filters"[^>]*hidden')
+        filtered = self.client.get(reverse("mapViewer:default") + "?q=reef").content.decode()
+        self.assertNotRegex(filtered, r'id="clear-filters"[^>]*hidden')

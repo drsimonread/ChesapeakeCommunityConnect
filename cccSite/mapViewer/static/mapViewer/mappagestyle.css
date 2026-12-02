@@ -418,6 +418,26 @@
     color: #8A6900;
 }
 
+/* issue #78: topic search, "no topics match" and the live result count */
+.map-filter-clear[hidden],
+.upload-description[hidden],
+.map-tag-row[hidden] {
+    display: none;
+}
+
+.map-tag-empty {
+    margin: 0;
+    color: #00205C;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.map-filter-count {
+    margin: 0;
+    color: #00205C;
+    font-size: 14px;
+}
+
 /* -------------------------
    CREATE POST PANEL
    ------------------------- */

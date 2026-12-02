@@ -94,6 +94,10 @@ def viewMap(request):
                 postInz.tags.set(postingForm.cleaned_data['tags']) #set the post's tags according to selected tags
     else: #if not POST, create a post form with no initial data
         postingForm = MakePostForm()
+    # filtering (issue #78): the page gets every visible post, and map-script.js filters the pins and the
+    # upload list as the user types or ticks topics, without reloading. the ?q= and t= values in the url are
+    # still applied here, so a filtered link (or a browser without JavaScript) shows the right uploads
+    all_posts = posts
     contQuery = request.GET.get("q") #get content and tag query from url
     tagQuery = request.GET.getlist("t")
     searchForm = SearchPostsForm(request.GET) #create a search form from url
@@ -102,15 +106,18 @@ def viewMap(request):
     if tagQuery:
         for tag in tagQuery:
             posts=posts.filter(tags__pk=tag)
+    matching_ids = set(posts.values_list("pk", flat=True))
     widgets = serializers.serialize(
         "json",
-        posts,
-        fields=("title", "description", "geoCode"),
+        all_posts,
+        fields=("title", "description", "content", "geoCode", "tags"),
     )
     #print(widgets)  # Temporary print statement to check the output
     return render(request, 'mapViewer/mapPage.html', {'widgets': widgets,
                                                       'searchForm' : searchForm,
                                                       'posts': posts,
+                                                      'all_posts': all_posts,
+                                                      'matching_ids': matching_ids,
                                                       'GOOGLE_API_KEY': settings.GOOGLE_API_KEY,
                                                       'guest_post_form': guest_post_form,
                                                       'guest_post_open': guest_post_open,
