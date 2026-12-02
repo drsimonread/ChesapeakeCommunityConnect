@@ -1,0 +1,131 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'base/privacy-notices.css' %}">
+<title>Cookie Notice — Chesapeake Community Connect</title>
+{% endblock head %}
+
+{% block content %}
+<main class="privacy-page">
+    <header class="privacy-page__header">
+        <p class="privacy-page__eyebrow">Chesapeake Community Connect</p>
+        <h1>Cookie notice</h1>
+        <p>Version 0.1 · Draft · 2 December 2026 · Not yet approved</p>
+    </header>
+
+    <aside class="privacy-draft-warning" role="note">
+        <strong>Draft for review.</strong> CCC uses Google Maps and Google sign-in scripts on some pages, and
+        saves unfinished contributor-post drafts in browser local storage. This list covers CCC's two configured
+        first-party cookies; third-party cookie and storage behavior must be checked before approval.
+    </aside>
+
+    <section>
+        <h2>What are cookies?</h2>
+        <p>
+            Cookies are small pieces of information stored by your browser. CCC's two first-party cookies support
+            security and site functionality. The application does not configure an analytics or advertising cookie.
+            The contributor-post form also uses browser local storage for an unfinished draft; this is described below
+            but is not a cookie.
+        </p>
+    </section>
+
+    <section>
+        <h2>Other browser storage used by CCC</h2>
+        <p>
+            The create-post form saves an unfinished contributor draft in your browser's local storage under
+            <code>ccc-create-forum-draft-v3</code>. It may include the post title, first and last name, address,
+            description, selected tags and form choices. The draft is stored on the device/browser and is not sent
+            to CCC until you submit the form. It can remain after you close the browser; use the form's discard
+            control or clear this site's browser data to remove it. Submitting the form also clears the local draft.
+        </p>
+        <p>
+            This local storage is separate from the two cookies above. Google Maps and sign-in services may also use
+            other browser technologies; their behavior has not yet been fully inventoried.
+        </p>
+    </section>
+
+    <section>
+        <h2>Cookies set by CCC</h2>
+        <div class="privacy-table-wrap">
+            <table class="privacy-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Cookie</th>
+                        <th scope="col">Purpose</th>
+                        <th scope="col">Typical lifetime in current configuration</th>
+                        <th scope="col">Necessary?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>csrftoken</code></td>
+                        <td>Helps protect forms from cross-site request forgery.</td>
+                        <td>Up to one year, based on the current Django default.</td>
+                        <td>Yes, for security of form submissions.</td>
+                    </tr>
+                    <tr>
+                        <td><code>sessionid</code></td>
+                        <td>Links your browser to server-side session data, including sign-in state.</td>
+                        <td>Up to two weeks, based on the current Django default.</td>
+                        <td>Yes, for session and account functionality.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p>
+            These are the default Django cookie names and lifetimes; the project settings do not currently override
+            them. The session data is stored server-side by Django's default session configuration unless production
+            settings override it. The responsible operator should verify the live configuration.
+        </p>
+    </section>
+
+    <section>
+        <h2>Third-party services</h2>
+        <p>
+            Google Maps and Google sign-in content load on some CCC pages. When your browser connects to Google,
+            Google may receive network and device information and may use cookies or similar technologies under its
+            own terms. CCC has not yet completed a browser-level inventory of those technologies or confirmed whether
+            consent or another choice is required before loading them. This notice does not claim that Google's
+            technologies are limited to the two CCC cookies listed above.
+        </p>
+        <p>
+            The Google sign-in callback also checks a cookie named <code>g_csrf_token</code> as part of its request
+            validation. The project does not configure that cookie's lifetime or browser attributes; its issuer and
+            behavior should be confirmed in the live sign-in flow. Google sign-in is optional; the local sign-in
+            method does not use this cookie.
+        </p>
+        <p>
+            CCC also loads the Boxicons stylesheet from unpkg.com, and some older page templates load Bulma styles
+            from jsDelivr. Those providers receive browser requests when their assets are loaded. Their cookie and
+            storage behavior has not been separately inventoried.
+        </p>
+        <ul>
+            <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
+            <li><a href="https://policies.google.com/technologies/cookies">Google information about cookies</a></li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Managing cookies</h2>
+        <p>
+            You can manage or delete cookies in your browser settings. Blocking the necessary cookies may prevent
+            sign-in or form submissions from working. Browser controls do not necessarily stop all data sent when
+            third-party Maps or sign-in content is loaded.
+        </p>
+    </section>
+
+    <section>
+        <h2>Questions and version</h2>
+        <p>
+            For questions while the official privacy contact is being confirmed, use the
+            <a href="{% url 'boiler:help' %}">Help/FAQs contact form</a>. See the
+            <a href="{% url 'boiler:privacy_notice' %}">privacy notice</a> for information about data use and rights.
+        </p>
+        <p>
+            Version 0.1 is a draft dated 2 December 2026. The controller must review the Google scripts, browser
+            behavior, consent requirements, and live cookie configuration before approving an updated version.
+        </p>
+    </section>
+</main>
+{% endblock content %}

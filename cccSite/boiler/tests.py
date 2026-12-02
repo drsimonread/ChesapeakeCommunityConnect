@@ -2,10 +2,15 @@
 
 # Create your tests here.
 from django.test import TestCase
+from django.contrib.staticfiles import finders
 from boiler.models import Message, MessageForm  
 from django.utils import timezone
 from django.core.exceptions import ValidationError
 from django.urls import reverse
+
+from account.models import Member
+from mapViewer.models import MapPost, PostComment
+from Janitor.models import CommentReport, PostReport, UserReport
 
 
 class MessageModelTests(TestCase):
@@ -81,5 +86,110 @@ class MessageFormTests(TestCase):
         self.assertEqual(form.fields['email'].widget.attrs['placeholder'], 'Email address')
         self.assertEqual(form.fields['subject'].widget.attrs['placeholder'], 'Subject')
         self.assertEqual(form.fields['message'].widget.attrs['placeholder'], 'Message')
+
+
+class PrivacyNoticeTests(TestCase):
+
+    def test_notice_pages_are_available_and_link_to_each_other(self):
+        privacy_response = self.client.get(reverse("boiler:privacy_notice"))
+        cookie_response = self.client.get(reverse("boiler:cookie_notice"))
+
+        self.assertEqual(privacy_response.status_code, 200)
+        self.assertContains(privacy_response, "Version 0.1")
+        self.assertContains(privacy_response, "Not yet approved")
+        self.assertContains(privacy_response, reverse("boiler:cookie_notice"))
+        self.assertEqual(cookie_response.status_code, 200)
+        self.assertContains(cookie_response, "Version 0.1")
+        self.assertContains(cookie_response, "csrftoken")
+        self.assertContains(cookie_response, "sessionid")
+        self.assertContains(cookie_response, "g_csrf_token")
+        self.assertContains(cookie_response, reverse("boiler:privacy_notice"))
+
+    def test_notice_stylesheet_is_discoverable_by_staticfiles(self):
+        self.assertIsNotNone(finders.find("base/privacy-notices.css"))
+
+    def test_personal_data_forms_link_to_notices(self):
+        urls = (
+            reverse("account:signup"),
+            reverse("account:signin"),
+            reverse("account:signin_form"),
+            reverse("account:forgot_password"),
+            reverse("boiler:help"),
+            reverse("mapViewer:post_list"),
+            reverse("mapViewer:default") + "?guest_post=open",
+        )
+
+        for url in urls:
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, 200)
+                self.assertGreaterEqual(
+                    response.content.decode().count(reverse("boiler:privacy_notice")),
+                    2,
+                )
+                self.assertGreaterEqual(
+                    response.content.decode().count(reverse("boiler:cookie_notice")),
+                    2,
+                )
+
+    def test_signed_in_contributor_and_moderator_forms_link_to_notices(self):
+        member = Member.objects.create(
+            name="Privacy Test Member",
+            email="privacy@example.com",
+            ranking=99,
+        )
+        post = MapPost.objects.create(
+            title="Privacy test post",
+            content="Post content",
+            author=member,
+            description="Post description",
+            geoCode={"lat": 38.98, "lng": -76.49},
+            visibility=1,
+        )
+        PostComment.objects.create(
+            post=post,
+            author=member,
+            content="A comment",
+        )
+        comment = PostComment.objects.get(post=post)
+        MapPost.objects.create(
+            title="Pending privacy test post",
+            content="Pending post content",
+            author=member,
+            description="Pending post description",
+            geoCode={"lat": 38.98, "lng": -76.49},
+            visibility=0,
+        )
+        PostReport.objects.create(post=post, reason="Post report reason")
+        CommentReport.objects.create(comment=comment, reason="Comment report reason")
+        UserReport.objects.create(account=member, reason="Member report reason")
+        session = self.client.session
+        session["user"] = member.pk
+        session["rank"] = member.ranking
+        session.save()
+
+        urls = (
+            reverse("account:manage"),
+            reverse("account:create_forum"),
+            reverse("account:account_list"),
+            reverse("mapViewer:post_detail", args=[post.pk]),
+            reverse("Janitor:pending_posts"),
+            reverse("Janitor:manage_user", args=[member.pk]),
+            reverse("Janitor:reportList"),
+            reverse("Janitor:tagList"),
+        )
+
+        for url in urls:
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, 200)
+                self.assertGreaterEqual(
+                    response.content.decode().count(reverse("boiler:privacy_notice")),
+                    2,
+                )
+                self.assertGreaterEqual(
+                    response.content.decode().count(reverse("boiler:cookie_notice")),
+                    2,
+                )
 
 

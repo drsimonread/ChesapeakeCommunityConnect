@@ -30,6 +30,7 @@
   <div class="cf-form-layout__main">
     <form class="cf-form cf-gf-form" id="cf-create-forum-form" action="{% if editing_forum %}{% url 'account:edit_forum' editing_forum.pk %}{% else %}{% url 'account:create_forum' %}{% endif %}" method="post" enctype="multipart/form-data" role="form" novalidate>
       {% csrf_token %}
+      {% include "privacy_notice_links.html" %}
 
       <div class="cf-create-shell">
       {% if form.non_field_errors %}

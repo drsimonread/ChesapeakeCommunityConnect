@@ -52,6 +52,10 @@
         <div class="footer-content">
             <img src="{%static 'base/assets/smcm-logo.png' %}" alt="SMCM Logo" id="smcm-logo">
             &copy; 2026 SMCM Capstone Website
+            <nav class="footer-privacy-links" aria-label="Privacy information">
+                <a href="{% url 'boiler:privacy_notice' %}">Privacy notice</a>
+                <a href="{% url 'boiler:cookie_notice' %}">Cookie notice</a>
+            </nav>
         </div>
     </footer>
 

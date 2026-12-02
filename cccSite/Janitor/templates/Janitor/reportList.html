@@ -5,7 +5,7 @@
 Post Reports <br>
 {%if pList%}
 {%for entry in pList %}
-<button class="accordion">{{entry.0.title}} - {{entry.0.num_reports}} Reports <form action="{%url 'Janitor:reportList' %}" method="post">{%csrf_token%}
+<button class="accordion">{{entry.0.title}} - {{entry.0.num_reports}} Reports <form action="{%url 'Janitor:reportList' %}" method="post">{%csrf_token%}{% include "privacy_notice_links.html" %}
     <input type="hidden" name= "type" value="post">
     <input type="hidden" name= "pk" value="{{entry.0.pk}}">
     <input type="submit" value="Clear Reports">
@@ -23,7 +23,7 @@ No reports!
 <br>Comment Reports <br>
 {%if cList%}
 {%for entry in cList %}
-<button class="accordion">{{entry.0.author}} - {{entry.0.num_reports}} Reports <form action="{%url 'Janitor:reportList' %}" method="post">{%csrf_token%}
+<button class="accordion">{{entry.0.author}} - {{entry.0.num_reports}} Reports <form action="{%url 'Janitor:reportList' %}" method="post">{%csrf_token%}{% include "privacy_notice_links.html" %}
     <input type="hidden" name= "type" value="comment">
     <input type="hidden" name= "pk" value="{{entry.0.pk}}">
     <input type="submit" value="Clear Reports">
@@ -42,7 +42,7 @@ No reports!
 <br>User Reports <br>
 {%if uList%}
 {%for entry in uList %}
-<button class="accordion">{{entry.0.name}} - {{entry.0.num_reports}} Reports <form action="{%url 'Janitor:reportList' %}" method="post">{%csrf_token%}
+<button class="accordion">{{entry.0.name}} - {{entry.0.num_reports}} Reports <form action="{%url 'Janitor:reportList' %}" method="post">{%csrf_token%}{% include "privacy_notice_links.html" %}
     <input type="hidden" name= "type" value="user">
     <input type="hidden" name= "pk" value="{{entry.0.pk}}">
     <input type="submit" value="Clear Reports">

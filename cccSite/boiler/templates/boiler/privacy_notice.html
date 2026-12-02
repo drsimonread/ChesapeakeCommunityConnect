@@ -1,0 +1,162 @@
+{% extends "base/base.html" %}
+{% load static %}
+
+{% block head %}
+<link rel="stylesheet" href="{% static 'base/privacy-notices.css' %}">
+<title>Privacy Notice — Chesapeake Community Connect</title>
+{% endblock head %}
+
+{% block content %}
+<main class="privacy-page">
+    <header class="privacy-page__header">
+        <p class="privacy-page__eyebrow">Chesapeake Community Connect</p>
+        <h1>Privacy notice</h1>
+        <p>Version 0.1 · Draft · 2 December 2026 · Not yet approved</p>
+    </header>
+
+    <aside class="privacy-draft-warning" role="note">
+        <strong>Draft for review.</strong> The data controller and several operational details have not yet been confirmed.
+        This notice is not approved. The project lead, professor, and responsible institution must review it before it is treated as the final privacy notice.
+    </aside>
+
+    <section>
+        <h2>Who is responsible?</h2>
+        <p>
+            Chesapeake Community Connect (CCC) is a capstone website project for sharing community information.
+            The legal organisation responsible for deciding why and how personal information is used (the data controller),
+            and its official privacy contact, are still to be confirmed. We will update this notice when they are confirmed.
+        </p>
+        <p>
+            While that contact is being confirmed, you can contact the project team through the
+            <a href="{% url 'boiler:help' %}">Help/FAQs contact form</a>. Please mark your message “Privacy request.”
+            That form stores messages in the CCC application database and is not yet a confirmed data-subject request channel.
+            Do not include passwords or sensitive information in your message.
+        </p>
+    </section>
+
+    <section>
+        <h2>What information do we use, and why?</h2>
+        <p>
+            The site may process information you provide, information about your use of the site, and information
+            included in public submissions. Free-text posts, comments, reports, and messages may contain details
+            about you or another person. Please do not include sensitive or unnecessary personal details.
+        </p>
+        <ul>
+            <li><strong>Accounts:</strong> email, username, display name, password hash, profile details and profile image, to review account requests, provide accounts, and support sign-in.</li>
+            <li><strong>Map submissions:</strong> title, description, post text, location/address, geocoding result, tags, and (for guest submissions) contact email, to review and display community locations and follow up on guest submissions.</li>
+            <li><strong>Comments and reports:</strong> comment text, related post and author, and report reasons, to support discussion and moderation.</li>
+            <li><strong>Contact messages:</strong> name, email, subject and message, to respond to questions.</li>
+            <li><strong>Technical information:</strong> session and security-cookie data and service logs, to support sign-in, protect forms, operate and troubleshoot the site. The precise production log fields are still being checked.</li>
+            <li><strong>Unsubmitted contributor-post drafts:</strong> title, contributor names, address, description and form choices are saved in your browser's local storage so the create-post form can restore an unfinished draft. This stays on that browser until discarded, submitted, or browser data is cleared; it has no automatic expiry.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Proposed lawful bases</h2>
+        <p>
+            The bases below are proposals in a draft assessment, not approved legal decisions. The responsible data
+            controller must confirm which basis applies to each purpose before this notice is final.
+        </p>
+        <ul>
+            <li><strong>Accounts and requested account services:</strong> contract or steps requested before a contract, only where the processing is necessary for that relationship.</li>
+            <li><strong>Posts and map features:</strong> a requested service may be relevant for the contributor's own information. The controller must separately assess information about other identifiable people and any public-location details.</li>
+            <li><strong>Moderation and security:</strong> legitimate interests may be relevant, subject to a documented necessity and balancing assessment.</li>
+            <li><strong>Contact enquiries:</strong> the basis depends on the type of enquiry; steps requested before a service relationship or legitimate interests may be relevant.</li>
+            <li><strong>Google Maps and sign-in services:</strong> the controller must assess the specific data flows and any consent or other requirements that apply. Loading a third-party service is not covered by one blanket basis.</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>Who receives information?</h2>
+        <p>
+            Information is processed by the CCC application and may be accessible to authorised project operators
+            and moderators. Approved public submissions and profile information may be visible to site visitors.
+            Guest contact email is intended for follow-up and moderation, not public display.
+        </p>
+        <p>
+            The site uses Google Maps services for maps and address lookup, and Google Identity for Google sign-in.
+            The application is configured for Google Cloud hosting. The live MariaDB host and email provider have
+            not been confirmed. Provider roles, access, service regions, and applicable processor terms are still
+            being reviewed. Google or other third-party services may receive technical information when your browser
+            loads their content. The site also loads the Boxicons stylesheet from unpkg.com; some older page templates
+            load Bulma styles from jsDelivr. These content providers receive browser requests when those assets load.
+        </p>
+    </section>
+
+    <section>
+        <h2>International transfers</h2>
+        <p>
+            The project has not yet verified the production hosting region, database and backup locations,
+            provider support access, or all Google service data flows. We therefore cannot confirm in this draft
+            whether personal information is transferred internationally or which safeguard applies. The responsible
+            controller must verify locations and document any required transfer mechanism before approving this notice.
+        </p>
+    </section>
+
+    <section>
+        <h2>How long do we keep information?</h2>
+        <p>
+            The application does not currently document approved retention periods for accounts, rejected account
+            requests, submissions, comments, reports, contact messages, logs, media, or backups. The controller must
+            set and publish periods and confirm how deletion applies to backups before this notice is final.
+            Password-reset links are configured to expire after one hour; this does not establish how long copies
+            of emails or logs are retained.
+        </p>
+    </section>
+
+    <section>
+        <h2>Your rights</h2>
+        <p>
+            Where applicable law, including the GDPR, gives you these rights, you may ask the responsible controller to:
+        </p>
+        <ul>
+            <li>Access your personal information and receive a copy.</li>
+            <li>Correct inaccurate or incomplete information.</li>
+            <li>Delete information in circumstances where the right to erasure applies.</li>
+            <li>Restrict processing in circumstances where that right applies.</li>
+            <li>Receive or request transfer of information you provided, where the right to portability applies.</li>
+            <li>Object to processing based on public task or legitimate interests, where the right applies.</li>
+            <li>Withdraw consent at any time where processing relies on consent. Withdrawal does not affect processing that took place before withdrawal.</li>
+            <li>Not be subject to a decision based solely on automated processing, including profiling, that has legal or similarly significant effects, where the applicable right applies; this may include asking for human intervention, sharing your view, or challenging the decision. No such decision-making is identified in the current application review; this must be verified.</li>
+        </ul>
+        <p>
+            To make a request while the official privacy contact is being confirmed, use the
+            <a href="{% url 'boiler:help' %}">Help/FAQs contact form</a> and mark the message “Privacy request.”
+            The responsible controller may need to verify your identity and will determine how to respond under applicable law.
+        </p>
+    </section>
+
+    <section>
+        <h2>Complaints</h2>
+        <p>
+            If the GDPR applies to your information, you may have the right to complain to a data protection
+            supervisory authority, including an authority where you live, work, or where you believe an infringement
+            occurred. You may also contact the responsible controller first, once its official contact is published.
+            The relevant authority depends on your circumstances and applicable law.
+        </p>
+        <p>
+            <a href="https://edpb.europa.eu/about-edpb/about-edpb/members_en">Find a national data protection authority</a>.
+        </p>
+    </section>
+
+    <section>
+        <h2>Cookies</h2>
+        <p>
+            CCC uses two first-party cookies for core site security and session functionality. See the
+            <a href="{% url 'boiler:cookie_notice' %}">cookie notice</a> for their names and purposes.
+            The optional Google sign-in flow also checks a <code>g_csrf_token</code> cookie; Google Maps and sign-in
+            content may use additional cookies or similar technologies. Those technologies and whether a choice is
+            required still need review.
+        </p>
+    </section>
+
+    <section>
+        <h2>Changes and version</h2>
+        <p>
+            Version 0.1 is a draft dated 2 December 2026. We will update the version and date when the controller
+            approves changes. This draft must be checked against the live providers, approved lawful bases, retention
+            schedule, and data map before it is presented as final.
+        </p>
+    </section>
+</main>
+{% endblock content %}

@@ -158,6 +158,7 @@
 
     <div class="dir-search__panel">
       <form class="dir-search__bar" method="get" action="{% url 'account:account_list' %}" role="search" aria-label="Search contributors by username">
+        {% include "privacy_notice_links.html" %}
         <div class="dir-search__field-block">
           <label class="dir-search__label" for="id_q">Username</label>
           <div class="dir-search__field">

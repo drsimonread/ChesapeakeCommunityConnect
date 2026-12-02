@@ -11,6 +11,7 @@
 <div id="content" class="body">
     <h1>Chesapeake Community Connect</h1>
     <form action="{% url 'mapViewer:post_list' %}" id="contact-form" method="get">
+        {% include "privacy_notice_links.html" %}
         {{form.as_p}}
         <input type="submit" value="Submit">
     </form>

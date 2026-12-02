@@ -23,6 +23,7 @@
     {% endif %}
     <form action="{% url 'Janitor:pending_posts' %}" method="post">
       {% csrf_token %}
+      {% include "privacy_notice_links.html" %}
       <input type="hidden" name="pk" value="{{ post.pk }}">
       <button type="submit" name="action" value="approve">Approve</button>
       <button type="submit" name="action" value="reject">Reject</button>
