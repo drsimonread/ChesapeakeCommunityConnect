@@ -180,6 +180,7 @@ def viewMap(request):
         "json",
         all_posts,
         fields=("title", "description", "content", "geoCode", "tags"),
+        use_natural_foreign_keys=True,
     )
     #print(widgets)  # Temporary print statement to check the output
     return render(request, 'mapViewer/mapPage.html', {'widgets': widgets,
@@ -316,9 +317,9 @@ def get_posts_and_tags(request):
                 "title": post.title,
                 "description": post.description,
                 "geoCode": post.geoCode,
-                "tags": [tag.name for tag in post.tags.all()]
+                "tags": [{ "name": tag.name, "color": tag.color } for tag in post.tags.all()]
             })
     
-    tag_data = [tag.name for tag in tags]
+    tag_data = [{ "name": tag.name, "color": tag.color } for tag in tags]
 
     return JsonResponse({"posts": post_data, "tags": tag_data})

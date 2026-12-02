@@ -54,6 +54,7 @@ function closeInfoWindows() {
 
 function openPostListMarker(group) {
     const postCount = group.posts.length;
+    const tagColor = group.posts[0].fields.tags?.[0]?.color || "#b42318";
     const markerContent = document.createElement("div");
     markerContent.style.cssText =
         "display:flex;align-items:center;justify-content:center;" +
@@ -99,12 +100,13 @@ function openIndividualMarker(item, position) {
     const title = escapeHtml(item.fields.title);
     const description = escapeHtml(item.fields.description);
     const forumURL = `${window.location.origin}${window.location.pathname}post/${item.pk}`;
+    const tagColor = item.fields.tags?.[0]?.color || "#1d4ed8";
     const markerContent = document.createElement("div");
     markerContent.style.cssText =
         "width:24px;height:24px;border:3px solid #fff;border-radius:50% 50% 50% 0;" +
-        "background:#1d4ed8;transform:rotate(-45deg);" +
+        "background:${tagColor};transform:rotate(-45deg);" +
         "box-shadow:0 2px 7px rgba(0,0,0,.45);";
-
+        
     const marker = new AdvancedMarkerElementClass({
         position,
         map,
@@ -191,6 +193,23 @@ async function initMap() {
         });
         const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
         AdvancedMarkerElementClass = AdvancedMarkerElement;
+<<<<<<< HEAD
+=======
+        locationGroups = new Map();
+
+        for (const item of forums) {
+            const position = getPosition(item);
+            if (!position) continue;
+
+            const locationKey = `${position.lat},${position.lng}`;
+            if (!locationGroups.has(locationKey)) {
+                locationGroups.set(locationKey, { position, posts: [] });
+            }
+            locationGroups.get(locationKey).posts.push(item);
+            const tagColor = item.fields.tags.length > 0 ? item.fields.tags[0].color : "#000000"; // Default color if no tags
+
+        }
+>>>>>>> f631a472 (Updated color to match changes in the code)
 
         // shows only the posts that match the filter, if one is set (issue #78)
         buildLocationGroups(matchingPosts(currentFilters()));

@@ -5,9 +5,16 @@ from django.urls import reverse
 
 
 class MapTag(models.Model):
+<<<<<<< HEAD
     name = models.CharField(max_length=50, unique=True)
+=======
+    name = models.CharField(max_length=40, unique=True)
+    color = models.CharField(max_length=7, default="#000000", unique=True)  # Hex color code
+>>>>>>> f631a472 (Updated color to match changes in the code)
     def __str__(self):
         return self.name
+    def natural_key(self):
+        return {"name": self.name, "color": self.color}
 
 # this will be the ideal post model. we would serialize this to widgets using djangos JSON serialize functionality on the specific fields
 class MapPost(models.Model):
