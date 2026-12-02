@@ -182,7 +182,9 @@ function renderMarkers() {
 
 async function initMap() {
     try {
-        map = new google.maps.Map(document.getElementById("map"), {
+        const mapElement = document.getElementById("map");
+        mapElement.hidden = false;
+        map = new google.maps.Map(mapElement, {
             center: { lat: 38.9, lng: -77.0 }, // Chesapeake Bay Area
             zoom: 8,
             mapId: '946a9c10600de2ba'
@@ -194,39 +196,6 @@ async function initMap() {
         buildLocationGroups(matchingPosts(currentFilters()));
         renderMarkers();
         map.addListener("zoom_changed", renderMarkers);
-        const addressInput = document.getElementById("address");
-
-        if (addressInput) {
-
-            const autocomplete = new google.maps.places.Autocomplete(addressInput, {
-                types: ["address"],
-                componentRestrictions: { country: "us" }
-            });
-
-            autocomplete.addListener("place_changed", () => {
-
-                const place = autocomplete.getPlace();
-
-                if (!place.geometry) return;
-
-                for (const component of place.address_components) {
-
-                    const types = component.types;
-
-                    if (types.includes("locality")) {
-                        document.getElementById("city").value = component.long_name;
-                    }
-
-                    if (types.includes("administrative_area_level_1")) {
-                        document.getElementById("state").value = component.short_name;
-                    }
-
-                    if (types.includes("postal_code")) {
-                        document.getElementById("zipcode").value = component.long_name;
-                    }
-                }
-            });
-        }
     } catch (error) {
         console.error("Unable to initialize Google Maps.", error);
         showMapError("The map could not be loaded. Please verify the Google Maps API key and website restrictions.");

@@ -24,3 +24,11 @@ def contact(request):
     else:
         form=models.MessageForm()
     return render(request, "boiler/help.html", {'form' : form})
+
+
+def privacy_notice(request):
+    return render(request, "boiler/privacy_notice.html")
+
+
+def cookie_notice(request):
+    return render(request, "boiler/cookie_notice.html")

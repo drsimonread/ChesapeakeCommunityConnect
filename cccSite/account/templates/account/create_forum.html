@@ -30,6 +30,7 @@
   <div class="cf-form-layout__main">
     <form class="cf-form cf-gf-form" id="cf-create-forum-form" action="{% if editing_forum %}{% url 'account:edit_forum' editing_forum.pk %}{% else %}{% url 'account:create_forum' %}{% endif %}" method="post" enctype="multipart/form-data" role="form" novalidate>
       {% csrf_token %}
+      {% include "privacy_notice_links.html" %}
 
       <div class="cf-create-shell">
       {% if form.non_field_errors %}
@@ -130,6 +131,26 @@
           {% if form.location.help_text %}<p class="cf-field__help">{{ form.location.help_text }}</p>{% endif %}
           {{ form.location }}
           {{ form.location.errors }}
+        </div>
+        <div class="cf-field cf-gf-q">
+          {{ form.google_maps_consent }}
+          <label for="{{ form.google_maps_consent.id_for_label }}">{{ form.google_maps_consent.label }}</label>
+          <p class="cf-field__help">This is needed to place the forum on the map. Address suggestions are optional and only load after you enable them.</p>
+          {{ form.google_maps_consent.errors }}
+          {% if GOOGLE_API_KEY %}
+          <button type="button" class="third-party-choice"
+                  data-google-maps-choice data-google-choice-manual
+                  data-google-choice-no-remember
+                  data-google-choice-storage-key="ccc-google-places-enabled"
+                  data-google-maps-key="{{ GOOGLE_API_KEY }}"
+                  data-google-maps-libraries="places"
+                  data-google-maps-callback="initAutocomplete"
+                  data-requires-google-maps-consent="{{ form.google_maps_consent.id_for_label }}"
+                  data-google-choice-status="google-address-status">
+            Enable Google Maps address suggestions
+          </button>
+          <p id="google-address-status" class="third-party-choice-status" role="status" hidden></p>
+          {% endif %}
         </div>
         </section>
         <section class="cf-section" aria-labelledby="cf-sec-desc">
@@ -519,6 +540,14 @@
           if (!firstFocus) firstFocus = el;
         }
       }
+      var mapsConsent = document.getElementById("id_google_maps_consent");
+      if (!mapsConsent || !mapsConsent.checked) {
+        ok = false;
+        if (mapsConsent) {
+          markFieldInvalid(mapsConsent);
+          if (!firstFocus) firstFocus = mapsConsent;
+        }
+      }
     }
     if (!ok && firstFocus) {
       try {
@@ -527,7 +556,7 @@
       } catch (err) {
         firstFocus.focus();
       }
-      showClientMsg("Please fill in every required field in step 1 (title, names, address, and description).");
+      showClientMsg("Please fill in every required field and choose whether to share the address with Google Maps.");
     }
     return ok;
   }
@@ -718,7 +747,4 @@
   }
 })();
 </script>
-{% if GOOGLE_API_KEY %}
-<script src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_API_KEY|urlencode }}&amp;loading=async&amp;callback=initAutocomplete" async></script>
-{% endif %}
 {% endblock %}

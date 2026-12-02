@@ -19,7 +19,11 @@ class ProductionFileServingTests(SimpleTestCase):
         assets = {
             "base/basestyle.css": "text/css",
             "base/site-surface.css": "text/css",
+            "base/third-party-choice.css": "text/css",
+            "base/third-party-choice.js": "text/javascript",
+            "base/vendor/boxicons/css/boxicons.min.css": "text/css",
             "mapViewer/mappagestyle.css": "text/css",
+            "mapViewer/vendor/bulma.min.css": "text/css",
             "mapViewer/map-script.js": "text/javascript",
             "base/assets/smcm-seal.png": "image/png",
         }
@@ -61,6 +65,7 @@ class MapPostCreationTests(TestCase):
                 "title": "Community location",
                 "description": "A useful community location",
                 "location": "123 Main Street",
+                "google_maps_consent": "on",
                 "content": "A useful community location",
                 "geoResult": (
                     '{"geometry": {"location": {"lat": 38.98, "lng": -76.49}}}'
@@ -74,6 +79,23 @@ class MapPostCreationTests(TestCase):
             post.geoCode,
             {"geometry": {"location": {"lat": 38.98, "lng": -76.49}}},
         )
+
+    @override_settings(GOOGLE_API_KEY="test-google-key")
+    @patch("mapViewer.forms.googlemaps.Client")
+    def test_map_post_does_not_geocode_without_address_choice(self, client_factory):
+        response = self.client.post(
+            reverse("mapViewer:default"),
+            {
+                "title": "No-choice location",
+                "description": "A location without an address-sharing choice",
+                "location": "123 Main Street",
+                "content": "A location without an address-sharing choice",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(MapPost.objects.filter(title="No-choice location").exists())
+        client_factory.assert_not_called()
 
 
 class MapPostTagsTests(TestCase):
@@ -321,6 +343,7 @@ class GuestPostTests(TestCase):
             "city": "Anytown",
             "state": "MD",
             "zipcode": "20601",
+            "google_maps_consent": "on",
         }
 
     def test_map_page_offers_login_and_guest_paths(self):
@@ -406,6 +429,19 @@ class GuestPostTests(TestCase):
         self.assertTrue(response.context["guest_post_open"])
         self.assertContains(response, "We couldn&#x27;t find that address.")
         self.assertFalse(MapPost.objects.exists())
+
+    @override_settings(GOOGLE_API_KEY="test-google-key")
+    @patch("mapViewer.views.googlemaps.Client")
+    def test_guest_submission_does_not_geocode_without_address_choice(self, client_factory):
+        post_data = self.post_data.copy()
+        post_data.pop("google_maps_consent")
+
+        response = self.client.post(self.post_url, post_data)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context["guest_post_open"])
+        self.assertFalse(MapPost.objects.exists())
+        client_factory.assert_not_called()
 
 
 # issue #78: the map filter works on the page without reloading, so the page sends every visible post
