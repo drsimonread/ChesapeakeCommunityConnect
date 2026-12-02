@@ -813,3 +813,201 @@ class PasswordResetTest(TestCase):
         with self.assertLogs("account.views", level="ERROR"):
             response = self.request_link()
         self.assertContains(response, "we've sent it a link")
+
+
+# issue #150 (GDPR-08): deleting an account leaves no trace of the member in the database or the file store,
+# while their posts and comments stay as "Former member" and other people's replies survive
+import io
+import os
+import shutil
+import tempfile
+import time as _time
+
+from django.apps import apps
+from django.contrib.sessions.models import Session
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
+from django.db import models as _models
+from PIL import Image
+
+from Janitor.models import UserReport, PostReport
+from mapViewer.models import PostComment
+
+GEO = {"lat": 38.19, "lng": -76.43}
+
+
+def _png():
+    data = io.BytesIO()
+    Image.new("RGB", (4, 4), "navy").save(data, "PNG")
+    return SimpleUploadedFile("me.png", data.getvalue(), content_type="image/png")
+
+
+class AccountDeletionTest(TestCase):
+    def setUp(self):
+        self.media = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.media, ignore_errors=True)
+        media_override = override_settings(MEDIA_ROOT=self.media)
+        media_override.enable()
+        self.addCleanup(media_override.disable)
+
+        self.email = "deleteme@example.com"
+        self.name = "Unique Deletename"
+        self.member = Member.objects.create(name=self.name, email=self.email, about="Deletename's about text")
+        self.member.pic = _png()
+        self.member.save()
+        self.photo_path = self.member.pic.path
+        account = AccountCreation(member=self.member, email=self.email, username="deletename",
+                                  displayname=self.name, status="accepted", email_verified=True)
+        account.set_password("correct-horse-1")
+        account.save()
+        GLogIn.objects.create(googleID="google-sub-deletename", referTo=self.member)
+
+        self.other = Member.objects.create(name="Other Person", email="other@example.com")
+        self.post = MapPost.objects.create(title="Their post", content="c", description="d", geoCode=GEO,
+                                           author=self.member, visibility=1)
+        self.comment = PostComment.objects.create(post=self.post, author=self.member, content="their comment")
+        self.reply = PostComment.objects.create(post=self.post, author=self.other, parent=self.comment,
+                                                content="a reply by someone else")
+        UserReport.objects.create(account=self.member, reason="report about them")
+        PostReport.objects.create(post=self.post, reason="report about the post")
+
+        self.sign_in(self.client, self.member)
+        self.other_device = Client()
+        self.sign_in(self.other_device, self.member)
+
+    def sign_in(self, client, member):
+        session = client.session
+        session["user"] = member.pk
+        session["rank"] = member.ranking
+        session["name"] = member.name
+        session.save()
+
+    def delete(self, client=None, **data):
+        data = {"password": "correct-horse-1", "understand": "yes", **data}
+        with self.captureOnCommitCallbacks(execute=True):
+            return (client or self.client).post(reverse("account:delete_account"), data)
+
+    def assert_no_trace(self, pk):
+        # every text field of every row in every table: nothing mentions the member's email or name
+        for model in apps.get_models():
+            text_fields = [f.name for f in model._meta.get_fields()
+                           if isinstance(f, (_models.CharField, _models.TextField, _models.EmailField))]
+            for row in model.objects.all().values(*text_fields) if text_fields else []:
+                for value in row.values():
+                    self.assertNotIn(self.email, str(value).lower(), f"{model.__name__} still mentions the email")
+                    self.assertNotIn("deletename", str(value).lower(), f"{model.__name__} still mentions the member")
+        self.assertFalse(Member.objects.filter(pk=pk).exists())
+        for session in Session.objects.all():
+            self.assertNotEqual(session.get_decoded().get("user"), pk)
+        # the file store: the photo and the member's folder are gone
+        self.assertFalse(os.path.exists(self.photo_path))
+        self.assertFalse(os.path.exists(os.path.join(self.media, "users", str(pk))))
+
+    def assert_content_kept(self):
+        self.post.refresh_from_db()
+        self.comment.refresh_from_db()
+        self.assertIsNone(self.post.author)
+        self.assertTrue(self.post.author_deleted)
+        self.assertEqual(self.post.author_label, "Former member")
+        self.assertEqual(self.comment.author_label, "Former member")
+        self.assertTrue(PostComment.objects.filter(pk=self.reply.pk, parent=self.comment, author=self.other).exists())
+        self.assertTrue(PostReport.objects.filter(post=self.post).exists())
+
+    def test_end_to_end_delete_with_password(self):
+        pk = self.member.pk
+        page = self.client.get(reverse("account:delete_account"))
+        self.assertContains(page, "can't be undone")
+        self.assertContains(page, "1 map post and 1 comment")
+
+        response = self.delete()
+        self.assertRedirects(response, reverse("account:account_deleted"))
+        self.assert_no_trace(pk)
+        self.assert_content_kept()
+        # signed out here and on the other device
+        self.assertRedirects(self.client.get(reverse("account:manage")), "/account/signin/", fetch_redirect_response=False)
+        self.assertRedirects(self.other_device.get(reverse("account:manage")), "/account/signin/", fetch_redirect_response=False)
+
+    def test_post_and_comment_pages_show_former_member(self):
+        self.delete()
+        page = self.other_device.get(reverse("mapViewer:post_detail", args=[self.post.pk]))
+        self.assertContains(page, "Former member")
+        self.assertContains(page, "a reply by someone else")
+        self.assertNotContains(page, self.name)
+
+    def test_wrong_password_deletes_nothing(self):
+        response = self.delete(password="wrong")
+        self.assertContains(response, "Your password is incorrect.")
+        self.assertTrue(Member.objects.filter(pk=self.member.pk).exists())
+        self.assertTrue(os.path.exists(self.photo_path))
+
+    def test_must_tick_the_box(self):
+        response = self.delete(understand="")
+        self.assertContains(response, "Tick the box")
+        self.assertTrue(Member.objects.filter(pk=self.member.pk).exists())
+
+    def test_signed_out_user_is_sent_to_sign_in(self):
+        anonymous = Client()
+        response = anonymous.post(reverse("account:delete_account"), {"password": "x", "understand": "yes"})
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(reverse("account:signin"), response.url)
+        self.assertTrue(Member.objects.filter(pk=self.member.pk).exists())
+
+    def google_confirm(self, sub="google-sub-deletename"):
+        self.client.cookies["g_csrf_token"] = "tok"
+        with patch("account.views.id_token.verify_oauth2_token", return_value={"sub": sub, "email": self.email}):
+            return self.client.post(reverse("account:delete_account_google"), {"credential": "c", "g_csrf_token": "tok"})
+
+    def test_google_only_member_deletes_after_reconfirming(self):
+        AccountCreation.objects.filter(member=self.member).delete()
+        pk = self.member.pk
+        page = self.client.get(reverse("account:delete_account"))
+        self.assertContains(page, "confirm it's you with Google")
+        self.assertNotContains(page, 'name="password"')
+        self.assertContains(self.delete(), "Confirm with Google before deleting")
+        self.assertTrue(Member.objects.filter(pk=pk).exists())
+
+        self.assertRedirects(self.google_confirm(), reverse("account:delete_account"), fetch_redirect_response=False)
+        self.assertContains(self.client.get(reverse("account:delete_account")), "Confirmed with Google")
+        self.assertRedirects(self.delete(password=""), reverse("account:account_deleted"))
+        self.assert_no_trace(pk)
+
+    def test_a_different_google_account_is_refused(self):
+        response = self.google_confirm(sub="someone-else")
+        self.assertIn("google=other", response.url)
+        self.assertNotIn("delete_google_confirmed_at", self.client.session)
+
+    def test_google_confirmation_expires(self):
+        AccountCreation.objects.filter(member=self.member).delete()
+        self.google_confirm()
+        session = self.client.session
+        session["delete_google_confirmed_at"] = _time.time() - 600
+        session.save()
+        self.assertContains(self.delete(password=""), "Confirm with Google before deleting")
+        self.assertTrue(Member.objects.filter(pk=self.member.pk).exists())
+
+    def test_admin_delete_follows_the_same_rules(self):
+        pk = self.member.pk
+        admin_client = Client()
+        admin_client.force_login(get_user_model().objects.create_superuser(username="mod", password="x"))
+        admin_client.post(reverse("admin:account_member_change", args=[pk]), {
+            "name": self.name, "email": self.email, "ranking": 1, "about": "edited by a moderator",
+        })
+        from django.contrib.admin.models import LogEntry
+        self.assertTrue(LogEntry.objects.filter(object_repr=self.name).exists())
+        with self.captureOnCommitCallbacks(execute=True):
+            response = admin_client.post(reverse("admin:account_member_changelist"), {
+                "action": "delete_selected", "_selected_action": [pk], "post": "yes",
+            })
+        self.assertEqual(response.status_code, 302)
+        self.assert_no_trace(pk)
+        self.assert_content_kept()
+
+    def test_moderator_command(self):
+        pk = self.member.pk
+        with self.captureOnCommitCallbacks(execute=True):
+            call_command("delete_member", self.email.upper(), "--yes", stdout=io.StringIO())
+        self.assert_no_trace(pk)
+        self.assert_content_kept()
+
+    def test_edit_account_links_to_delete(self):
+        self.assertContains(self.client.get(reverse("account:manage")), reverse("account:delete_account"))

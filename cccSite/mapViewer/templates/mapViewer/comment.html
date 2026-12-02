@@ -1,9 +1,18 @@
 <article class="comment" id="comment-{{ comment.pk }}">
     <div class="comment__meta">
+        {% if comment.author %}
         <a class="comment__author-link" href="{{ comment.author.get_absolute_url }}">
             <img class="comment__avatar" src="{{ comment.author.pic.url }}" alt="Profile image for {{ comment.author }}">
             <span class="comment__author">{{ comment.author }}</span>
         </a>
+        {% else %}
+        <!--the author deleted their account (issue #150); the comment stays without a link or photo-->
+        {% load static %}
+        <span class="comment__author-link">
+            <img class="comment__avatar" src="{% get_media_prefix %}default/blankprof.png" alt="">
+            <span class="comment__author">{{ comment.author_label }}</span>
+        </span>
+        {% endif %}
         <time class="comment__date" datetime="{{ comment.created|date:'c' }}">Posted {{ comment.created|date:"F j, Y" }}</time>
     </div>
     <p class="comment__content">{{ comment.content }}</p>

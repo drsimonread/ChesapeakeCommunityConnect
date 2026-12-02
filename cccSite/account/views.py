@@ -28,7 +28,7 @@ from django.contrib.auth import login
 from django.contrib.auth.models import User
 from PIL import Image
 from .models import Member, GLogIn, AccountCreation
-from .services import approve_signup
+from .services import approve_signup, delete_member
 
 logger = logging.getLogger(__name__)
 
@@ -704,3 +704,98 @@ def reset_password(request, uidb64, token):
     return render(request, "account/reset_password.html", {
         "username": account.username,
     })
+
+
+# ---- delete my account (issue #150, GDPR-08) ----
+# the member re-enters their password, or re-confirms with Google, reads what will happen, ticks a box and
+# confirms. delete_member (services.py) does the deleting. their posts and comments stay as "Former member".
+
+DELETE_GOOGLE_CONFIRM_SECONDS = 300  # a Google re-confirmation is good for five minutes
+
+# messages for the ?google= codes the Google re-confirm step redirects back with
+DELETE_GOOGLE_ERRORS = {
+    "failed": "Google could not confirm it's you. Please try again.",
+    "other": "That Google account isn't the one linked to your account.",
+}
+
+
+def _signed_in_member(request):
+    if request.session.get("rank", 0) == 0:
+        return None
+    return Member.objects.filter(pk=request.session.get("user")).first()
+
+
+def _confirmed_with_google_recently(request):
+    try:
+        return 0 <= time.time() - float(request.session.get("delete_google_confirmed_at")) <= DELETE_GOOGLE_CONFIRM_SECONDS
+    except (TypeError, ValueError):
+        return False
+
+
+def delete_account(request):
+    member = _signed_in_member(request)
+    if member is None:
+        return redirect(reverse("account:signin") + "?next=" + reverse("account:delete_account"))
+
+    password_account = password_account_for(member)
+    has_google = GLogIn.objects.filter(referTo=member).exists()
+    google_confirmed = has_google and _confirmed_with_google_recently(request)
+    error = DELETE_GOOGLE_ERRORS.get(request.GET.get("google"))
+
+    if request.method == "POST":
+        error = None
+        if request.POST.get("understand") != "yes":
+            error = "Tick the box to confirm you understand that this can't be undone."
+        elif google_confirmed:
+            pass
+        elif password_account is not None:
+            if not password_account.check_password(request.POST.get("password", "")):
+                error = "Your password is incorrect."
+        else:
+            error = "Confirm with Google before deleting your account."
+
+        if error is None:
+            delete_member(member)
+            request.session.flush()
+            return redirect("account:account_deleted")
+
+    from mapViewer.models import MapPost, PostComment
+    return render(request, "account/delete_account.html", {
+        "member": member,
+        "has_password": password_account is not None,
+        "has_google": has_google,
+        "google_confirmed": google_confirmed,
+        "post_count": MapPost.objects.filter(author=member).count(),
+        "comment_count": PostComment.objects.filter(author=member).count(),
+        "google_client_id": GOOGLE_CLIENT_ID,
+        "google_confirm_url": request.build_absolute_uri(reverse("account:delete_account_google")),
+        "error": error,
+    })
+
+
+# Google posts its sign-in result here (like authG). if it is the Google account linked to the signed-in
+# member, the delete page lets them delete for the next five minutes without a password
+@csrf_exempt
+def delete_account_google(request):
+    delete_page = reverse("account:delete_account")
+    member = _signed_in_member(request)
+    if request.method != "POST" or member is None:
+        return redirect(delete_page)
+
+    csrf_token = request.POST.get("g_csrf_token")
+    if not csrf_token or csrf_token != request.COOKIES.get("g_csrf_token"):
+        return redirect(delete_page + "?google=failed")
+    try:
+        claims = id_token.verify_oauth2_token(request.POST.get("credential", ""), requests.Request(), GOOGLE_CLIENT_ID)
+    except ValueError:
+        return redirect(delete_page + "?google=failed")
+
+    if not GLogIn.objects.filter(referTo=member, googleID=claims.get("sub") or "").exists():
+        return redirect(delete_page + "?google=other")
+
+    request.session["delete_google_confirmed_at"] = time.time()
+    return redirect(delete_page)
+
+
+def account_deleted(request):
+    return render(request, "account/account_deleted.html")

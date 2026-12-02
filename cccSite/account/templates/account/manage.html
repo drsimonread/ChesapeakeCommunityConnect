@@ -222,4 +222,11 @@
 {% elif has_password and not has_google_login %}
 <p>Sign in with your password again to link a Google account.</p>
 {% endif %}
+
+<!--delete my account (issue #150)-->
+<section class="password-section" aria-labelledby="delete-account-title">
+    <h2 id="delete-account-title">Delete my account</h2>
+    <p>Permanently delete your account and personal details.</p>
+    <a class="submitB" href="{% url 'account:delete_account' %}">Delete my account</a>
+</section>
 {% endblock accountFunc %}
