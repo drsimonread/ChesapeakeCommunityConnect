@@ -11,13 +11,13 @@
     <header class="privacy-page__header">
         <p class="privacy-page__eyebrow">Chesapeake Community Connect</p>
         <h1>Cookie notice</h1>
-        <p>Version 0.1 · Draft · 2 December 2026 · Not yet approved</p>
+        <p>Version 0.2 · Draft · 2 December 2026 · Not yet approved</p>
     </header>
 
     <aside class="privacy-draft-warning" role="note">
-        <strong>Draft for review.</strong> CCC uses Google Maps and Google sign-in scripts on some pages, and
-        saves unfinished contributor-post drafts in browser local storage. This list covers CCC's two configured
-        first-party cookies; third-party cookie and storage behavior must be checked before approval.
+        <strong>Draft for review.</strong> Google Maps and Google sign-in load only after you choose those features.
+        CCC also saves unfinished contributor-post drafts in browser local storage. This list covers CCC's two
+        configured first-party cookies; third-party cookie and storage behavior must be checked before approval.
     </aside>
 
     <section>
@@ -42,6 +42,13 @@
         <p>
             This local storage is separate from the two cookies above. Google Maps and sign-in services may also use
             other browser technologies; their behavior has not yet been fully inventoried.
+        </p>
+        <p>
+            If you choose Google Maps or Google sign-in, CCC stores the corresponding choice in this tab's
+            <code>sessionStorage</code> so the feature can remain enabled while you browse. The markers
+            <code>ccc-google-maps-enabled</code> and <code>ccc-google-identity-enabled</code> are cleared when the
+            tab session ends. Address suggestions and linking Google to an existing account require a fresh,
+            feature-specific action and are not remembered.
         </p>
     </section>
 
@@ -83,10 +90,13 @@
     <section>
         <h2>Third-party services</h2>
         <p>
-            Google Maps and Google sign-in content load on some CCC pages. When your browser connects to Google,
-            Google may receive network and device information and may use cookies or similar technologies under its
-            own terms. CCC has not yet completed a browser-level inventory of those technologies or confirmed whether
-            consent or another choice is required before loading them. This notice does not claim that Google's
+            The interactive map and Google sign-in load only after you choose them. Google Maps address suggestions
+            load only after you check the address-sharing box and activate the suggestions button. The address is
+            sent to Google for lookup only after that choice and form submission. A map or sign-in choice can be
+            remembered for the current tab session; address suggestions and linking a Google identity to an existing
+            account require a fresh action. When your browser connects to Google, Google may receive network and
+            device information and may use cookies or similar technologies under its own terms. CCC has not yet
+            completed a browser-level inventory of those technologies. This notice does not claim that Google's
             technologies are limited to the two CCC cookies listed above.
         </p>
         <p>
@@ -95,11 +105,7 @@
             behavior should be confirmed in the live sign-in flow. Google sign-in is optional; the local sign-in
             method does not use this cookie.
         </p>
-        <p>
-            CCC also loads the Boxicons stylesheet from unpkg.com, and some older page templates load Bulma styles
-            from jsDelivr. Those providers receive browser requests when their assets are loaded. Their cookie and
-            storage behavior has not been separately inventoried.
-        </p>
+        <p>CCC hosts the Boxicons and Bulma stylesheets and fonts locally; loading them does not contact their original content providers.</p>
         <ul>
             <li><a href="https://policies.google.com/privacy">Google Privacy Policy</a></li>
             <li><a href="https://policies.google.com/technologies/cookies">Google information about cookies</a></li>
@@ -110,8 +116,8 @@
         <h2>Managing cookies</h2>
         <p>
             You can manage or delete cookies in your browser settings. Blocking the necessary cookies may prevent
-            sign-in or form submissions from working. Browser controls do not necessarily stop all data sent when
-            third-party Maps or sign-in content is loaded.
+            sign-in or form submissions from working. Browser controls do not necessarily stop data sent to Google
+            after you choose Maps or sign-in.
         </p>
     </section>
 
@@ -123,7 +129,7 @@
             <a href="{% url 'boiler:privacy_notice' %}">privacy notice</a> for information about data use and rights.
         </p>
         <p>
-            Version 0.1 is a draft dated 2 December 2026. The controller must review the Google scripts, browser
+            Version 0.2 is a draft dated 2 December 2026. The controller must review the Google scripts, browser
             behavior, consent requirements, and live cookie configuration before approving an updated version.
         </p>
     </section>

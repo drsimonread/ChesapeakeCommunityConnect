@@ -2,7 +2,6 @@
 {%block accHead%}
 {% load static %}
 
-<script src="https://accounts.google.com/gsi/client" async></script>
 <link rel="stylesheet" type="text/css" href="{% static 'base/signinStyling.css' %}">
 <style>
      .signin-actions #create-an-account,
@@ -59,7 +58,10 @@
                     Sign in with Google
                </h1>
                {% include "privacy_notice_links.html" %}
-               <!--google sign in button is rendered here-->
+               <button type="button" class="button third-party-choice"
+                       data-google-identity-choice
+                       data-google-choice-status="google-signin-status">Continue with Google</button>
+               <p id="google-signin-status" class="third-party-choice-status" role="status" hidden></p>
                <div class="g_id_signin google-signin-widget" data-type="standard" data-shape="rectangular" data-theme="outline"
                     data-text="signin" data-size="large" data-logo_alignment="left" data-state="{{ next_url }}">
                </div>

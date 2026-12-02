@@ -1,7 +1,10 @@
 
 
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+
 # Create your tests here.
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.contrib.staticfiles import finders
 from boiler.models import Message, MessageForm  
 from django.utils import timezone
@@ -11,6 +14,24 @@ from django.urls import reverse
 from account.models import Member
 from mapViewer.models import MapPost, PostComment
 from Janitor.models import CommentReport, PostReport, UserReport
+
+
+class ExternalResourceParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.external_urls = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "link":
+            url = attrs.get("href", "")
+        elif tag in {"script", "img", "iframe", "source", "video", "audio", "track"}:
+            url = attrs.get("src", "")
+        else:
+            return
+        parsed = urlsplit(url)
+        if parsed.scheme in {"http", "https"} or parsed.netloc:
+            self.external_urls.append(url)
 
 
 class MessageModelTests(TestCase):
@@ -95,15 +116,50 @@ class PrivacyNoticeTests(TestCase):
         cookie_response = self.client.get(reverse("boiler:cookie_notice"))
 
         self.assertEqual(privacy_response.status_code, 200)
-        self.assertContains(privacy_response, "Version 0.1")
+        self.assertContains(privacy_response, "Version 0.2")
         self.assertContains(privacy_response, "Not yet approved")
         self.assertContains(privacy_response, reverse("boiler:cookie_notice"))
         self.assertEqual(cookie_response.status_code, 200)
-        self.assertContains(cookie_response, "Version 0.1")
+        self.assertContains(cookie_response, "Version 0.2")
         self.assertContains(cookie_response, "csrftoken")
         self.assertContains(cookie_response, "sessionid")
         self.assertContains(cookie_response, "g_csrf_token")
         self.assertContains(cookie_response, reverse("boiler:privacy_notice"))
+
+    @override_settings(GOOGLE_API_KEY="test-google-key")
+    def test_third_party_resources_are_absent_until_a_user_choice(self):
+        signin_response = self.client.get(reverse("account:signin"))
+        map_response = self.client.get(reverse("mapViewer:default"))
+        posts_response = self.client.get(reverse("mapViewer:post_list"))
+        self.assertContains(signin_response, "data-google-identity-choice")
+        self.assertContains(map_response, "data-google-maps-choice")
+        self.assertContains(map_response, "Upload descriptions")
+        self.assertContains(map_response, "Show the map (loads Google Maps)")
+
+        member = Member.objects.create(
+            name="Resource Test Member",
+            email="resources@example.com",
+            ranking=1,
+        )
+        session = self.client.session
+        session["user"] = member.pk
+        session["rank"] = member.ranking
+        session.save()
+        manage_response = self.client.get(reverse("account:manage"))
+        create_forum_response = self.client.get(reverse("account:create_forum"))
+        self.assertContains(create_forum_response, "google_maps_consent")
+        self.assertContains(create_forum_response, "Enable Google Maps address suggestions")
+
+        for response in (
+            signin_response,
+            map_response,
+            posts_response,
+            manage_response,
+            create_forum_response,
+        ):
+            parser = ExternalResourceParser()
+            parser.feed(response.content.decode())
+            self.assertEqual(parser.external_urls, [])
 
     def test_notice_stylesheet_is_discoverable_by_staticfiles(self):
         self.assertIsNotNone(finders.find("base/privacy-notices.css"))

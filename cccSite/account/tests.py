@@ -182,6 +182,7 @@ class AccountViewsTest(TestCase):
             "firstName": "Test",
             "lastName": "User",
             "location": "123 Main Street",
+            "google_maps_consent": "on",
             "content": "A community forum description",
             "associated": "yes",
             "private_public": "public",
@@ -193,6 +194,24 @@ class AccountViewsTest(TestCase):
         )
         self.assertEqual(post.geoCode, {"lat": 38.98, "lng": -76.49})
 
+    @override_settings(GOOGLE_API_KEY="test-google-key")
+    @patch("account.forms.googlemaps.Client")
+    def test_create_forum_does_not_geocode_without_address_choice(self, client_factory):
+        response = self.client.post(reverse("account:create_forum"), {
+            "title": "No-choice forum",
+            "firstName": "Test",
+            "lastName": "User",
+            "location": "123 Main Street",
+            "content": "A forum without an address-sharing choice",
+            "associated": "yes",
+            "private_public": "public",
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(MapPost.objects.filter(title="No-choice forum").exists())
+        client_factory.assert_not_called()
+
+    @override_settings(GOOGLE_API_KEY="test-google-key")
     def test_create_forum_submission_geocodes_typed_address(self):
         with patch("account.forms.googlemaps.Client") as client:
             client.return_value.geocode.return_value = [{
@@ -205,6 +224,7 @@ class AccountViewsTest(TestCase):
                 "firstName": "Test",
                 "lastName": "User",
                 "location": "123 Main Street",
+                "google_maps_consent": "on",
                 "content": "A forum with a typed address",
                 "associated": "yes",
                 "private_public": "public",
@@ -223,6 +243,7 @@ class AccountViewsTest(TestCase):
             "firstName": "Test",
             "lastName": "User",
             "location": "123 Main Street",
+            "google_maps_consent": "on",
             "content": "A forum without comments",
             "associated": "yes",
             "private_public": "public",

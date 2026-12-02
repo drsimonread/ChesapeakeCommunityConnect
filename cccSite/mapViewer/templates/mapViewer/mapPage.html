@@ -4,14 +4,10 @@
 {% block head %}
 <link rel="stylesheet" type="text/css" href="{% static 'base/site-surface.css' %}">
 <link rel="stylesheet" type="text/css" href="{% static 'mapViewer/mappagestyle.css' %}">
-<link href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css" rel="stylesheet">
 <title>Chesapeake Community Connect - Map</title>
 
 <script src="{% static 'mapViewer/map-script.js' %}?v=20261118c" defer></script>
 {{ widgets|json_script:"map-data" }}
-<script
-    src="https://maps.googleapis.com/maps/api/js?key={{ GOOGLE_API_KEY }}&libraries=places&callback=initMap"
-    defer></script>
 {% endblock head %}
 
 {% block content %}
@@ -46,8 +42,21 @@
 
           <!-- MAP -->
           <div class="map-container">
-            <div id="map"></div>
+            {% if GOOGLE_API_KEY %}
+            <p>Loading the interactive map connects to Google Maps. The upload descriptions below remain available without it.</p>
+            <button type="button" class="third-party-choice" data-google-maps-choice
+                    data-google-maps-key="{{ GOOGLE_API_KEY }}"
+                    data-google-maps-callback="initMap"
+                    data-google-choice-status="map-status">
+              Show the map (loads Google Maps)
+            </button>
+            {% else %}
+            <p class="map-status" role="status">The interactive map is not configured. Upload descriptions remain available below.</p>
+            {% endif %}
+            <div id="map" hidden></div>
+            {% if GOOGLE_API_KEY %}
             <p id="map-status" class="map-status" role="status" hidden></p>
+            {% endif %}
           </div>
 
 
@@ -188,6 +197,12 @@
                   <label class="map-search-label" for="{{ guest_post_form.address.id_for_label }}">Address</label>
                   {{ guest_post_form.address }}
                   {{ guest_post_form.address.errors }}
+                </div>
+
+                <div class="map-search-block">
+                  {{ guest_post_form.google_maps_consent }}
+                  <label for="{{ guest_post_form.google_maps_consent.id_for_label }}">{{ guest_post_form.google_maps_consent.label }}</label>
+                  {{ guest_post_form.google_maps_consent.errors }}
                 </div>
 
                 <div class="map-search-block">

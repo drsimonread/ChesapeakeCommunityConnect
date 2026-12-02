@@ -11,7 +11,7 @@
     <header class="privacy-page__header">
         <p class="privacy-page__eyebrow">Chesapeake Community Connect</p>
         <h1>Privacy notice</h1>
-        <p>Version 0.1 · Draft · 2 December 2026 · Not yet approved</p>
+        <p>Version 0.2 · Draft · 2 December 2026 · Not yet approved</p>
     </header>
 
     <aside class="privacy-draft-warning" role="note">
@@ -48,6 +48,7 @@
             <li><strong>Contact messages:</strong> name, email, subject and message, to respond to questions.</li>
             <li><strong>Technical information:</strong> session and security-cookie data and service logs, to support sign-in, protect forms, operate and troubleshoot the site. The precise production log fields are still being checked.</li>
             <li><strong>Unsubmitted contributor-post drafts:</strong> title, contributor names, address, description and form choices are saved in your browser's local storage so the create-post form can restore an unfinished draft. This stays on that browser until discarded, submitted, or browser data is cleared; it has no automatic expiry.</li>
+            <li><strong>Third-party choices:</strong> if you choose Google Maps or Google sign-in, a small choice marker is kept in this tab's session storage so the selected feature can remain enabled while you browse. It is not sent to CCC.</li>
         </ul>
     </section>
 
@@ -77,9 +78,11 @@
             The site uses Google Maps services for maps and address lookup, and Google Identity for Google sign-in.
             The application is configured for Google Cloud hosting. The live MariaDB host and email provider have
             not been confirmed. Provider roles, access, service regions, and applicable processor terms are still
-            being reviewed. Google or other third-party services may receive technical information when your browser
-            loads their content. The site also loads the Boxicons stylesheet from unpkg.com; some older page templates
-            load Bulma styles from jsDelivr. These content providers receive browser requests when those assets load.
+            being reviewed. Google Maps is loaded only after you choose to show the map; Google address suggestions
+            require both an explicit address-sharing choice and a separate request to enable suggestions. Address
+            data is sent to Google for lookup only when you have chosen to share it. Google Identity is loaded only
+            after you choose Google sign-in; that choice may be remembered for the current browser tab session.
+            Boxicons and Bulma assets are hosted by CCC and do not make requests to their original content providers.
         </p>
     </section>
 
@@ -145,15 +148,15 @@
             CCC uses two first-party cookies for core site security and session functionality. See the
             <a href="{% url 'boiler:cookie_notice' %}">cookie notice</a> for their names and purposes.
             The optional Google sign-in flow also checks a <code>g_csrf_token</code> cookie; Google Maps and sign-in
-            content may use additional cookies or similar technologies. Those technologies and whether a choice is
-            required still need review.
+            content may use additional cookies or similar technologies. CCC delays loading these services until you
+            choose the feature, but their provider-side cookie and storage behavior still needs review.
         </p>
     </section>
 
     <section>
         <h2>Changes and version</h2>
         <p>
-            Version 0.1 is a draft dated 2 December 2026. We will update the version and date when the controller
+            Version 0.2 is a draft dated 2 December 2026. We will update the version and date when the controller
             approves changes. This draft must be checked against the live providers, approved lawful bases, retention
             schedule, and data map before it is presented as final.
         </p>

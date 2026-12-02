@@ -216,11 +216,17 @@
          data-auto_prompt="false"
          data-state="{{ google_link_return }}">
     </div>
+    <button type="button" class="third-party-choice"
+            data-google-identity-choice data-google-choice-manual
+            data-google-choice-no-remember
+            data-google-choice-status="google-link-status">
+        Continue with Google to link account
+    </button>
+    <p id="google-link-status" class="third-party-choice-status" role="status" hidden></p>
     <div class="g_id_signin" data-type="standard" data-shape="rectangular"
          data-theme="outline" data-text="continue_with" data-size="large"
          data-state="{{ google_link_return }}"></div>
 </section>
-<script src="https://accounts.google.com/gsi/client" async></script>
 {% elif has_password and not has_google_login %}
 <p>Sign in with your password again to link a Google account.</p>
 {% endif %}
