@@ -13,21 +13,21 @@
     max-width: 600px;
     margin: 40px auto;
     padding: 30px;
-    background-color: #FFFFFF;
-    border: 2px solid #00205C;
-    border-radius: 12px;
-    box-shadow: 0 4px 14px rgba(0, 32, 92, 0.12);
-    color: #00205C;
-    font-family: 'Baskerville', serif;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-brand);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 14px var(--color-shadow);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
 }
 
 .account-form-heading {
     margin: 0 0 25px;
     padding: 15px;
-    background-color: #F3C10D;
-    border-radius: 8px;
-    color: #00205C;
-    font-family: 'Baskerville', serif;
+    background-color: var(--color-focus);
+    border-radius: var(--radius-md);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
     font-size: 30px;
     text-align: center;
 }
@@ -45,7 +45,7 @@
 .form-field label {
     display: block;
     margin-bottom: 7px;
-    color: #00205C;
+    color: var(--color-brand);
     font-size: 18px;
     font-weight: bold;
     text-align: left;
@@ -56,26 +56,26 @@
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
-    border: 1px solid #00205C;
+    border: 1px solid var(--color-brand);
     border-radius: 5px;
-    background-color: #FFFFFF;
-    color: #00205C;
-    font-family: 'Baskerville', serif;
+    background-color: var(--color-surface);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
     font-size: 16px;
 }
 
 .account-form-input:focus {
-    outline: 2px solid #F3C10D;
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
 }
 
 .account-form-error {
     margin: 0 0 20px;
     padding: 12px;
-    border: 1px solid #B42318;
+    border: 1px solid var(--color-danger);
     border-radius: 5px;
-    background-color: #FFFFFF;
-    color: #B42318;
+    background-color: var(--color-surface);
+    color: var(--color-danger);
     text-align: center;
 }
 
@@ -94,11 +94,11 @@
     width: 170px;
     min-height: 44px;
     padding: 10px 18px;
-    border: 2px solid #F3C10D;
+    border: 2px solid var(--color-focus);
     border-radius: 6px;
-    background-color: #F3C10D;
-    color: #00205C;
-    font-family: 'Baskerville', serif;
+    background-color: var(--color-focus);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
     font-size: 17px;
     font-weight: bold;
     text-align: center;
@@ -108,22 +108,22 @@
 }
 
 .form-button:hover {
-    background-color: #00205C;
-    border-color: #00205C;
-    color: #FFFFFF;
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-text-inverse);
     text-decoration: none;
 }
 
 .form-button--secondary {
-    background-color: #FFFFFF;
-    border-color: #00205C;
-    color: #00205C;
+    background-color: var(--color-surface);
+    border-color: var(--color-brand);
+    color: var(--color-brand);
 }
 
 .form-button--secondary:hover {
-    background-color: #00205C;
-    border-color: #00205C;
-    color: #FFFFFF;
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-text-inverse);
 }
 
 
@@ -147,17 +147,17 @@
     margin: 0 auto;
     padding: 20px;
     border-radius: 10px;
-    color: #00205C;
-    font-family: 'Baskerville', serif;
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
 }
 
 .heading {
     margin: 0 0 20px;
     padding: 15px;
-    border-radius: 8px;
-    background-color: #F3C10D;
-    color: #00205C;
-    font-family: 'Baskerville', serif;
+    border-radius: var(--radius-md);
+    background-color: var(--color-focus);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
     text-align: center;
 }
 
@@ -187,10 +187,10 @@
     width: 190px;
     min-height: 44px;
     padding: 10px 18px;
-    border: 2px solid #F3C10D;
+    border: 2px solid var(--color-focus);
     border-radius: 6px;
-    background-color: #F3C10D;
-    color: #00205C;
+    background-color: var(--color-focus);
+    color: var(--color-brand);
     font-weight: bold;
     text-align: center;
     text-decoration: none;
@@ -199,14 +199,14 @@
 
 #Signin:hover,
 #create-an-account:hover {
-    background-color: #00205C;
-    border-color: #00205C;
-    color: #FFFFFF;
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-text-inverse);
     text-decoration: none;
 }
 
 .containerS2 p {
-    color: #00205C;
+    color: var(--color-brand);
     font-size: 18px;
     line-height: 1.7;
 }

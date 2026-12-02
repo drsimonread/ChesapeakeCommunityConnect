@@ -35,7 +35,7 @@ function escapeHtml(value) {
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;")
-        .replaceAll("'", "&#039;");
+        .replaceAll("'", "&#x27;");
 }
 
 function showMapError(message) {
@@ -58,9 +58,9 @@ function openPostListMarker(group) {
     markerContent.style.cssText =
         "display:flex;align-items:center;justify-content:center;" +
         "min-width:32px;height:32px;padding:0 6px;box-sizing:border-box;" +
-        "border:3px solid #fff;border-radius:18px;background:#b42318;" +
-        "color:#fff;font:700 14px Arial,sans-serif;" +
-        "box-shadow:0 2px 7px rgba(0,0,0,.45);";
+        "border:3px solid var(--color-surface);border-radius:18px;background:var(--color-danger);" +
+        "color:var(--color-text-inverse);font:700 14px Arial,sans-serif;" +
+        "box-shadow:0 2px 7px var(--color-shadow);";
     markerContent.textContent = String(postCount);
     markerContent.setAttribute("aria-label", `${postCount} posts at this location`);
 
@@ -101,9 +101,9 @@ function openIndividualMarker(item, position) {
     const forumURL = `${window.location.origin}${window.location.pathname}post/${item.pk}`;
     const markerContent = document.createElement("div");
     markerContent.style.cssText =
-        "width:24px;height:24px;border:3px solid #fff;border-radius:50% 50% 50% 0;" +
-        "background:#1d4ed8;transform:rotate(-45deg);" +
-        "box-shadow:0 2px 7px rgba(0,0,0,.45);";
+        "width:24px;height:24px;border:3px solid var(--color-surface);border-radius:50% 50% 50% 0;" +
+        "background:var(--color-link-hover);transform:rotate(-45deg);" +
+        "box-shadow:0 2px 7px var(--color-shadow);";
 
     const marker = new AdvancedMarkerElementClass({
         position,

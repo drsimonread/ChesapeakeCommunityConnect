@@ -1,20 +1,24 @@
+/* =====================================================
+   SMCM GLOBAL THEME
+   NAVY, GOLD, AND WHITE
+   ===================================================== */
 
 :root {
-    --smcm-navy: #00205C;
-    --smcm-deep-navy: #00163F;
-    --smcm-gold: #F3C10D;
-    --smcm-white: #FFFFFF;
+    --smcm-navy: var(--color-brand);
+    --smcm-deep-navy: var(--color-brand-deep);
+    --smcm-gold: var(--color-focus);
+    --smcm-white: var(--color-surface);
 }
 
+/* Global reset */
 * {
     box-sizing: border-box;
 }
 
 html * {
-    font-family: 'Baskerville', Georgia, serif !important;
+    font-family: var(--font-family-serif) !important;
 }
 
-/* General page styling */
 html,
 body {
     margin: 0;
@@ -31,16 +35,13 @@ body {
     min-height: 100vh;
 }
 
+/* =====================================================
+   NAVIGATION HEADER
+   Only applies to the main navigation header
+   ===================================================== */
+
 body > header {
     flex-shrink: 0;
-}
-
-body > footer {
-    margin-top: auto;
-}
-
-/* Navigation bar */
-header {
     width: 100%;
     background-color: var(--smcm-navy);
     color: var(--smcm-gold);
@@ -51,7 +52,9 @@ header {
 }
 
 nav ul {
+    list-style: none;
     display: flex;
+    justify-content: flex-start;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
@@ -59,7 +62,6 @@ nav ul {
     max-width: 1450px;
     margin: 0 auto;
     padding: 0;
-    list-style: none;
 }
 
 nav ul li {
@@ -71,10 +73,13 @@ nav ul li {
     display: block;
     width: 58px;
     height: 58px;
-    object-fit: contain;
+    max-width: 100%;
     margin: 0 12px 0 0;
+    object-fit: contain;
 }
 
+/* Navigation links */
+nav a,
 .nav-link {
     display: inline-block;
     padding: 9px 15px;
@@ -85,11 +90,13 @@ nav ul li {
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+nav a:hover,
 .nav-link:hover {
     background-color: var(--smcm-gold);
     color: var(--smcm-navy);
 }
 
+/* Sign-in and account navigation */
 .nav-auth {
     margin-left: auto !important;
 }
@@ -118,8 +125,8 @@ nav ul li {
 }
 
 .nav-account-menu summary {
-    cursor: pointer;
     list-style: none;
+    cursor: pointer;
 }
 
 .nav-account-menu summary::-webkit-details-marker {
@@ -131,18 +138,21 @@ nav ul li {
     top: calc(100% + 8px);
     right: 0;
     z-index: 1100;
+    display: flex;
+    flex-direction: column;
     min-width: 180px;
     padding: 8px;
     background-color: var(--smcm-white);
     border: 2px solid var(--smcm-navy);
-    border-radius: 8px;
-    box-shadow: 0 6px 15px rgba(0, 32, 92, 0.15);
+    border-radius: var(--radius-md);
+    box-shadow: 0 6px 15px var(--color-shadow);
 }
 
 .nav-account-dropdown .nav-link {
     display: block;
     width: 100%;
     color: var(--smcm-navy);
+    text-align: left;
 }
 
 .nav-account-dropdown .nav-link:hover {
@@ -158,17 +168,23 @@ nav ul li {
     width: 100%;
     border: none;
     background: transparent;
+    color: var(--smcm-navy);
     text-align: left;
     cursor: pointer;
+    font-size: inherit;
 }
 
-/* Footer */
-footer {
+/* =====================================================
+   FOOTER
+   ===================================================== */
+
+body > footer {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
     min-height: 125px;
+    margin-top: auto;
     padding: 18px;
     background-color: var(--smcm-navy);
     color: var(--smcm-white);
@@ -193,7 +209,10 @@ footer img {
     object-fit: contain;
 }
 
-/* General buttons */
+/* =====================================================
+   BUTTONS
+   ===================================================== */
+
 .button {
     display: inline-block;
     padding: 10px 20px;
@@ -213,21 +232,24 @@ footer img {
     color: var(--smcm-gold);
 }
 
-/* Map and post buttons */
-#add-marker-button {
+/* Create a Post and Contact buttons */
+var(--color-text-muted)-marker-button {
     display: block;
     width: 40%;
     margin: 35px auto 20px;
     padding: 10px 20px;
 }
 
-#add-marker-button:hover,
+var(--color-text-muted)-marker-button:hover,
 #show-contact-form-button:hover {
     background-color: var(--smcm-navy);
     color: var(--smcm-gold);
 }
 
-/* Search features */
+/* =====================================================
+   SEARCH FEATURES
+   ===================================================== */
+
 #search-form {
     display: block;
     padding-left: 20px;
@@ -260,12 +282,15 @@ footer img {
     color: var(--smcm-navy);
 }
 
-/* Existing map and content headings */
+/* =====================================================
+   EXISTING PAGE HEADINGS
+   ===================================================== */
+
 #content h1,
 #about-tab h1,
 #contact-tab h1,
 #map-tab h1,
-#add-marker-form h1,
+var(--color-text-muted)-marker-form h1,
 #signin-tab h1,
 #help-tab h1 {
     width: 60%;
@@ -278,29 +303,35 @@ footer img {
     text-align: center;
 }
 
-/* Center existing page sections */
+/* Keep headings centered */
 #content,
 #about-tab,
 #contact-tab,
 #map-tab,
-#add-marker-form,
+var(--color-text-muted)-marker-form,
 #signin-tab,
 #help-tab {
     text-align: center;
 }
 
-/* Add marker form */
-#add-marker-form {
+/* =====================================================
+   ADD MARKER FORM
+   ===================================================== */
+
+var(--color-text-muted)-marker-form {
     max-width: 600px;
     margin: 0 auto;
     padding: 20px;
     border: 2px solid var(--smcm-navy);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background-color: var(--smcm-white);
-    box-shadow: 0 5px 15px rgba(0, 32, 92, 0.10);
+    box-shadow: 0 5px 15px var(--color-shadow);
 }
 
-/* Existing column layouts */
+/* =====================================================
+   EXISTING COLUMN LAYOUTS
+   ===================================================== */
+
 .body {
     overflow: hidden;
 }
@@ -319,7 +350,10 @@ footer img {
     width: auto;
 }
 
-/* Responsive navigation and controls */
+/* =====================================================
+   RESPONSIVE NAVIGATION AND CONTROLS
+   ===================================================== */
+
 @media (max-width: 750px) {
     nav ul {
         justify-content: center;
@@ -345,7 +379,7 @@ footer img {
         margin-left: 0 !important;
     }
 
-    #add-marker-button,
+    var(--color-text-muted)-marker-button,
     #search-button,
     #search-text {
         width: 90%;
@@ -355,7 +389,7 @@ footer img {
     #about-tab h1,
     #contact-tab h1,
     #map-tab h1,
-    #add-marker-form h1,
+    var(--color-text-muted)-marker-form h1,
     #signin-tab h1,
     #help-tab h1 {
         width: 90%;

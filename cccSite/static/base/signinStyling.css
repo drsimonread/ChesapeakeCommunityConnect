@@ -1,105 +1,254 @@
-.heading {
-    text-align: center;
-    align-items: center;
-    background-color: #f3c10d;
-    color: #00205c;
-    border-radius: 10px;
-}
+/* =====================================================
+   SIGN-IN AND ACCOUNT CREATION
+   SMCM NAVY, GOLD, AND WHITE THEME
+   ===================================================== */
 
-.g_id_signin {
-    width: 70%;
-    margin: auto;
-    padding: 10px;
-    
-    /*rounded edges for container*/
-    border-radius: 20px;
-}
-
-.create_an_account{
-    width: 70%;
-    margin: auto;
-    padding: 10px;
-    
-    /*rounded edges for container*/
-    border-radius: 20px;
-}
-.containerS1 {
-    margin: 0px 0% 0px 4%;
-    padding-bottom: 20px;
-    width: 100%;
-    align-items: center;
-}
-
-.containerS2 {
-    /*centers div*/
-    margin: 0px 0% 0px 3.5%;
-
-    padding: 10px;
-    width: 100%;
-
-    /*rounded edges for container*/
-    border-radius: 5px;
-}
-
-.wrapperS1,.wrapperS2 {
-    padding: 10px;
-    width: 90%;
-    border-radius: 5px;
-}
-
-#create-an-account{
-    width: 70%;
-    margin: auto;
-    padding: 10px;
-    
-    /*rounded edges for container*/
-    border-radius: 20px;
-}
-
-#create-an-account,
-#Signin {
-    display: block;
+.account-form-page,
+.account-form-page * {
     box-sizing: border-box;
-    width: 70%;
-    margin: 1rem auto;
-    padding: 10px 20px;
-    border: 0;
-    border-radius: 8px;
-    background-color: #f3c10d;
-    color: #00205c;
-    font-weight: 700;
+}
+
+.account-form-page {
+    width: 90%;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-brand);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 14px var(--color-shadow);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+}
+
+.account-form-heading {
+    margin: 0 0 25px;
+    padding: 15px;
+    background-color: var(--color-focus);
+    border-radius: var(--radius-md);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+    font-size: 30px;
     text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    transition: background-color 0.3s;
 }
 
-#create-an-account:hover,
-#Signin:hover {
-    background-color: #e67e22;
-    color: #00205c;
-    text-decoration: none;
-}
-
-.contributors-signin-prompt {
-    text-align: center;
-}
-
-.contributors-signin-prompt .wrapperS1 {
+.account-form {
+    width: 100%;
     margin: 0 auto;
 }
 
-.contributors-signin-message {
-    display: block;
+.form-field {
     width: 100%;
-    margin: 1rem auto;
-    font-size: 1.5rem !important;
-    line-height: 1.5;
-    text-align: center !important;
+    margin-bottom: 20px;
 }
 
-.contributors-signin-prompt .dir-search__submit {
+.form-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--color-brand);
+    font-size: 18px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.account-form-input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-brand);
+    border-radius: 5px;
+    background-color: var(--color-surface);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+    font-size: 16px;
+}
+
+.account-form-input:focus {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.account-form-error {
+    margin: 0 0 20px;
+    padding: 12px;
+    border: 1px solid var(--color-danger);
+    border-radius: 5px;
+    background-color: var(--color-surface);
+    color: var(--color-danger);
+    text-align: center;
+}
+
+.form-actions {
     display: flex;
-    width: fit-content;
-    margin: 1rem auto 0;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px auto 5px;
+}
+
+.form-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 170px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 2px solid var(--color-focus);
+    border-radius: 6px;
+    background-color: var(--color-focus);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.form-button:hover {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-text-inverse);
+    text-decoration: none;
+}
+
+.form-button--secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+}
+
+.form-button--secondary:hover {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-text-inverse);
+}
+
+
+/* =====================================================
+   ORIGINAL SIGN-IN LANDING PAGE
+   ===================================================== */
+
+.containerS1,
+.containerS2 {
+    width: 100%;
+    margin: 25px auto;
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.wrapperS1,
+.wrapperS2 {
+    width: 90%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 10px;
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+}
+
+.heading {
+    margin: 0 0 20px;
+    padding: 15px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-focus);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+    text-align: center;
+}
+
+/*fix this*/
+.google-signin-widget,
+.g_id_signin {
+    display: flex ;
+    justify-content: center ;
+    width: 100% ;
+    margin: 15px auto;
+}
+
+.signin-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+#Signin,
+#create-an-account {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 190px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 2px solid var(--color-focus);
+    border-radius: 6px;
+    background-color: var(--color-focus);
+    color: var(--color-brand);
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#Signin:hover,
+#create-an-account:hover {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-text-inverse);
+    text-decoration: none;
+}
+
+.containerS2 p {
+    color: var(--color-brand);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/* =====================================================
+   RESPONSIVE LAYOUT
+   ===================================================== */
+
+@media (max-width: 600px) {
+    .account-form-page {
+        width: 94%;
+        margin: 20px auto;
+        padding: 20px 15px;
+    }
+
+    .account-form-heading {
+        font-size: 25px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-button {
+        width: 100%;
+    }
+
+    .wrapperS1,
+    .wrapperS2 {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .containerS1,
+    .containerS2 {
+        padding: 5px;
+    }
+
+    #Signin,
+    #create-an-account {
+        width: 100%;
+    }
 }
