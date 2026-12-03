@@ -6,7 +6,7 @@
 <link rel="stylesheet" type="text/css" href="{% static 'mapViewer/mappagestyle.css' %}">
 <title>Chesapeake Community Connect - Map</title>
 
-<script src="{% static 'mapViewer/map-script.js' %}?v=20261202a" defer></script>
+<script src="{% static 'mapViewer/map-script.js' %}?v=20261203a" defer></script>
 {{ widgets|json_script:"map-data" }}
 {% endblock head %}
 
@@ -43,10 +43,11 @@
           <!-- MAP -->
           <div class="map-container">
             {% if GOOGLE_API_KEY %}
-            <p>Loading the interactive map connects to Google Maps. The upload descriptions below remain available without it.</p>
+            <p id="map-consent-note">Loading the interactive map connects to Google Maps. The upload descriptions below remain available without it.</p>
             <button type="button" class="third-party-choice" data-google-maps-choice
                     data-google-maps-key="{{ GOOGLE_API_KEY }}"
                     data-google-maps-callback="initMap"
+                    data-google-choice-hide="map-consent-note"
                     data-google-choice-status="map-status">
               Show the map (loads Google Maps)
             </button>

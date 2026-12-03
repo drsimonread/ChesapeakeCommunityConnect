@@ -16,6 +16,10 @@
     outline-offset: 3px;
 }
 
+.third-party-choice[hidden] {
+    display: none;
+}
+
 .third-party-choice:disabled {
     cursor: wait;
     opacity: 0.75;

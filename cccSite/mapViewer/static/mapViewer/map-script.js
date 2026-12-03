@@ -184,10 +184,11 @@ async function initMap() {
     try {
         const mapElement = document.getElementById("map");
         mapElement.hidden = false;
-        map = new google.maps.Map(mapElement, {
+        const { Map } = await google.maps.importLibrary("maps");
+        map = new Map(mapElement, {
             center: { lat: 38.9, lng: -77.0 }, // Chesapeake Bay Area
             zoom: 8,
-            mapId: '946a9c10600de2ba'
+            mapId: "946a9c10600de2ba",
         });
         const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
         AdvancedMarkerElementClass = AdvancedMarkerElement;
@@ -199,6 +200,7 @@ async function initMap() {
     } catch (error) {
         console.error("Unable to initialize Google Maps.", error);
         showMapError("The map could not be loaded. Please verify the Google Maps API key and website restrictions.");
+        throw error;
     }
 }
 

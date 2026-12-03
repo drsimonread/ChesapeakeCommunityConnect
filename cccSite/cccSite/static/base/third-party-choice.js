@@ -36,6 +36,11 @@
         }
     }
 
+    function setChoiceNoteHidden(button, hidden) {
+        const note = document.getElementById(button.dataset.googleChoiceHide || "");
+        if (note) note.hidden = hidden;
+    }
+
     function runMapsCallback(button) {
         const callback = window[button.dataset.googleMapsCallback || "initMap"];
         if (typeof callback !== "function") {
@@ -44,31 +49,63 @@
         return Promise.resolve().then(callback);
     }
 
+    // The Maps script's load event fires before google.maps.Map exists.
+    // Google's bootstrap makes importLibrary resolve only once that library is ready.
+    function installMapsBootstrap(key) {
+        const root = (window.google = window.google || {});
+        const maps = (root.maps = root.maps || {});
+        if (typeof maps.importLibrary === "function") {
+            return;
+        }
+
+        let loader;
+        const requested = new Set();
+        maps.importLibrary = (library, ...args) => {
+            requested.add(library);
+            if (!loader) {
+                loader = new Promise((resolve, reject) => {
+                    queueMicrotask(() => {
+                        const script = document.createElement("script");
+                        const params = new URLSearchParams({
+                            key,
+                            v: "weekly",
+                            libraries: [...requested].join(","),
+                            callback: "google.maps.__ib__",
+                        });
+                        script.src = `https://maps.googleapis.com/maps/api/js?${params}`;
+                        script.async = true;
+                        script.onerror = () => {
+                            loader = undefined;
+                            reject(new Error("Google Maps could not be loaded."));
+                        };
+                        maps.__ib__ = () => resolve();
+                        document.head.append(script);
+                    });
+                });
+                loader.catch(() => {
+                    loader = undefined;
+                });
+            }
+            return loader.then(() => maps.importLibrary(library, ...args));
+        };
+    }
+
     function loadMapsScript(button) {
-        if (mapsScriptPromise) {
-            return mapsScriptPromise;
+        installMapsBootstrap(button.dataset.googleMapsKey);
+        const libraries = new Set(["maps"]);
+        for (const name of (button.dataset.googleMapsLibraries || "").split(",")) {
+            const library = name.trim();
+            if (library) libraries.add(library);
         }
-
-        const params = new URLSearchParams({
-            key: button.dataset.googleMapsKey,
-            loading: "async",
-        });
-        if (button.dataset.googleMapsLibraries) {
-            params.set("libraries", button.dataset.googleMapsLibraries);
+        if (!mapsScriptPromise) {
+            mapsScriptPromise = google.maps.importLibrary("maps").then(() => undefined);
+            mapsScriptPromise.catch(() => {
+                mapsScriptPromise = undefined;
+            });
         }
-
-        const script = document.createElement("script");
-        script.src = `https://maps.googleapis.com/maps/api/js?${params}`;
-        script.async = true;
-        mapsScriptPromise = new Promise((resolve, reject) => {
-            script.onload = resolve;
-            script.onerror = () => reject(new Error("Google Maps could not be loaded."));
-            document.head.append(script);
-        });
-        mapsScriptPromise.catch(() => {
-            mapsScriptPromise = undefined;
-        });
-        return mapsScriptPromise;
+        return mapsScriptPromise.then(() => Promise.all(
+            [...libraries].map((library) => google.maps.importLibrary(library))
+        ));
     }
 
     function loadMaps(button) {
@@ -89,21 +126,27 @@
             rememberChoice(button.dataset.googleChoiceStorageKey || MAPS_CHOICE);
         }
         clearStatus(button);
+        setChoiceNoteHidden(button, true);
         button.disabled = true;
         button.textContent = "Loading Google Maps...";
 
-        const loadPromise = (window.google?.maps?.importLibrary
-            ? Promise.resolve()
-            : loadMapsScript(button)
-        ).then(() => runMapsCallback(button));
+        const mapsReady = typeof window.google?.maps?.Map === "function"
+            && typeof window.google.maps.importLibrary === "function";
+        const loadPromise = (mapsReady ? Promise.resolve() : loadMapsScript(button))
+            .then(() => runMapsCallback(button));
         loadPromise.then(() => {
             button.disabled = false;
             button.hidden = true;
         }).catch((error) => {
             console.error("Unable to initialize the selected Google Maps feature.", error);
             button.disabled = false;
+            button.hidden = false;
+            setChoiceNoteHidden(button, false);
             button.textContent = button.dataset.googleChoiceLabel;
-            setStatus(button, "Google Maps could not be loaded. You can try again or continue without the map.");
+            const status = document.getElementById(button.dataset.googleChoiceStatus);
+            if (!status || status.hidden || !status.textContent) {
+                setStatus(button, "Google Maps could not be loaded. You can try again or continue without the map.");
+            }
         });
     }
 
