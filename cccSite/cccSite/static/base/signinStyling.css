@@ -544,3 +544,141 @@
         width: 100%;
     }
 }
+
+/* =====================================================
+   SIGN-IN PAGE: HELP/FAQ CARD STYLE (#186)
+   Values copied from boiler/static/boiler/helpstyle.css
+   ===================================================== */
+
+.signin-layout,
+.signin-layout * {
+    box-sizing: border-box;
+}
+
+.signin-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    width: 92%;
+    max-width: 900px;
+    margin: 40px auto;
+    align-items: stretch;
+}
+
+/* Matches .card on the Help page */
+.signin-card {
+    padding: 24px;
+    background: #ffffff;
+    color: #00205c;
+    border: 1px solid #00205c;
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(0, 32, 92, 0.10);
+    font-family: "Segoe UI", Arial, sans-serif;
+    text-align: center;
+}
+
+/* Heading + gold divider, matches .card h2 and .subtitle */
+.signin-card .heading {
+    margin: 4px 0 18px;
+    padding: 0 0 10px;
+    background: none;
+    border-bottom: 2px solid #f3c10d;
+    border-radius: 0;
+    color: #00205c;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.signin-card p {
+    margin: 0 0 14px;
+    color: #00205c;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.signin-card a:not(.button) {
+    color: #00205c;
+    text-decoration: underline;
+}
+
+.signin-card--info p {
+    text-align: left;
+}
+
+/* Matches .button on the Help page; applies to all three buttons */
+.signin-card .button,
+.signin-card .signin-actions #create-an-account {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 11px 18px;
+    background: #f3c10d;
+    color: #00205c;
+    border: 1px solid #00205c;
+    border-radius: 7px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.signin-card .button:hover,
+.signin-card .signin-actions #create-an-account:hover {
+    background: #ffd84d;
+    color: #00205c;
+    border-color: #00205c;
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.signin-card .third-party-choice {
+    display: flex;
+    min-width: 220px;
+    margin: 8px auto 12px;
+}
+
+.signin-card .third-party-choice-status {
+    margin: 0 0 12px;
+    font-size: 13px;
+}
+
+.signin-card .google-signin-widget {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 12px auto;
+}
+
+.signin-card .signin-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin: 16px auto 0;
+}
+
+.signin-card .signin-actions .button,
+.signin-card .signin-actions #create-an-account {
+    flex: 1 1 0;
+    width: auto;
+    max-width: 200px;
+}
+
+@media (max-width: 480px) {
+    .signin-card .signin-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .signin-card .signin-actions .button,
+    .signin-card .signin-actions #create-an-account {
+        max-width: none;
+    }
+}
