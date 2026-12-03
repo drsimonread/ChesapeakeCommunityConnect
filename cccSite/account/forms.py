@@ -60,16 +60,24 @@ class CreateForumForm(forms.Form):
         if not geo_result:
             api_key = getattr(settings, "GOOGLE_API_KEY", "")
             if not api_key:
-                raise ValidationError(
-                    "The address could not be located. Please select an address suggestion."
+                self.add_error(
+                    "location",
+                    ValidationError(
+                        "The address could not be located. Please select an address suggestion."
+                    ),
                 )
+                return cleaned_data
             results = googlemaps.Client(key=api_key).geocode(
                 address=cleaned_data["location"]
             )
             if not results:
-                raise ValidationError(
-                    "The address could not be located. Please check the address and try again."
+                self.add_error(
+                    "location",
+                    ValidationError(
+                        "The address could not be located. Please check the address and try again."
+                    ),
                 )
+                return cleaned_data
             geo_result = results[0]
 
         cleaned_data["geoResult"] = geo_result

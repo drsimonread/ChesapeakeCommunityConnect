@@ -1,6 +1,7 @@
 (() => {
     const MAPS_CHOICE = "ccc-google-maps-enabled";
     const IDENTITY_CHOICE = "ccc-google-identity-enabled";
+    let mapsScriptPromise;
 
     function wasChosen(key) {
         try {
@@ -27,6 +28,49 @@
         }
     }
 
+    function clearStatus(button) {
+        const status = document.getElementById(button.dataset.googleChoiceStatus);
+        if (status) {
+            status.hidden = true;
+            status.textContent = "";
+        }
+    }
+
+    function runMapsCallback(button) {
+        const callback = window[button.dataset.googleMapsCallback || "initMap"];
+        if (typeof callback !== "function") {
+            return Promise.reject(new Error("Google Maps callback is unavailable."));
+        }
+        return Promise.resolve().then(callback);
+    }
+
+    function loadMapsScript(button) {
+        if (mapsScriptPromise) {
+            return mapsScriptPromise.then(() => runMapsCallback(button));
+        }
+
+        const params = new URLSearchParams({
+            key: button.dataset.googleMapsKey,
+            loading: "async",
+        });
+        if (button.dataset.googleMapsLibraries) {
+            params.set("libraries", button.dataset.googleMapsLibraries);
+        }
+
+        const script = document.createElement("script");
+        script.src = `https://maps.googleapis.com/maps/api/js?${params}`;
+        script.async = true;
+        mapsScriptPromise = new Promise((resolve, reject) => {
+            script.onload = resolve;
+            script.onerror = () => reject(new Error("Google Maps could not be loaded."));
+            document.head.append(script);
+        });
+        mapsScriptPromise.catch(() => {
+            mapsScriptPromise = undefined;
+        });
+        return mapsScriptPromise;
+    }
+
     function loadMaps(button) {
         const consentId = button.dataset.requiresGoogleMapsConsent;
         if (consentId && !document.getElementById(consentId)?.checked) {
@@ -44,30 +88,23 @@
         if (!button.hasAttribute("data-google-choice-no-remember")) {
             rememberChoice(button.dataset.googleChoiceStorageKey || MAPS_CHOICE);
         }
+        clearStatus(button);
         button.disabled = true;
         button.textContent = "Loading Google Maps...";
 
-        const script = document.createElement("script");
-        const params = new URLSearchParams({
-            key,
-            loading: "async",
-            callback: button.dataset.googleMapsCallback || "initMap",
-        });
-        if (button.dataset.googleMapsLibraries) {
-            params.set("libraries", button.dataset.googleMapsLibraries);
-        }
-        script.src = `https://maps.googleapis.com/maps/api/js?${params}`;
-        script.async = true;
-        script.onerror = () => {
+        const loadPromise = (window.google?.maps?.importLibrary
+            ? Promise.resolve()
+            : loadMapsScript(button)
+        ).then(() => runMapsCallback(button));
+        loadPromise.then(() => {
+            button.disabled = false;
+            button.hidden = true;
+        }).catch((error) => {
+            console.error("Unable to initialize the selected Google Maps feature.", error);
             button.disabled = false;
             button.textContent = button.dataset.googleChoiceLabel;
             setStatus(button, "Google Maps could not be loaded. You can try again or continue without the map.");
-        };
-        script.onload = () => {
-            button.hidden = true;
-            setStatus(button, "Google Maps is enabled for this tab session.");
-        };
-        document.head.append(script);
+        });
     }
 
     function loadIdentity(button) {

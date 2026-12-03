@@ -12,11 +12,7 @@
     <p>{{ post.description }}</p>
     <p>
       Submitted by:
-      {% if post.author %}
-        {{ post.author }}
-      {% else %}
-        Guest
-      {% endif %}
+      {{ post.author_label }}
     </p>
     {% if post.guest_email %}
       <p>Guest email: <a href="mailto:{{ post.guest_email }}">{{ post.guest_email }}</a></p>

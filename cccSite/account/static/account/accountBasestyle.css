@@ -454,6 +454,11 @@
     max-width: 44rem;
 }
 
+.my-forums-page .contrib-hero__lede {
+    margin-inline: auto;
+    text-align: center;
+}
+
 .contrib-hero-meta {
     display: flex;
     flex-wrap: wrap;
@@ -1658,6 +1663,40 @@
     font-weight: 800;
 }
 
+.account-posts__filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(10rem, 0.6fr) auto;
+    align-items: end;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.account-posts__filter label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--blue);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.account-posts__filter input,
+.account-posts__filter select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.65rem;
+    padding: 0 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--blue);
+}
+
+.account-posts__filter-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
 .account-posts__list {
     display: grid;
     gap: 0.55rem;
@@ -1823,6 +1862,10 @@
 }
 
 @media (max-width: 768px) {
+    .account-posts__filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .account-posts__item {
         flex-direction: column;
         gap: 0.65rem;

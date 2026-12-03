@@ -16,7 +16,7 @@
 }
 
 html * {
-    font-family: 'Baskerville', Georgia, serif !important;
+    font-family: 'Baskerville', Georgia, serif;
 }
 
 html,
@@ -98,21 +98,21 @@ nav a:hover,
 
 /* Sign-in and account navigation */
 .nav-auth {
-    margin-left: auto !important;
+    margin-left: auto;
 }
 
 .nav-auth__link {
     display: inline-block;
     padding: 10px 20px;
     border-radius: 6px;
-    background-color: var(--smcm-gold) !important;
-    color: var(--smcm-navy) !important;
+    background-color: var(--smcm-gold);
+    color: var(--smcm-navy);
     font-weight: bold;
 }
 
 .nav-auth__link:hover {
-    background-color: var(--smcm-white) !important;
-    color: var(--smcm-navy) !important;
+    background-color: var(--smcm-white);
+    color: var(--smcm-navy);
 }
 
 /* Account dropdown */
@@ -376,7 +376,7 @@ footer img {
     }
 
     .nav-auth {
-        margin-left: 0 !important;
+        margin-left: 0;
     }
 
     #add-marker-button,
@@ -422,6 +422,6 @@ footer img {
     *,
     *::before,
     *::after {
-        transition: none !important;
+        transition: none;
     }
 }

@@ -1,0 +1,25 @@
+<form class="account-posts__filters" method="get" action="{{ request.path }}" role="search" aria-label="Search visible forums">
+  <div class="account-posts__filter">
+    <label for="id_forum_query">Search forums</label>
+    <input id="id_forum_query" type="search" name="q" value="{{ forum_query }}" placeholder="Title, description, or content">
+  </div>
+  <div class="account-posts__filter">
+    <label for="id_forum_location">Filter by location</label>
+    <input id="id_forum_location" type="search" name="location" value="{{ location_query }}" placeholder="City, state, or address">
+  </div>
+  <div class="account-posts__filter">
+    <label for="id_forum_sort">Sort by</label>
+    <select id="id_forum_sort" name="sort">
+      <option value="newest"{% if sort_value == "newest" %} selected{% endif %}>Newest to oldest</option>
+      <option value="oldest"{% if sort_value == "oldest" %} selected{% endif %}>Oldest to newest</option>
+      <option value="az"{% if sort_value == "az" %} selected{% endif %}>A-Z</option>
+      <option value="za"{% if sort_value == "za" %} selected{% endif %}>Z-A</option>
+    </select>
+  </div>
+  <div class="account-posts__filter-actions">
+    <button class="account-btn account-btn--primary" type="submit">Search</button>
+    {% if has_forum_filters %}
+    <a class="account-btn account-btn--secondary" href="{{ request.path }}">Clear filters</a>
+    {% endif %}
+  </div>
+</form>

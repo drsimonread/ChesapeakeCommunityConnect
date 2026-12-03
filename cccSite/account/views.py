@@ -1,3 +1,7 @@
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
 from google.oauth2 import id_token
 from google.auth.transport import requests
 from django.shortcuts import render, redirect, get_object_or_404
@@ -28,7 +32,7 @@ from django.contrib.auth import login
 from django.contrib.auth.models import User
 from PIL import Image
 from .models import Member, GLogIn, AccountCreation
-from .services import approve_signup
+from .services import approve_signup, delete_member
 
 logger = logging.getLogger(__name__)
 
@@ -156,7 +160,7 @@ def google_signin(request):
     if session_member is None:
         request.session.pop("password_authenticated_at", None)
     return JsonResponse({"success": True})
-from mapViewer.models import MapPost
+from mapViewer.models import MapPost, PostComment
 from .forms import CreateForumForm, SearchAccountForm
 from urllib.parse import urlencode
 from string import ascii_uppercase
@@ -402,21 +406,54 @@ def authG(request):
     })
 
  
- # default account page. send to sign in if not signed in, otherwise displays user info
+def _visible_forums_context(request, member):
+    forum_query = request.GET.get("q", "").strip()
+    location_query = request.GET.get("location", "").strip()
+    sort = request.GET.get("sort", "newest")
+    sort_fields = {
+        "newest": ("-created", "title"),
+        "oldest": ("created", "title"),
+        "az": ("title", "-created"),
+        "za": ("-title", "-created"),
+    }
+    if sort not in sort_fields:
+        sort = "newest"
+
+    visible_posts = MapPost.objects.filter(author=member, visibility=1)
+    if forum_query:
+        visible_posts = visible_posts.filter(
+            Q(title__icontains=forum_query)
+            | Q(description__icontains=forum_query)
+            | Q(content__icontains=forum_query)
+        )
+    if location_query:
+        visible_posts = visible_posts.filter(
+            geoCode__formatted_address__icontains=location_query
+        )
+    visible_posts = visible_posts.order_by(*sort_fields[sort])
+    return {
+        "visible_posts": visible_posts,
+        "forum_query": forum_query,
+        "location_query": location_query,
+        "sort_value": sort,
+        "has_forum_filters": bool(
+            forum_query or location_query or sort != "newest"
+        ),
+    }
+
+
+# default account page. send to sign in if not signed in, otherwise displays user info
 def default(request):
     if request.session.get('rank',0)==0:
         return redirect(reverse("account:signin"))
     else:
         userInz=Member.objects.get(pk=request.session['user']) #get user from session
-        visible_posts = MapPost.objects.filter(
-            author=userInz, visibility=1
-        ).order_by("-created")
         return render(request, 'account/myaccount.html', {
             'name': userInz.name,
             'email' : userInz.email,
             'image' : userInz.pic,
             'about' : userInz.about,
-            'visible_posts': visible_posts,
+            **_visible_forums_context(request, userInz),
         })
     
 def account_all(request):
@@ -433,7 +470,7 @@ def account_all(request):
             "mappost",
             filter=Q(mappost__visibility=1),
         ),
-    ).filter(num_forums__gt=0)
+    )
     if query:
         members = members.filter(name__icontains=query)
     if letter:
@@ -457,6 +494,11 @@ def account_all(request):
 
     return render(request, "account/account_list.html", {
         "is_signed_in": request.session.get("rank", 0) > 0,
+        "current_user_id": (
+            request.session.get("user")
+            if request.session.get("rank", 0) > 0
+            else None
+        ),
         "search": search,
         "search_query": query,
         "selected_letter": letter,
@@ -483,9 +525,7 @@ def account_view(request, want):
     view_inz = get_object_or_404(Member, pk=want)
     return render(request, "account/profile.html", {
         "profile": view_inz,
-        "visible_posts": MapPost.objects.filter(
-            author=view_inz, visibility=1
-        ).order_by("-created"),
+        **_visible_forums_context(request, view_inz),
     })
     
 
@@ -574,6 +614,82 @@ def manage(request):
         "google_linked": request.GET.get("google") == "linked",
         "password_changed": request.GET.get("password") == "changed",
     })
+
+
+def download_data(request):
+    member_id = request.session.get("user")
+    if request.session.get("rank", 0) <= 0 or not member_id:
+        return redirect(reverse("account:signin"))
+
+    member = get_object_or_404(Member, pk=member_id)
+    posts = list(
+        MapPost.objects.filter(author=member)
+        .prefetch_related("tags")
+        .order_by("pk")
+    )
+    comments = PostComment.objects.filter(author=member).select_related("post").order_by("pk")
+    photo_filename = None
+    photo_bytes = None
+    if member.pic and member.pic.name:
+        photo_filename = f"profile_photo{Path(member.pic.name).suffix}"
+        with member.pic.open("rb") as photo:
+            photo_bytes = photo.read()
+
+    export = BytesIO()
+    with ZipFile(export, "w", compression=ZIP_DEFLATED) as archive:
+        def write_json(filename, data):
+            archive.writestr(
+                filename,
+                json.dumps(data, ensure_ascii=False, indent=2),
+            )
+
+        write_json("profile.json", {
+            "id": member.pk,
+            "name": member.name,
+            "email": member.email,
+            "about": member.about,
+            "ranking": member.ranking,
+            "created": member.created.isoformat(),
+            "photo_file": photo_filename,
+        })
+        write_json("posts.json", [
+            {
+                "id": post.pk,
+                "title": post.title,
+                "content": post.content,
+                "description": post.description,
+                "geoCode": post.geoCode,
+                "created": post.created.isoformat(),
+                "visibility": post.visibility,
+                "visibility_label": post.get_visibility_display(),
+                "comments_enabled": post.comments_enabled,
+                "tags": list(post.tags.order_by("name").values_list("name", flat=True)),
+            }
+            for post in posts
+        ])
+        write_json("comments.json", [
+            {
+                "id": comment.pk,
+                "post_id": comment.post_id,
+                "post_title": comment.post.title,
+                "parent_id": comment.parent_id,
+                "content": comment.content,
+                "created": comment.created.isoformat(),
+            }
+            for comment in comments
+        ])
+        write_json("consent.json", {
+            "record": None,
+            "note": "The application does not currently store a consent record.",
+        })
+        if photo_bytes is not None:
+            archive.writestr(photo_filename, photo_bytes)
+
+    response = HttpResponse(export.getvalue(), content_type="application/zip")
+    response["Content-Disposition"] = f'attachment; filename="ccc-data-export-{member.pk}.zip"'
+    response["Cache-Control"] = "private, no-store"
+    return response
+
 
 # a lot of this code is from google btw. this view verifies google one touch log in credentials
 #view for creating forums
@@ -704,3 +820,98 @@ def reset_password(request, uidb64, token):
     return render(request, "account/reset_password.html", {
         "username": account.username,
     })
+
+
+# ---- delete my account (issue #150, GDPR-08) ----
+# the member re-enters their password, or re-confirms with Google, reads what will happen, ticks a box and
+# confirms. delete_member (services.py) does the deleting. their posts and comments stay as "Former member".
+
+DELETE_GOOGLE_CONFIRM_SECONDS = 300  # a Google re-confirmation is good for five minutes
+
+# messages for the ?google= codes the Google re-confirm step redirects back with
+DELETE_GOOGLE_ERRORS = {
+    "failed": "Google could not confirm it's you. Please try again.",
+    "other": "That Google account isn't the one linked to your account.",
+}
+
+
+def _signed_in_member(request):
+    if request.session.get("rank", 0) == 0:
+        return None
+    return Member.objects.filter(pk=request.session.get("user")).first()
+
+
+def _confirmed_with_google_recently(request):
+    try:
+        return 0 <= time.time() - float(request.session.get("delete_google_confirmed_at")) <= DELETE_GOOGLE_CONFIRM_SECONDS
+    except (TypeError, ValueError):
+        return False
+
+
+def delete_account(request):
+    member = _signed_in_member(request)
+    if member is None:
+        return redirect(reverse("account:signin") + "?next=" + reverse("account:delete_account"))
+
+    password_account = password_account_for(member)
+    has_google = GLogIn.objects.filter(referTo=member).exists()
+    google_confirmed = has_google and _confirmed_with_google_recently(request)
+    error = DELETE_GOOGLE_ERRORS.get(request.GET.get("google"))
+
+    if request.method == "POST":
+        error = None
+        if request.POST.get("understand") != "yes":
+            error = "Tick the box to confirm you understand that this can't be undone."
+        elif google_confirmed:
+            pass
+        elif password_account is not None:
+            if not password_account.check_password(request.POST.get("password", "")):
+                error = "Your password is incorrect."
+        else:
+            error = "Confirm with Google before deleting your account."
+
+        if error is None:
+            delete_member(member)
+            request.session.flush()
+            return redirect("account:account_deleted")
+
+    from mapViewer.models import MapPost, PostComment
+    return render(request, "account/delete_account.html", {
+        "member": member,
+        "has_password": password_account is not None,
+        "has_google": has_google,
+        "google_confirmed": google_confirmed,
+        "post_count": MapPost.objects.filter(author=member).count(),
+        "comment_count": PostComment.objects.filter(author=member).count(),
+        "google_client_id": GOOGLE_CLIENT_ID,
+        "google_confirm_url": request.build_absolute_uri(reverse("account:delete_account_google")),
+        "error": error,
+    })
+
+
+# Google posts its sign-in result here (like authG). if it is the Google account linked to the signed-in
+# member, the delete page lets them delete for the next five minutes without a password
+@csrf_exempt
+def delete_account_google(request):
+    delete_page = reverse("account:delete_account")
+    member = _signed_in_member(request)
+    if request.method != "POST" or member is None:
+        return redirect(delete_page)
+
+    csrf_token = request.POST.get("g_csrf_token")
+    if not csrf_token or csrf_token != request.COOKIES.get("g_csrf_token"):
+        return redirect(delete_page + "?google=failed")
+    try:
+        claims = id_token.verify_oauth2_token(request.POST.get("credential", ""), requests.Request(), GOOGLE_CLIENT_ID)
+    except ValueError:
+        return redirect(delete_page + "?google=failed")
+
+    if not GLogIn.objects.filter(referTo=member, googleID=claims.get("sub") or "").exists():
+        return redirect(delete_page + "?google=other")
+
+    request.session["delete_google_confirmed_at"] = time.time()
+    return redirect(delete_page)
+
+
+def account_deleted(request):
+    return render(request, "account/account_deleted.html")

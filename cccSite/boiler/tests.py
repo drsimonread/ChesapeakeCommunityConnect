@@ -135,6 +135,12 @@ class PrivacyNoticeTests(TestCase):
         self.assertContains(map_response, "data-google-maps-choice")
         self.assertContains(map_response, "Upload descriptions")
         self.assertContains(map_response, "Show the map (loads Google Maps)")
+        self.assertContains(map_response, "Enable Google Maps address suggestions")
+        self.assertContains(
+            map_response,
+            'data-requires-google-maps-consent="id_google_maps_consent"',
+            html=False,
+        )
 
         member = Member.objects.create(
             name="Resource Test Member",

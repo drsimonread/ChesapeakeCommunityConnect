@@ -2,11 +2,38 @@ from django import forms
 from django.contrib import admin
 from django.contrib import messages
 from . import models
-from .services import approve_signup
+from .services import approve_signup, delete_member
 
 
 # Register your models here.
-admin.site.register(models.Member)
+# deleting a member here goes through delete_member, the same as "Delete my account" (issue #150):
+# their posts and comments stay as "Former member", and their photo, sign-ins and sessions are removed
+@admin.register(models.Member)
+class MemberAdmin(admin.ModelAdmin):
+    search_fields = ("name", "email")
+    list_display = ("name", "email", "ranking", "created")
+
+    def delete_model(self, request, obj):
+        delete_member(obj)
+
+    def delete_queryset(self, request, queryset):
+        for member in queryset:
+            delete_member(member)
+
+    # the admin's history log normally records the deleted member's name; record only their number
+    def log_deletion(self, request, obj, object_repr):  # Django before 5.1
+        return super().log_deletion(request, obj, f"Member #{obj.pk}")
+
+    def log_deletions(self, request, queryset):  # Django 5.1 and later
+        from django.contrib.admin.models import DELETION, LogEntry
+        from django.contrib.contenttypes.models import ContentType
+
+        content_type = ContentType.objects.get_for_model(models.Member)
+        for member in queryset:
+            LogEntry.objects.create(
+                user_id=request.user.pk, content_type=content_type, object_id=str(member.pk),
+                object_repr=f"Member #{member.pk}", action_flag=DELETION,
+            )
 
 
 class AccountCreationAdminForm(forms.ModelForm):
