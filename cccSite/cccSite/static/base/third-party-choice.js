@@ -97,15 +97,15 @@
             const library = name.trim();
             if (library) libraries.add(library);
         }
+        const imports = [...libraries].map((library) => google.maps.importLibrary(library));
         if (!mapsScriptPromise) {
-            mapsScriptPromise = google.maps.importLibrary("maps").then(() => undefined);
+            mapsScriptPromise = Promise.all(imports).then(() => undefined);
             mapsScriptPromise.catch(() => {
                 mapsScriptPromise = undefined;
             });
+            return mapsScriptPromise;
         }
-        return mapsScriptPromise.then(() => Promise.all(
-            [...libraries].map((library) => google.maps.importLibrary(library))
-        ));
+        return mapsScriptPromise.then(() => Promise.all(imports));
     }
 
     function loadMaps(button) {

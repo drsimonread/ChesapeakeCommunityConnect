@@ -275,6 +275,7 @@ async function initGuestAddressAutocomplete() {
     } catch (error) {
         console.error("Unable to enable Google Maps address suggestions.", error);
         setAddressStatus("Address suggestions could not be loaded. You can enter the address manually.");
+        throw error;
     }
 }
 

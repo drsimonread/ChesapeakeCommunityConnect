@@ -283,7 +283,8 @@
 .map-search-block textarea,
 .map-search-form input,
 #post-form input,
-#post-form textarea {
+#post-form textarea,
+#post-form gmp-place-autocomplete {
     display: block;
     width: 100%;
     max-width: 100%;

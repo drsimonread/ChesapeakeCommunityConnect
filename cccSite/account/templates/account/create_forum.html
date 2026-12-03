@@ -153,9 +153,27 @@
             <div class="cf-field cf-gf-q">
               {{ form.location.label_tag }}
               {% if form.location.help_text %}<p class="cf-field__help">{{ form.location.help_text }}</p>{% endif %}
-              <p class="cf-field__help" id="cf-location-keyboard-help">Type an address, then use the arrow keys to choose a suggestion and press Enter.</p>
+              <p class="cf-field__help">Address suggestions load only after you agree and enable them. You can also type the address yourself.</p>
+              <p class="cf-field__help" id="cf-location-keyboard-help">When suggestions are on, use the arrow keys to choose one and press Enter.</p>
               {{ form.location }}
               {{ form.location.errors }}
+              {{ form.google_maps_consent }}
+              <label for="{{ form.google_maps_consent.id_for_label }}">{{ form.google_maps_consent.label }}</label>
+              {{ form.google_maps_consent.errors }}
+              {% if GOOGLE_API_KEY %}
+              <button type="button" class="third-party-choice"
+                      data-google-maps-choice data-google-choice-manual
+                      data-google-choice-no-remember
+                      data-google-choice-storage-key="ccc-google-places-enabled"
+                      data-google-maps-key="{{ GOOGLE_API_KEY }}"
+                      data-google-maps-libraries="places"
+                      data-google-maps-callback="initAutocomplete"
+                      data-requires-google-maps-consent="{{ form.google_maps_consent.id_for_label }}"
+                      data-google-choice-status="google-address-status">
+                Enable Google Maps address suggestions
+              </button>
+              <p id="google-address-status" class="third-party-choice-status" role="status" hidden></p>
+              {% endif %}
             </div>
           </div>
         </fieldset>
@@ -166,26 +184,6 @@
           <span class="cf-step-intro__eyebrow">Step 3 of 5</span>
           <h2 id="cf-step-3-title" class="cf-step-intro__title" tabindex="-1">Description</h2>
           <p class="cf-step-intro__lede">Explain the purpose of your forum and what visitors should know.</p>
-        </div>
-        <div class="cf-field cf-gf-q">
-          {{ form.google_maps_consent }}
-          <label for="{{ form.google_maps_consent.id_for_label }}">{{ form.google_maps_consent.label }}</label>
-          <p class="cf-field__help">This is needed to place the forum on the map. Address suggestions are optional and only load after you enable them.</p>
-          {{ form.google_maps_consent.errors }}
-          {% if GOOGLE_API_KEY %}
-          <button type="button" class="third-party-choice"
-                  data-google-maps-choice data-google-choice-manual
-                  data-google-choice-no-remember
-                  data-google-choice-storage-key="ccc-google-places-enabled"
-                  data-google-maps-key="{{ GOOGLE_API_KEY }}"
-                  data-google-maps-libraries="places"
-                  data-google-maps-callback="initAutocomplete"
-                  data-requires-google-maps-consent="{{ form.google_maps_consent.id_for_label }}"
-                  data-google-choice-status="google-address-status">
-            Enable Google Maps address suggestions
-          </button>
-          <p id="google-address-status" class="third-party-choice-status" role="status" hidden></p>
-          {% endif %}
         </div>
         <fieldset class="cf-fieldset cf-gf-card">
           <legend class="cf-fieldset__legend"><span class="cf-fieldset__legend-inner"><span class="cf-fieldset__legend-text">Public description</span></span></legend>
@@ -391,6 +389,12 @@
       if (hadFocus) autocomplete.focus();
     } catch (error) {
       console.warn("Address suggestions could not be loaded.", error);
+      const status = document.getElementById("google-address-status");
+      if (status) {
+        status.hidden = false;
+        status.textContent = "Address suggestions could not be loaded. You can type the address instead.";
+      }
+      throw error;
     }
   }
 </script>
@@ -654,7 +658,7 @@
         }
       }
     }
-    if (stepNum === 3) {
+    if (stepNum === 2) {
       var mapsConsent = document.getElementById("id_google_maps_consent");
       if (!mapsConsent || !mapsConsent.checked) {
         ok = false;
