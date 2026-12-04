@@ -24,3 +24,6 @@ def contact(request):
     else:
         form=models.MessageForm()
     return render(request, "boiler/help.html", {'form' : form})
+
+def accessibility_statement(request):
+    return render(request, "boiler/accessibility_statement.html")

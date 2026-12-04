@@ -1,0 +1,59 @@
+
+{% extends "base/base.html" %}
+{% load static %}
+
+
+{% block head %}
+<link rel="stylesheet" type="text/css" href="{% static 'boiler/aboutstyle.css' %}?v=7">
+{% endblock head %}
+
+
+{%block content%}
+
+<!-- uses about css for consistency -->
+<div class="about-page">
+
+        <!--Header-->
+        <header class="about-intro">
+        <span class="about-kicker">Chesapeake Community Connect</span>
+        <h1>Accessibility Statement</h1>
+        <div class="about-accent"></div>
+        </header>
+
+        <main class="about-content">
+
+                <div class="about-section">
+                <h2> The Standards We Strive to Meet</h2>
+                <p>
+                        As a public-facing website created in relation with a public institution, the Chesapeake Community Connect website
+                        is committed to ensure accessibility complies with the AA standard given by the Web Content Accessibility Guidelines (WCAG) 2.2
+                        
+                </p>
+                </div>
+
+                <div class = "about-section">
+                <h2> Known Gaps in Accessibility</h2>
+                <p>
+                As of December 2026, the CCC website is not fully compliant and is in the process of updating to meet the standard.
+                </p>
+                </div>
+
+                <div class = "about-section">
+                <h2> Report Instances of Inaccessability</h2>
+                <p>
+                        If you encounter inaccessability on our site, please report it to us by who knows how. this is a placeholder lorem ipsum and such
+                </p>
+                </div>
+                
+                <div class ="about-section">
+                <h2> Why Digital Accessibility Matters</h2>
+                <p>
+                        Because the Chesapeake Community Connect website was created so that people can see the work being done to provide community and environmental help, we consider it vital that
+                        the website is accessible to all people, especially since any person can become disabled without any notice. While people don't necessarily think about manners of accessibility
+                        by default, it is another way that we ensure we think about the entire community we serve. Accessibility is also extremely useful to people without disabilities, as changes to make a
+                        site more accessible can improve the user experience for everyone.
+                </p>
+                </div>
+        </main>
+</div>
+{%endblock content%}
