@@ -4,81 +4,6 @@
 {% block accHead %}
 <title>Search contributors — Chesapeake Community Connect</title>
 <link rel="stylesheet" type="text/css" href="{% static 'base/signinStyling.css' %}">
-<style>
-  .contributors-signin-prompt {
-    display: flex !important;
-    justify-content: center !important;
-    width: 100% !important;
-    margin: 0 !important;
-    text-align: center !important;
-  }
-
-  .contributors-signin-prompt .wrapperS1 {
-    width: 90% !important;
-    margin: 0 auto !important;
-  }
-
-  .contributors-signin-prompt #Signin {
-    display: inline-block !important;
-    padding: 10px 20px !important;
-    border: 0 !important;
-    border-radius: 8px !important;
-    background-color: #f3c10d !important;
-    color: #00205c !important;
-    font-weight: 700 !important;
-    text-decoration: none !important;
-    cursor: pointer !important;
-  }
-
-  .contributors-signin-prompt #Signin:hover {
-    background-color: #e67e22 !important;
-    color: #00205c !important;
-    text-decoration: none !important;
-  }
-
-  .contributors-signin-message {
-    display: block !important;
-    width: 100% !important;
-    margin: 1rem auto !important;
-    font-size: 1.5rem !important;
-    line-height: 1.5 !important;
-    text-align: center !important;
-  }
-
-  .contributors-signin-link {
-    display: none !important;
-  }
-
-  .dir-search__alphabet {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem 1rem;
-    padding: 1rem 1.15rem;
-    border: 2px solid #f3c10d;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #00205c 0%, #0b3d7a 100%);
-    box-shadow: 0 6px 20px rgba(0, 32, 92, 0.28);
-  }
-
-  .dir-search__alphabet-label {
-    color: #fff;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .dir-search__alphabet-link {
-    color: #fff;
-    font-weight: 700;
-  }
-
-  .dir-search__alphabet-link:hover,
-  .dir-search__alphabet-link.is-active {
-    color: #00205c;
-    background: #f3c10d;
-  }
-</style>
 {% endblock accHead %}
 {% block accountFunc %}
 <div id="content" class="body" role="main" aria-labelledby="page-title">
@@ -125,7 +50,7 @@
       <div class="contrib-hero__text">
         <span class="contrib-hero__kicker">Community directory</span>
         <h1 id="dir-search-title" class="contrib-hero__title">Contributors</h1>
-        <p class="contrib-hero__lede">People who host at least one <em>visible</em> forum. Search by username or change sort to explore the list.</p>
+        <p class="contrib-hero__lede">All contributors, including people who haven’t posted yet. Search by username or change sort to explore the list.</p>
       </div>
     </div>
   </header>
@@ -158,6 +83,7 @@
 
     <div class="dir-search__panel">
       <form class="dir-search__bar" method="get" action="{% url 'account:account_list' %}" role="search" aria-label="Search contributors by username">
+        {% include "privacy_notice_links.html" %}
         <div class="dir-search__field-block">
           <label class="dir-search__label" for="id_q">Username</label>
           <div class="dir-search__field">
@@ -194,10 +120,22 @@
             <ul role="list" class="user-list">
                 {% for item in users %}
                 <li role="listitem" class="user-item">
-                    <a href="{{ item.get_absolute_url }}" class="user-link" aria-label="View profile of {{ item.name }}">
-                        {{ item.name }}
-                    </a>
-                    <span class="forum-count">{{ item.num_forums }} forum{{ item.num_forums|pluralize }}</span>
+                    <div class="user-details">
+                        <span class="user-link">
+                            {{ item.name }}
+                        </span>
+                        {% if item.about %}
+                        <p class="user-about">{{ item.about }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="user-actions">
+                        <span class="forum-count">{{ item.num_forums }} forum{{ item.num_forums|pluralize }}</span>
+                        {% if current_user_id == item.pk %}
+                        <a class="account-btn account-btn--primary account-btn--compact" href="{% url 'account:default' %}">View more</a>
+                        {% else %}
+                        <a class="account-btn account-btn--primary account-btn--compact" href="{{ item.get_absolute_url }}">View more</a>
+                        {% endif %}
+                    </div>
                 </li>
                 {% endfor %}
             </ul>
@@ -205,152 +143,25 @@
             <p>No users found.</p>
         {% endif %}
     </section>
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="dir-search__pager" aria-label="Contributor pages">
+        {% if page_obj.has_previous %}
+        <a class="dir-search__pager-link" href="{% url 'account:account_list' %}{{ qs_prev }}">Previous</a>
+        {% else %}
+        <span class="dir-search__pager-link is-disabled" aria-disabled="true">Previous</span>
+        {% endif %}
+        <span class="dir-search__pager-pos">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+        <a class="dir-search__pager-link" href="{% url 'account:account_list' %}{{ qs_next }}">Next</a>
+        {% else %}
+        <span class="dir-search__pager-link is-disabled" aria-disabled="true">Next</span>
+        {% endif %}
+    </nav>
+    {% endif %}
 </div>
 
 {% endif %}
 
-<!-- Optional: Add styles for better appearance -->
-<style>
-/* ============================
-   ACCESSIBILITY HELPERS
-============================ */
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border: 0;
-}
 
-/* ============================
-   SEARCH FORM
-============================ */
-.search-form {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 25px;
-    padding: 15px;
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid var(--gray-border);
-    box-shadow: var(--shadow-soft);
-}
-
-/* Style Django form fields */
-.search-form input,
-.search-form select {
-    padding: 0.7em;
-    border-radius: 8px;
-    border: 1px solid var(--gray-border);
-    width: 100%;
-    font-size: 15px;
-}
-
-/* Search button */
-#search-btn {
-    background-color: var(--gold);
-    color: var(--blue);
-    padding: 0.7em 1.2em;
-    border-radius: 8px;
-    border: none;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background-color 0.25s ease,
-                transform 0.15s ease,
-                box-shadow 0.2s ease;
-    box-shadow: var(--shadow-soft);
-}
-
-#search-btn:hover {
-    background-color: var(--gold-hover);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
-}
-
-/* ============================
-   USER LIST
-============================ */
-.user-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.user-item {
-    padding: 15px 12px;
-    border-bottom: 1px solid var(--gray-border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #fff;
-    transition: background-color 0.25s ease;
-}
-
-.user-item:hover {
-    background-color: var(--gray-light);
-}
-
-/* Username link */
-.user-link {
-    font-weight: 700;
-    text-decoration: none;
-    color: var(--blue);
-    transition: color 0.25s ease;
-}
-
-.user-link:hover {
-    color: var(--gold-hover);
-}
-
-/* Forum count badge */
-.forum-count {
-    font-size: 14px;
-    color: #555;
-    background: var(--gray-light);
-    padding: 4px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--gray-border);
-}
-
-.dir-search__sort-field {
-    flex: 0 1 16rem;
-}
-
-.dir-search__sort-field select {
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0.65rem 0.85rem;
-    border: 0;
-    border-radius: var(--dir-radius-sm, 8px);
-    background: transparent;
-    color: #0f172a;
-    font-size: 0.9375rem;
-}
-
-.dir-search__sort-field select:focus {
-    outline: none;
-}
-
-/* ============================
-   RESPONSIVE DESIGN
-============================ */
-@media(max-width: 600px) {
-    .search-form {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .user-item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-    }
-}
-</style>
 
 {% endblock accountFunc %}

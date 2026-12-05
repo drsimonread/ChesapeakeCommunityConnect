@@ -13,7 +13,9 @@ class MapTag(models.Model):
 class MapPost(models.Model):
     title = models.CharField(max_length=100)
     content = models.TextField()
-    author = models.ForeignKey(Member, on_delete=models.CASCADE, blank=True, null=True)
+    # SET_NULL: when a member deletes their account their posts stay, shown as by "Former member" (issue #150)
+    author = models.ForeignKey(Member, on_delete=models.SET_NULL, blank=True, null=True)
+    author_deleted = models.BooleanField(default=False)  # True when the author deleted their account
     guest_email = models.EmailField(blank=True, null=True)
     description = models.TextField()
     geoCode = models.JSONField()
@@ -26,9 +28,15 @@ class MapPost(models.Model):
     )
     visibility = models.SmallIntegerField(default=0, choices=visible_options)
     comments_enabled = models.BooleanField(default=True)
+    # who to show as the author: the member, "Former member" if they deleted their account, or a guest
+    @property
+    def author_label(self):
+        if self.author:
+            return str(self.author)
+        return "Former member" if self.author_deleted else "Guest contributor"
+
     def __str__(self):
-        author = self.author or "Guest contributor"
-        return f"{self.title} by {author}"
+        return f"{self.title} by {self.author_label}"
     @property
     def get_absolute_url(self):
         return reverse("mapViewer:post_detail", args=[str(self.pk)])
@@ -36,7 +44,8 @@ class MapPost(models.Model):
 
 class PostComment(models.Model):
     post = models.ForeignKey(MapPost, on_delete=models.CASCADE, related_name="comments")
-    author = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="post_comments")
+    # null once the author deletes their account; the comment stays, shown as by "Former member" (issue #150)
+    author = models.ForeignKey(Member, on_delete=models.SET_NULL, null=True, blank=True, related_name="post_comments")
     parent = models.ForeignKey(
         "self", on_delete=models.CASCADE, related_name="replies",
         null=True, blank=True,
@@ -47,7 +56,11 @@ class PostComment(models.Model):
     class Meta:
         ordering = ("created",)
 
+    @property
+    def author_label(self):
+        return str(self.author) if self.author else "Former member"
+
     def __str__(self):
-        return f"Comment by {self.author} on {self.post}"
+        return f"Comment by {self.author_label} on {self.post}"
     #https://forum.djangoproject.com/t/url-template-tag-get-absolute-url-and-views/21249
     #https://levelup.gitconnected.com/django-quick-tips-get-absolute-url-1c22321f806b

@@ -1,6 +1,5 @@
 {%extends "base/base.html"%}
 {%block head%} 
-<script src="https://accounts.google.com/gsi/client" async></script>
 <title>Chesapeake Community Connect - Account</title>
 {%endblock head%}
 {% block content %}
@@ -23,5 +22,10 @@
      data-size="large"
      data-logo_alignment="left">
 </div>
+<button type="button" class="third-party-choice"
+        data-google-identity-choice data-google-choice-status="google-signin-status">
+    Sign in with Google
+</button>
+<p id="google-signin-status" class="third-party-choice-status" role="status" hidden></p>
 
 {% endblock content %}

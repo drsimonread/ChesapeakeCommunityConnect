@@ -34,9 +34,9 @@ form input, form textarea {
   resize: none;
 }
 form input:focus, form textarea:focus {
-  -moz-box-shadow: 0 0px 2px #f3c10d !important;
-  -webkit-box-shadow: 0 0px 2px #f3c10d !important;
-  box-shadow: 0 0px 2px #f3c10d !important;
+  -moz-box-shadow: 0 0px 2px #f3c10d;
+  -webkit-box-shadow: 0 0px 2px #f3c10d;
+  box-shadow: 0 0px 2px #f3c10d;
 }
 form #input-submit {
   color: #00205c;
@@ -64,29 +64,6 @@ form textarea {
 
 .left {
   margin-right: 2%;
-}
-
-.account-form-success {
-  margin: 0 0 20px;
-  padding: 12px;
-  border: 1px solid #1C5E2A;
-  border-radius: 5px;
-  background-color: #FFFFFF;
-  color: #1C5E2A;
-  text-align: center;
- }
-
-.account-form-intro {
-  margin: 0 0 20px;
-  font-size: 17px;
-  line-height: 1.4;
-}
-
-.account-form-link {
-  display: block;
-  margin-top: 15px;
-  color: #00205C;
-  text-align: center;
 }
 
 @media (max-width: 480px) {

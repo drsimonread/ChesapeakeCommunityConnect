@@ -69,6 +69,7 @@
         <h2 id="account-posts-title" class="account-posts__title">Visible forums</h2>
       </div>
     </div>
+    {% include "account/_visible_forum_filters.html" %}
     {% if visible_posts %}
     <ul class="account-posts__list">
       {% for post in visible_posts %}
@@ -83,7 +84,11 @@
       {% endfor %}
     </ul>
     {% else %}
-    <p class="account-posts__empty">Your visible forums will appear here.</p>
+      {% if has_forum_filters %}
+      <p class="account-posts__empty">No visible forums match these filters.</p>
+      {% else %}
+      <p class="account-posts__empty">Your visible forums will appear here.</p>
+      {% endif %}
     {% endif %}
   </section>
 </div>

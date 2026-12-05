@@ -166,6 +166,8 @@
 
 .map-container {
     position: relative;
+    display: flex;
+    flex-direction: column;
     width: 100%;
     height: 450px;
     min-width: 0;
@@ -177,9 +179,14 @@
     box-shadow: 0 3px 10px rgba(0, 32, 92, 0.10);
 }
 
+.map-container > .third-party-choice {
+    align-self: flex-start;
+}
+
 .map-container #map {
+    flex: 1 1 auto;
     width: 100%;
-    height: 100%;
+    height: auto;
     min-height: 0;
     border: none;
     border-radius: 8px;
@@ -276,7 +283,8 @@
 .map-search-block textarea,
 .map-search-form input,
 #post-form input,
-#post-form textarea {
+#post-form textarea,
+#post-form gmp-place-autocomplete {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -416,6 +424,26 @@
 
 .map-filter-clear:hover {
     color: #8A6900;
+}
+
+/* issue #78: topic search, "no topics match" and the live result count */
+.map-filter-clear[hidden],
+.upload-description[hidden],
+.map-tag-row[hidden] {
+    display: none;
+}
+
+.map-tag-empty {
+    margin: 0;
+    color: #00205C;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.map-filter-count {
+    margin: 0;
+    color: #00205C;
+    font-size: 14px;
 }
 
 /* -------------------------
