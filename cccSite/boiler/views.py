@@ -28,7 +28,6 @@ def contact(request):
 def privacy_notice(request):
     return render(request, "boiler/privacy_notice.html")
 
-
 def cookie_notice(request):
     return render(request, "boiler/cookie_notice.html")
 

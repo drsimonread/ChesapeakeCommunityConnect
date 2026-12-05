@@ -4,56 +4,66 @@
 
 
 {% block head %}
-<link rel="stylesheet" type="text/css" href="{% static 'boiler/aboutstyle.css' %}?v=7">
+<!-- using same stylesheet as privacy/cookie notices because they are linked in the same way -->
+    <link rel="stylesheet" type="text/css" href="{% static 'base/privacy-notices.css' %}?v=7">
 {% endblock head %}
 
 
 {%block content%}
 
-<!-- uses about css for consistency -->
-<div class="about-page">
+    <main class="privacy-page">
 
-        <!--Header-->
-        <header class="about-intro">
-        <span class="about-kicker">Chesapeake Community Connect</span>
-        <h1>Accessibility Statement</h1>
-        <div class="about-accent"></div>
+        <header class="privacy-page__header">
+            <p class="privacy-page__eyebrow">Chesapeake Community Connect</p>
+            <h1>Accessibility Statement</h1>
+            <p>Draft · 5 December 2026 · Not yet approved</p>
         </header>
 
-        <main class="about-content">
+        <aside class="privacy-draft-warning" role="note">
+        <strong>Draft for review.</strong> This page shall be updated (with the date of update) as we continue to work on the website, as 
+        accessibility is a task that is never fully complete. We encourage users to report instances of inaccessibility so that we can do 
+        our best to create a site that serves all.
+        </aside>
 
-                <div class="about-section">
-                <h2> The Standards We Strive to Meet</h2>
-                <p>
-                        As a public-facing website created in relation with a public institution, the Chesapeake Community Connect website
-                        is committed to ensure accessibility complies with the AA standard given by the Web Content Accessibility Guidelines (WCAG) 2.2
-                        
-                </p>
-                </div>
+        <section>
+            <h2> The Standards We Strive to Meet</h2>
+            <p>
+                As a public-facing website created in relation with a public institution, the Chesapeake Community Connect website
+                is committed to ensure accessibility complies with the AA standard given by the Web Content Accessibility Guidelines (WCAG) 2.2
+                    
+            </p>
+        </section>
 
-                <div class = "about-section">
-                <h2> Known Gaps in Accessibility</h2>
-                <p>
-                As of December 2026, the CCC website is not fully compliant and is in the process of updating to meet the standard.
-                </p>
-                </div>
+        <section>
+            <h2> Known Gaps in Accessibility</h2>
+            <p>
+                As of December 2026, the Capstone teams are still testing the site to find any inaccessibilities. This section will be updated as 
+                we find inaccessibilities, we recieve reports of inaccessibilities, and as we resolve issues to make them accessible.
+            </p>
+        </section>
 
-                <div class = "about-section">
-                <h2> Report Instances of Inaccessability</h2>
-                <p>
-                        If you encounter inaccessability on our site, please report it to us by who knows how. this is a placeholder lorem ipsum and such
-                </p>
-                </div>
-                
-                <div class ="about-section">
-                <h2> Why Digital Accessibility Matters</h2>
-                <p>
-                        Because the Chesapeake Community Connect website was created so that people can see the work being done to provide community and environmental help, we consider it vital that
-                        the website is accessible to all people, especially since any person can become disabled without any notice. While people don't necessarily think about manners of accessibility
-                        by default, it is another way that we ensure we think about the entire community we serve. Accessibility is also extremely useful to people without disabilities, as changes to make a
-                        site more accessible can improve the user experience for everyone.
-                </p>
-                </div>
-        </main>
-</div>
+        <section>
+            <h2> Report Instances of Inaccessibility</h2>
+            <p>
+                If you encounter inaccessability on our site, please report it to us through 
+                the <a href="{% url 'boiler:help' %}">Help/FAQs contact form</a> with the location on the site and the issue 
+                (e.g. The video on the (EXAMPLE) tab doesn't contain closed captions- please include them, 
+                or The text on (EXAMPLE) page blends into the background- please increase the contrast). We are dedicated to addressing
+                any reports that we recieve so that we can serve the community as best as we can! 
+
+            </p>
+        </section>
+        
+        <section>
+            <h2>Why Digital Accessibility Matters</h2>
+            <p>
+                Because the Chesapeake Community Connect website was created so that people can see the work being done to provide community and environmental help, we consider it vital that
+                the website is accessible to all people, especially since any person can become disabled without any notice. While people don't necessarily think about manners of accessibility
+                by default, it is another way that we ensure we think about the entire community we serve. Accessibility is also extremely useful to people without disabilities, as changes to make a
+                site more accessible can improve the user experience for everyone.
+            </p>
+        </section>
+    
+    </main>
+
 {%endblock content%}
