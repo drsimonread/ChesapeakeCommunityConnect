@@ -2,7 +2,7 @@ from django.forms import Form, ModelForm
 from django import forms
 from account.models import Member
 from mapViewer.models import MapTag
-from .models import *
+from .models import PostReport, UserReport
 
 class TagRemover(Form):
     tags = forms.ModelMultipleChoiceField(queryset=MapTag.objects.all(), widget=forms.CheckboxSelectMultiple, label="Tags")

@@ -1,16 +1,12 @@
 from django.core import serializers
 from django.shortcuts import render, redirect
 from django.urls import reverse
-from .models import *
-from django.http import HttpResponse
 from django.http import JsonResponse
 from account.models import Member
-from .forms import *
+from .forms import MakePostForm, SearchPostsForm
 from django.db.models import Q
-import googlemaps
-from datetime import datetime
 from Janitor.forms import PostRepForm
-from .models import MapPost, MapTag
+from .models import MapPost
 
 
 
@@ -49,7 +45,6 @@ def viewMap(request):
         for tag in tagQuery:
             posts=posts.filter(tags__pk=tag)
     widgets = serializers.serialize('json', posts) #serialize posts as JSON for google maps
-    #print(widgets)  # Temporary print statement to check the output
     return render(request, 'mapViewer/mapPage.html', {'widgets': widgets,
                                                       'postForm' : postingForm,
                                                       'searchForm' : searchForm,

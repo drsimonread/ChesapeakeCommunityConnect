@@ -4,17 +4,11 @@ from django.shortcuts import render
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.http import HttpResponse
-from django.views.decorators.csrf import csrf_exempt
-from .models import *
-from .forms import CreateAccountForm, SearchAccountForm
-from django.db.models import Count
-from django.db.models import Q
-import json
 from django.http import JsonResponse
 from django.contrib.auth import login
 from django.contrib.auth.models import User
-from PIL import Image
-from .models import Member, GLogIn
+from .models import Member, GLogIn, ManageForm
+from mapViewer.forms import MakeForumForm
 
 # YOUR SPECIFIC CLIENT ID
 GOOGLE_CLIENT_ID = "909497695712-h9smcju9klvlqk70celohtne9o438htn.apps.googleusercontent.com"
@@ -114,11 +108,6 @@ def account_view(request, want):
         return HttpResponse("Insert list view here")
     if not Member.objects.get(pk=want):
         return redirect(reverse("account:default"))
-    viewInz=Member.objects.get(pk=want)
-    if request.session.get('rank',0) != 0:
-        userInz=Member.objects.get(request.session['user'])
-    else:
-        userInz= Member.objects.none()
     
 
 # lets members edit their info

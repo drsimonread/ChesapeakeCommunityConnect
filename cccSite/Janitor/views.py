@@ -1,13 +1,12 @@
 from django.shortcuts import render, redirect
-from django.http import HttpResponse
 from boiler.models import Message
 from account.models import Member
 from .models import PostReport, UserReport
-from mapViewer.models import MapPost, MapTag
-from .forms import *
+from mapViewer.models import MapPost
+from .forms import MemberManager, TagAdder, TagRemover
 from django.db.models import Count
 
-# Create your views here.
+
 def default(request):
     return render(request, "Janitor/AdminBase.html")
 
@@ -39,9 +38,6 @@ def member_manage(request, want):
     return render(request, 'Janitor/memberManager.html', {'form' : form,
                                                           })
 
-def pendingPostList(request):
-    pending_posts= MapPost.objects.filter(isVisible=False)
-    return HttpResponse("hey")
 
 def tagList(request):
     msg = ""
@@ -69,9 +65,6 @@ def tagList(request):
         'delForm' : delForm,
     })
 
-def exportData(request):
-    #https://docs.djangoproject.com/en/5.0/howto/outputting-csv/
-    return HttpResponse("Not implemented yet")
 
 def reportList(request):
     msg=""
@@ -96,7 +89,7 @@ def reportList(request):
         reports = UserReport.objects.filter(account=item)
         tempList = [item,reports]
         uList.append(tempList)
-    print(uList)
+    
     return render(request, 'Janitor/reportList.html', {
         'msg' : msg,
         'pList' : pList,

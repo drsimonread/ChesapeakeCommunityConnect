@@ -1,5 +1,5 @@
-from django.core.files.storage import FileSystemStorage
-from django.conf import settings
+import FileSystemStorage
+
 
 #this allows the user to overwrite their profile picture.
 class OverwriteStorage(FileSystemStorage):

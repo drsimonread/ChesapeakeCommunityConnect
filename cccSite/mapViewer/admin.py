@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.utils import timezone
-from .models import *
+from .models import MapTag, MapPost
 # Register your models here.
 admin.site.register(MapTag)
 

@@ -5,7 +5,7 @@ from django.test import TestCase
 from boiler.models import Message, MessageForm  
 from django.utils import timezone
 from django.core.exceptions import ValidationError
-from django.urls import reverse
+
 
 
 class MessageModelTests(TestCase):

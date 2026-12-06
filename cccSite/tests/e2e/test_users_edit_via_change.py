@@ -13,7 +13,6 @@ def test_users_edit_by_opening_row(driver, config):
 
     # Open first row's change form (first link in first column)
     first_link = driver.find_element(By.CSS_SELECTOR, "#result_list tbody tr th a")
-    first_link_text = first_link.text
     first_link.click()
 
     form = UserAddEditPage(driver, config["base_url"]); assert form.is_loaded()

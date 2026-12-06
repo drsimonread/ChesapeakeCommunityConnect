@@ -1,9 +1,8 @@
 from django import forms
 from django.db import models
-from django.forms import ModelForm, TextInput, EmailInput, PasswordInput, Textarea
+from django.forms import ModelForm
 from django.urls import reverse
 from .storage import OverwriteStorage
-from django.utils.translation import gettext_lazy as _
 
 
 #function used for saving images
@@ -24,8 +23,7 @@ class Member(models.Model):
         (99 , "admin"),
     }
     ranking = models.SmallIntegerField(default=1, choices=ranking_options)
-    # created = models.DateTimeField(auto_now=False, auto_now_add=True)
-    # email = models.EmailField()
+
     pic = models.ImageField(upload_to=user_directory_profile, storage = OverwriteStorage(), default='default/blankprof.png')
     about = models.TextField(blank=True, default="")
     
@@ -88,20 +86,4 @@ class AccountCreation(models.Model):
     def __str__(self):
         return self.email + " | " + self.username + " | " + self.displayname
     
-class MessageForm(ModelForm):
-    class Meta:
-        model = AccountCreation
-        fields = ['email', 'username', 'displayname', 'password', 'confirmpassword']
-        labels = {
-            "email": _("Email"),
-            "username": _("Username"),
-            "displayname": _("Displayname"),
-            
-        }
-        widgets = {
-            'email': EmailInput(attrs={'placeholder': 'Email address', 'class': 'input-text'}),
-            'username': TextInput(attrs={'placeholder': 'Username', 'class': 'input-text'}),
-            'displayname': TextInput(attrs={'placeholder': 'Displayname', 'class': 'input-text'}),
-            'password': PasswordInput(attrs={'placeholder': 'Password', 'class': 'input-text'}),
-            'confirmpassword': PasswordInput(attrs={'placeholder': 'Password', 'class': 'input-text'}),
-        }
+
