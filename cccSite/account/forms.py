@@ -1,8 +1,12 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+from django.conf import settings
+from django.core.exceptions import ValidationError
 from .models import Member  # make sure this import is here
 from mapViewer.models import MapTag
+import googlemaps
+
 
 
 class CreateForumForm(forms.Form):
@@ -10,6 +14,13 @@ class CreateForumForm(forms.Form):
     firstName = forms.CharField(max_length=75, label="First name")
     lastName = forms.CharField(max_length=75, label="Last name")
     location = forms.CharField(max_length=200, label="Address")
+    google_maps_consent = forms.BooleanField(
+        required=True,
+        label="I agree to send this address to Google Maps to locate this forum.",
+        error_messages={
+            "required": "Choose whether to share this address with Google Maps to create the map location."
+        },
+    )
     content = forms.CharField(label="Description", widget=forms.Textarea)
     tags = forms.ModelMultipleChoiceField(
         queryset=MapTag.objects.all(),
@@ -27,11 +38,50 @@ class CreateForumForm(forms.Form):
         widget=forms.RadioSelect,
         label="Visibility",
     )
+    disable_comments = forms.BooleanField(
+        required=False,
+        label="Disable comments",
+        help_text="Check this if you do not want visitors to comment on this post.",
+    )
     file1 = forms.FileField(required=False, label="File 1")
     file2 = forms.FileField(required=False, label="File 2")
     file3 = forms.FileField(required=False, label="File 3")
     file4 = forms.FileField(required=False, label="File 4")
     geoResult = forms.JSONField(widget=forms.HiddenInput, required=False)
+
+    def clean(self):
+        cleaned_data = super().clean()
+        if self.errors:
+            return cleaned_data
+        if not cleaned_data.get("location"):
+            return cleaned_data
+
+        geo_result = cleaned_data.get("geoResult")
+        if not geo_result:
+            api_key = getattr(settings, "GOOGLE_API_KEY", "")
+            if not api_key:
+                self.add_error(
+                    "location",
+                    ValidationError(
+                        "The address could not be located. Please select an address suggestion."
+                    ),
+                )
+                return cleaned_data
+            results = googlemaps.Client(key=api_key).geocode(
+                address=cleaned_data["location"]
+            )
+            if not results:
+                self.add_error(
+                    "location",
+                    ValidationError(
+                        "The address could not be located. Please check the address and try again."
+                    ),
+                )
+                return cleaned_data
+            geo_result = results[0]
+
+        cleaned_data["geoResult"] = geo_result
+        return cleaned_data
 
 class SearchAccountForm(forms.Form):
     CHOICES = (
@@ -58,7 +108,10 @@ class SearchAccountForm(forms.Form):
         label='Sort by',
         choices=CHOICES,
         required=False,
-        widget=forms.Select(attrs={"class": "contrib-search-select cc-field-input cc-field-input--select"}),
+        widget=forms.Select(attrs={
+            "class": "contrib-search-select cc-field-input cc-field-input--select",
+            "onchange": "this.form.submit()",
+        }),
     )
 
 class CreateAccountForm(UserCreationForm):

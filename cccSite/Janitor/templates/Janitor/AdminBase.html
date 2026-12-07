@@ -2,14 +2,13 @@
 {%block head%}
 {% load static %}
 <link rel="stylesheet" type="text/css" href="{% static 'Janitor/accordian.css' %}">
-<link href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css" rel="stylesheet">
 <title>Chesapeake Community Connect - Admin</title>
 {%endblock head%}
 {% block content %}
 <div class="body">  
   {%if rank > 1%}
     <ul style="position:fixed;width: 15%;">
-        <li><a class="button" href="#home">Approve Posts</a></li>
+        <li><a class="button" href="{% url 'Janitor:pending_posts' %}">Approve Posts</a></li>
         <li><a class="button" href="{%url 'Janitor:tagList' %}">Manage Tags</a></li>
         <li><a class="button" href="{% url 'Janitor:reportList' %}">Reports</a></li>
         <li><a class="button" href="{% url 'Janitor:messageList'%}">Contact Requests</a></li>

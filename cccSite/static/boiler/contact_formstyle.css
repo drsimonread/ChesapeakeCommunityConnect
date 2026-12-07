@@ -41,9 +41,9 @@ form textarea {
 
 form input:focus,
 form textarea:focus {
-  /* -moz-box-shadow: 0 0px 2px #f3c10d !important; */
-  /* -webkit-box-shadow: 0 0px 2px #f3c10d !important; */
-  box-shadow: 0 0px 2px #f3c10d !important;
+  /* -moz-box-shadow: 0 0px 2px #f3c10d; */
+  /* -webkit-box-shadow: 0 0px 2px #f3c10d; */
+  box-shadow: 0 0px 2px #f3c10d;
 }
 
 /* form #input-submit {

@@ -1,5 +1,6 @@
-from django.shortcuts import render, redirect
-from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, render, redirect
+from django.http import HttpResponse, HttpResponseBadRequest
+from django.urls import reverse
 from boiler.models import Message
 from account.models import Member
 from .models import PostReport, UserReport
@@ -19,7 +20,7 @@ def memberList(request):
     members = Member.objects.exclude(pk=request.session.get('user',-1))
     memberStats = []
     for user in members:
-        visibleposts = MapPost.objects.filter(author=user, isVisible=True).count()
+        visibleposts = MapPost.objects.filter(author=user, visibility=1).count()
         reports = PostReport.objects.filter(post__author=user).count()+UserReport.objects.filter(account=user).count()
         memberStats.append({'user' : user, 'goodposts': visibleposts, 'reports':reports})
     
@@ -31,8 +32,8 @@ def member_manage(request, want):
     else:
         return redirect(memberList)
     if request.method == 'POST':
-        form = MemberManager(request.POST)
-        if form.is_valid:
+        form = MemberManager(request.POST, request.FILES, instance=userInz)
+        if form.is_valid():
             form.save()
     else:
         form = MemberManager(instance=userInz)
@@ -40,8 +41,33 @@ def member_manage(request, want):
                                                           })
 
 def pendingPostList(request):
-    pending_posts= MapPost.objects.filter(isVisible=False)
-    return HttpResponse("hey")
+    if request.session.get("rank", 0) <= 1:
+        return redirect(reverse("mapViewer:default"))
+
+    if request.method == "POST":
+        post = get_object_or_404(
+            MapPost,
+            pk=request.POST.get("pk"),
+            visibility=0,
+        )
+        action = request.POST.get("action")
+        if action not in {"approve", "reject"}:
+            return HttpResponseBadRequest("Choose whether to approve or reject the post.")
+
+        post.visibility = 1 if action == "approve" else -1
+        post.save(update_fields=["visibility"])
+        return redirect(f"{reverse('Janitor:pending_posts')}?updated={action}")
+
+    status_messages = {
+        "approve": "Post approved and published.",
+        "reject": "Post rejected.",
+    }
+    return render(request, "Janitor/pendingPostList.html", {
+        "pending_posts": MapPost.objects.filter(
+            visibility=0
+        ).select_related("author").order_by("created"),
+        "status_message": status_messages.get(request.GET.get("updated")),
+    })
 
 def tagList(request):
     msg = ""
@@ -80,18 +106,28 @@ def reportList(request):
             userInz = Member.objects.get(pk=request.POST.get('pk'))
             msg=userInz.name + "'s reports have been cleared."
             UserReport.objects.filter(account=userInz).delete()
+        elif request.POST.get('type') == 'comment':
+            commentInz = PostComment.objects.get(pk=request.POST.get('pk'))
+            msg="Comment reports have been cleared."
+            CommentReport.objects.filter(comment=commentInz).delete()
         else:
             postInz = MapPost.objects.get(pk=request.POST.get('pk'))
             msg=postInz.title + "'s reports have been cleared."
             PostReport.objects.filter(post=postInz).delete()
     pwReports = MapPost.objects.filter(postreport__id__gt=0).distinct().annotate(num_reports=Count("postreport")).order_by('-num_reports')
+    cwReports = PostComment.objects.filter(commentreport__id__gt=0).distinct().annotate(num_reports=Count("commentreport")).order_by('-num_reports')
     uwReports = Member.objects.filter(userreport__id__gt=0).distinct().annotate(num_reports=Count("userreport")).order_by('-num_reports')
     pList = []
+    cList = []
     uList = []
     for item in pwReports:
         reports = PostReport.objects.filter(post=item)
         tempList = [item,reports]
         pList.append(tempList)
+    for item in cwReports:
+        reports = CommentReport.objects.filter(comment=item)
+        tempList = [item,reports]
+        cList.append(tempList)
     for item in uwReports:
         reports = UserReport.objects.filter(account=item)
         tempList = [item,reports]
@@ -100,6 +136,7 @@ def reportList(request):
     return render(request, 'Janitor/reportList.html', {
         'msg' : msg,
         'pList' : pList,
+        'cList' : cList,
         'uList' : uList,
     })
 
