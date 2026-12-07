@@ -1,6 +1,5 @@
 {%extends "base/base.html"%}
 {%block head%} 
-<script src="https://accounts.google.com/gsi/client" async></script>
 <title>Chesapeake Community Connect - Account</title>
 {%endblock head%}
 {% block content %}
@@ -8,10 +7,10 @@
     You have been signed out.
 </div>
 <div id="g_id_onload"
-     data-client_id="316865720473-94ccs1oka6ev4kmlv5ii261dirvjkja0.apps.googleusercontent.com"
+     data-client_id="{{ google_client_id }}"
      data-context="signin"
      data-ux_mode="popup"
-     data-login_uri="http://localhost:8080/account/authG/"
+     data-login_uri="{% url 'account:authG' %}"
      data-auto_prompt="false">
 </div>
 
@@ -23,5 +22,10 @@
      data-size="large"
      data-logo_alignment="left">
 </div>
+<button type="button" class="third-party-choice"
+        data-google-identity-choice data-google-choice-status="google-signin-status">
+    Sign in with Google
+</button>
+<p id="google-signin-status" class="third-party-choice-status" role="status" hidden></p>
 
 {% endblock content %}

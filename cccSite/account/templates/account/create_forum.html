@@ -6,7 +6,7 @@
 {% endblock accHead %}
 
 {% block account_extra_css %}
-<link rel="stylesheet" type="text/css" href="{% static 'account/create_forumstyle.css' %}?v=2">
+<link rel="stylesheet" type="text/css" href="{% static 'account/create_forumstyle.css' %}?v=5">
 {% endblock %}
 
 {% block accountFunc %}
@@ -17,7 +17,7 @@
       <div class="contrib-hero__text">
         <span class="contrib-hero__kicker">Contributors</span>
         <h1 id="cf-page-title" class="contrib-hero__title">{% if editing_forum %}Edit your pending forum{% else %}Create a forum{% endif %}</h1>
-        <p class="contrib-hero__lede">{% if editing_forum %}Update your submission before it is approved. Changes stay in <strong>Pending review</strong> until an administrator approves them.{% else %}Three quick steps. Use <strong>Continue</strong> to move forward—required fields are checked first. Your answers save as a draft in this browser (file uploads are not included).{% endif %}</p>
+        <p class="contrib-hero__lede">{% if editing_forum %}Update your submission before it is approved. Changes stay in <strong>Pending review</strong> until an administrator approves them.{% else %}Five quick steps. Use <strong>Continue</strong> to move forward—required fields are checked first. Your answers save as a draft in this browser (file uploads are not included).{% endif %}</p>
       </div>
     </div>
   </header>
@@ -30,6 +30,7 @@
   <div class="cf-form-layout__main">
     <form class="cf-form cf-gf-form" id="cf-create-forum-form" action="{% if editing_forum %}{% url 'account:edit_forum' editing_forum.pk %}{% else %}{% url 'account:create_forum' %}{% endif %}" method="post" enctype="multipart/form-data" role="form" novalidate>
       {% csrf_token %}
+      {% include "privacy_notice_links.html" %}
 
       <div class="cf-create-shell">
       {% if form.non_field_errors %}
@@ -41,18 +42,18 @@
       {% endif %}
       <p id="cf-client-validation-msg" class="cf-client-validation-msg" role="alert" hidden></p>
 
-      <div class="cf-wizard" id="cf-wizard" data-cf-total-steps="3">
+      <div class="cf-wizard" id="cf-wizard" data-cf-total-steps="5">
         <nav class="cf-wizard__progress" aria-label="Progress through form" id="cf-wizard-progress">
-          <div class="cf-wizard__banner" id="cf-wizard-progress-line" aria-live="polite">
-            <span class="cf-wizard__banner-kicker">Screen <span id="cf-wizard-step-num">1</span> of 3</span>
-            <span class="cf-wizard__banner-title" id="cf-wizard-step-label">Details, map &amp; story</span>
+          <div class="cf-wizard__banner" id="cf-wizard-progress-line" aria-live="polite" aria-atomic="true">
+            <span class="cf-wizard__banner-kicker">Step <span id="cf-wizard-step-num">1</span> of 5</span>
+            <span class="cf-wizard__banner-title" id="cf-wizard-step-label">Title &amp; your name</span>
           </div>
           <div
             class="cf-wizard__track"
             id="cf-wizard-track"
             role="progressbar"
             aria-valuemin="1"
-            aria-valuemax="3"
+            aria-valuemax="5"
             aria-valuenow="1"
             aria-label="Form progress"
           >
@@ -61,25 +62,39 @@
           <div class="cf-wizard__stepstrip" role="group" aria-labelledby="cf-stepstrip-label">
             <p class="cf-wizard__stepstrip-heading" id="cf-stepstrip-label">Switch step</p>
             <div class="cf-wizard__stepstrip-row">
-              <button type="button" class="cf-wizard__stepnav-btn is-active" data-cf-step-to="1" aria-current="step" aria-label="Step 1: Details and story">
+              <button type="button" class="cf-wizard__stepnav-btn is-active" data-cf-step-to="1" aria-current="step" aria-label="Step 1: Title and name">
                 <span class="cf-wizard__stepnav-num" aria-hidden="true">1</span>
                 <span class="cf-wizard__stepnav-body">
-                  <span class="cf-wizard__stepnav-title">Details &amp; story</span>
-                  <span class="cf-wizard__stepnav-sub">Title, address, description</span>
+                  <span class="cf-wizard__stepnav-title">Title &amp; name</span>
+                  <span class="cf-wizard__stepnav-sub">Forum title and submitter</span>
                 </span>
               </button>
-              <button type="button" class="cf-wizard__stepnav-btn" data-cf-step-to="2" aria-label="Step 2: Tags and access">
+              <button type="button" class="cf-wizard__stepnav-btn" data-cf-step-to="2" aria-label="Step 2: Map location">
                 <span class="cf-wizard__stepnav-num" aria-hidden="true">2</span>
+                <span class="cf-wizard__stepnav-body">
+                  <span class="cf-wizard__stepnav-title">Location</span>
+                  <span class="cf-wizard__stepnav-sub">Search for a place</span>
+                </span>
+              </button>
+              <button type="button" class="cf-wizard__stepnav-btn" data-cf-step-to="3" aria-label="Step 3: Description">
+                <span class="cf-wizard__stepnav-num" aria-hidden="true">3</span>
+                <span class="cf-wizard__stepnav-body">
+                  <span class="cf-wizard__stepnav-title">Description</span>
+                  <span class="cf-wizard__stepnav-sub">Tell your story</span>
+                </span>
+              </button>
+              <button type="button" class="cf-wizard__stepnav-btn" data-cf-step-to="4" aria-label="Step 4: Tags and access">
+                <span class="cf-wizard__stepnav-num" aria-hidden="true">4</span>
                 <span class="cf-wizard__stepnav-body">
                   <span class="cf-wizard__stepnav-title">Tags &amp; access</span>
                   <span class="cf-wizard__stepnav-sub">Topics &amp; visibility</span>
                 </span>
               </button>
-              <button type="button" class="cf-wizard__stepnav-btn" data-cf-step-to="3" aria-label="Step 3: Files and submit">
-                <span class="cf-wizard__stepnav-num" aria-hidden="true">3</span>
+              <button type="button" class="cf-wizard__stepnav-btn" data-cf-step-to="5" aria-label="Step 5: Review and submit">
+                <span class="cf-wizard__stepnav-num" aria-hidden="true">5</span>
                 <span class="cf-wizard__stepnav-body">
-                  <span class="cf-wizard__stepnav-title">Files &amp; submit</span>
-                  <span class="cf-wizard__stepnav-sub">Attachments &amp; send</span>
+                  <span class="cf-wizard__stepnav-title">Review &amp; submit</span>
+                  <span class="cf-wizard__stepnav-sub">Check details &amp; attach files</span>
                 </span>
               </button>
             </div>
@@ -89,10 +104,10 @@
         <div class="cf-wizard__panels">
       <div class="cf-wizard__slide is-active" data-cf-step="1" id="cf-section-details" aria-hidden="false">
         <div class="cf-step-intro" aria-labelledby="cf-step-1-title">
-          <span class="cf-step-intro__eyebrow">Step 1 of 3</span>
-          <h2 id="cf-step-1-title" class="cf-step-intro__title">Details &amp; story</h2>
-          <p class="cf-step-intro__lede">Public title, your name, map address, and the full description visitors will read.</p>
-          <p class="cf-step-intro__tip"><i class="bx bx-edit-alt" aria-hidden="true"></i><span>The boxes below are ordinary text fields—click or tap inside each one to type.</span></p>
+          <span class="cf-step-intro__eyebrow">Step 1 of 5</span>
+          <h2 id="cf-step-1-title" class="cf-step-intro__title" tabindex="-1">Title &amp; your name</h2>
+          <p class="cf-step-intro__lede">Choose a public title and tell visitors who is submitting the forum.</p>
+          <p class="cf-step-intro__tip"><i class="bx bx-edit-alt" aria-hidden="true"></i><span>Use Tab or Shift+Tab to move between controls; press Enter or Space to activate buttons.</span></p>
         </div>
         <fieldset class="cf-fieldset cf-gf-card">
         <legend class="cf-fieldset__legend"><span class="cf-fieldset__legend-inner"><span class="cf-fieldset__legend-text">Forum information</span></span></legend>
@@ -122,34 +137,71 @@
           </div>
         </div>
         </section>
-        <section class="cf-section" aria-labelledby="cf-sec-loc">
-          <h3 class="cf-section__title" id="cf-sec-loc"><span class="cf-section__marker" aria-hidden="true">2</span> Map location</h3>
-          <p class="cf-section__hint">Searchable address or place—this pins the forum on the map.</p>
-        <div class="cf-field cf-gf-q">
-          {{ form.location.label_tag }}
-          {% if form.location.help_text %}<p class="cf-field__help">{{ form.location.help_text }}</p>{% endif %}
-          {{ form.location }}
-          {{ form.location.errors }}
-        </div>
-        </section>
-        <section class="cf-section" aria-labelledby="cf-sec-desc">
-          <h3 class="cf-section__title" id="cf-sec-desc"><span class="cf-section__marker" aria-hidden="true">3</span> Public description</h3>
-          <p class="cf-section__hint">What visitors read when they open your forum—purpose, context, and how to take part.</p>
-        <div class="cf-field cf-gf-q">
-          {{ form.content.label_tag }}
-          {% if form.content.help_text %}<p class="cf-field__help">{{ form.content.help_text }}</p>{% endif %}
-          {{ form.content }}
-          {{ form.content.errors }}
-        </div>
-        </section>
         </div>
         </fieldset>
       </div>
 
-      <div class="cf-wizard__slide" data-cf-step="2" id="cf-section-tags-access" hidden aria-hidden="true">
+      <div class="cf-wizard__slide" data-cf-step="2" id="cf-section-location" hidden aria-hidden="true">
         <div class="cf-step-intro" aria-labelledby="cf-step-2-title">
-          <span class="cf-step-intro__eyebrow">Step 2 of 3</span>
-          <h2 id="cf-step-2-title" class="cf-step-intro__title">Tags &amp; access</h2>
+          <span class="cf-step-intro__eyebrow">Step 2 of 5</span>
+          <h2 id="cf-step-2-title" class="cf-step-intro__title" tabindex="-1">Map location</h2>
+          <p class="cf-step-intro__lede">Choose the address or place where this forum is based.</p>
+        </div>
+        <fieldset class="cf-fieldset cf-gf-card">
+          <legend class="cf-fieldset__legend"><span class="cf-fieldset__legend-inner"><span class="cf-fieldset__legend-text">Forum location</span></span></legend>
+          <div class="cf-fieldset__body">
+            <div class="cf-field cf-gf-q">
+              {{ form.location.label_tag }}
+              {% if form.location.help_text %}<p class="cf-field__help">{{ form.location.help_text }}</p>{% endif %}
+              <p class="cf-field__help">Address suggestions load only after you agree and enable them. You can also type the address yourself.</p>
+              <p class="cf-field__help" id="cf-location-keyboard-help">When suggestions are on, use the arrow keys to choose one and press Enter.</p>
+              {{ form.location }}
+              {{ form.location.errors }}
+              {{ form.google_maps_consent }}
+              <label for="{{ form.google_maps_consent.id_for_label }}">{{ form.google_maps_consent.label }}</label>
+              {{ form.google_maps_consent.errors }}
+              {% if GOOGLE_API_KEY %}
+              <button type="button" class="third-party-choice"
+                      data-google-maps-choice data-google-choice-manual
+                      data-google-choice-no-remember
+                      data-google-choice-storage-key="ccc-google-places-enabled"
+                      data-google-maps-key="{{ GOOGLE_API_KEY }}"
+                      data-google-maps-libraries="places"
+                      data-google-maps-callback="initAutocomplete"
+                      data-requires-google-maps-consent="{{ form.google_maps_consent.id_for_label }}"
+                      data-google-choice-status="google-address-status">
+                Enable Google Maps address suggestions
+              </button>
+              <p id="google-address-status" class="third-party-choice-status" role="status" hidden></p>
+              {% endif %}
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="cf-wizard__slide" data-cf-step="3" id="cf-section-description" hidden aria-hidden="true">
+        <div class="cf-step-intro" aria-labelledby="cf-step-3-title">
+          <span class="cf-step-intro__eyebrow">Step 3 of 5</span>
+          <h2 id="cf-step-3-title" class="cf-step-intro__title" tabindex="-1">Description</h2>
+          <p class="cf-step-intro__lede">Explain the purpose of your forum and what visitors should know.</p>
+        </div>
+        <fieldset class="cf-fieldset cf-gf-card">
+          <legend class="cf-fieldset__legend"><span class="cf-fieldset__legend-inner"><span class="cf-fieldset__legend-text">Public description</span></span></legend>
+          <div class="cf-fieldset__body">
+            <div class="cf-field cf-gf-q">
+              {{ form.content.label_tag }}
+              {% if form.content.help_text %}<p class="cf-field__help">{{ form.content.help_text }}</p>{% endif %}
+              {{ form.content }}
+              {{ form.content.errors }}
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="cf-wizard__slide" data-cf-step="4" id="cf-section-tags-access" hidden aria-hidden="true">
+        <div class="cf-step-intro" aria-labelledby="cf-step-4-title">
+          <span class="cf-step-intro__eyebrow">Step 4 of 5</span>
+          <h2 id="cf-step-4-title" class="cf-step-intro__title" tabindex="-1">Tags &amp; access</h2>
           <p class="cf-step-intro__lede">Optional topic tags, visibility, and how you relate to this place or resource.</p>
         </div>
         <fieldset class="cf-fieldset cf-gf-card cf-fieldset--tags">
@@ -159,7 +211,7 @@
         {% if form.tags.field.queryset.exists %}
         <div class="cf-field cf-field--flush cf-gf-q">
           {% if form.tags.help_text %}<p class="cf-field__help cf-field__help--above-control">{{ form.tags.help_text }}</p>{% endif %}
-          <div class="cf-tags-grid-wrap" role="group" aria-labelledby="cf-sec-tags">
+          <div class="cf-tags-grid-wrap">
             {{ form.tags }}
           </div>
           {{ form.tags.errors }}
@@ -176,28 +228,48 @@
         <legend class="cf-fieldset__legend"><span class="cf-fieldset__legend-inner"><span class="cf-fieldset__legend-text">Access &amp; transparency</span></span></legend>
         <div class="cf-fieldset__body">
         <p class="cf-fieldset__desc">These choices appear with your listing.</p>
-        <div class="cf-field cf-field--radios cf-gf-q">
-          {{ form.associated.label_tag }}
+        <fieldset class="cf-field cf-field--radios cf-gf-q cf-choice-fieldset">
+          <legend>{{ form.associated.label }}</legend>
           {% if form.associated.help_text %}<p class="cf-field__help">{{ form.associated.help_text }}</p>{% endif %}
           {{ form.associated }}
           {{ form.associated.errors }}
-        </div>
-        <div class="cf-field cf-field--radios cf-gf-q">
-          {{ form.private_public.label_tag }}
+        </fieldset>
+        <fieldset class="cf-field cf-field--radios cf-gf-q cf-choice-fieldset">
+          <legend>{{ form.private_public.label }}</legend>
           {% if form.private_public.help_text %}<p class="cf-field__help">{{ form.private_public.help_text }}</p>{% endif %}
           {{ form.private_public }}
           {{ form.private_public.errors }}
-        </div>
+        </fieldset>
+        <fieldset class="cf-field cf-gf-q cf-choice-fieldset">
+          <legend>Comment settings</legend>
+          {{ form.disable_comments }}
+          {{ form.disable_comments.label_tag }}
+          {% if form.disable_comments.help_text %}<p class="cf-field__help">{{ form.disable_comments.help_text }}</p>{% endif %}
+          {{ form.disable_comments.errors }}
+        </fieldset>
         </div>
         </fieldset>
       </div>
 
-      <div class="cf-wizard__slide" data-cf-step="3" id="cf-section-files-submit" hidden aria-hidden="true">
-        <div class="cf-step-intro" aria-labelledby="cf-step-3-title">
-          <span class="cf-step-intro__eyebrow">Step 3 of 3</span>
-          <h2 id="cf-step-3-title" class="cf-step-intro__title">Files &amp; submit</h2>
-          <p class="cf-step-intro__lede">Optional attachments, then send your forum for review.</p>
+      <div class="cf-wizard__slide" data-cf-step="5" id="cf-section-review-submit" hidden aria-hidden="true">
+        <div class="cf-step-intro" aria-labelledby="cf-step-5-title">
+          <span class="cf-step-intro__eyebrow">Step 5 of 5</span>
+          <h2 id="cf-step-5-title" class="cf-step-intro__title" tabindex="-1">Review &amp; submit</h2>
+          <p class="cf-step-intro__lede">Check your details before sending the forum for review.</p>
         </div>
+        <section class="cf-gf-card cf-review-card" aria-labelledby="cf-review-heading">
+          <h3 id="cf-review-heading" class="cf-submit-heading">Review your forum details</h3>
+          <dl class="cf-review-list">
+            <div><dt>Title</dt><dd id="cf-review-title">Not entered</dd></div>
+            <div><dt>Submitter</dt><dd id="cf-review-submitter">Not entered</dd></div>
+            <div><dt>Location</dt><dd id="cf-review-location">Not entered</dd></div>
+            <div><dt>Description</dt><dd id="cf-review-description">Not entered</dd></div>
+            <div><dt>Topics</dt><dd id="cf-review-tags">None selected</dd></div>
+            <div><dt>Organization association</dt><dd id="cf-review-associated">Not selected</dd></div>
+            <div><dt>Visibility</dt><dd id="cf-review-visibility">Not selected</dd></div>
+            <div><dt>Comments</dt><dd id="cf-review-comments">Comments enabled</dd></div>
+          </dl>
+        </section>
         <fieldset class="cf-fieldset cf-gf-card cf-fieldset--files">
         <legend class="cf-fieldset__legend"><span class="cf-fieldset__legend-inner"><span class="cf-fieldset__legend-text">Attachments</span> <span class="cf-fieldset__optional">Optional</span></span></legend>
         <div class="cf-fieldset__body">
@@ -229,7 +301,7 @@
         </div>
         </fieldset>
         <div class="cf-gf-card cf-wizard__step--submit">
-        <h2 class="cf-submit-heading">Ready to submit</h2>
+        <h3 class="cf-submit-heading">Ready to submit</h3>
         <p class="cf-submit-lede">Use <strong>Back</strong> to change answers. File uploads are not saved in the draft—re-attach files if you reload the page.</p>
         <p class="cf-actions__hint cf-actions__hint--in-step">By submitting, you confirm this information is accurate to the best of your knowledge.</p>
         </div>
@@ -258,26 +330,90 @@
 {% block account_extra_js %}
 <script>
   window.CF_EDIT_FORUM_ID = "{% if editing_forum %}{{ editing_forum.pk }}{% endif %}";
-  let autocomplete;
+</script>
+{% if GOOGLE_API_KEY %}
+<script>
   async function initAutocomplete() {
-    const el = document.getElementById("id_location");
-    if (!el || !(window.google && google.maps && google.maps.places)) return;
-    autocomplete = new google.maps.places.Autocomplete(el, {
-      fields: ["address_components", "geometry", "formatted_address"],
-    });
+    try {
+      const { PlaceAutocompleteElement } = await google.maps.importLibrary("places");
+      const address = document.getElementById("id_location");
+      const geoResult = document.getElementById("id_geoResult");
+      address.setAttribute("aria-describedby", "cf-location-keyboard-help");
+      const addressLabel = address.labels && address.labels[0]
+        ? address.labels[0].textContent.replace(/:\s*$/, "")
+        : "Forum address";
+      const autocomplete = new PlaceAutocompleteElement({
+        name: address.name,
+        maxlength: address.maxLength,
+        value: address.value,
+        placeholder: addressLabel,
+        noInputIcon: true,
+      });
+      autocomplete.id = address.id;
+      autocomplete.setAttribute("aria-label", addressLabel);
+      autocomplete.setAttribute("aria-describedby", "cf-location-keyboard-help");
+      autocomplete.setAttribute("aria-required", "true");
+
+      let selectedPlace;
+      autocomplete.addEventListener("input", () => {
+        selectedPlace = undefined;
+      });
+      autocomplete.addEventListener("gmp-select", async ({ placePrediction }) => {
+        autocomplete.value = placePrediction.text.toString();
+        autocomplete.dispatchEvent(new Event("input", { bubbles: true }));
+        const place = placePrediction.toPlace();
+        selectedPlace = place;
+        try {
+          await place.fetchFields({ fields: ["location", "formattedAddress"] });
+        } catch (error) {
+          console.warn("Could not look up the selected address.", error);
+          return;
+        }
+        if (selectedPlace !== place || !place.location) return;
+        geoResult.value = JSON.stringify({
+          geometry: { location: place.location.toJSON() },
+          formatted_address: place.formattedAddress || "",
+        });
+        autocomplete.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+
+      autocomplete.addEventListener("gmp-error", () => {
+        selectedPlace = undefined;
+        address.value = autocomplete.value;
+        autocomplete.replaceWith(address);
+        address.focus();
+      }, { once: true });
+
+      const hadFocus = document.activeElement === address;
+      address.replaceWith(autocomplete);
+      if (hadFocus) autocomplete.focus();
+    } catch (error) {
+      console.warn("Address suggestions could not be loaded.", error);
+      const status = document.getElementById("google-address-status");
+      if (status) {
+        status.hidden = false;
+        status.textContent = "Address suggestions could not be loaded. You can type the address instead.";
+      }
+      throw error;
+    }
   }
 </script>
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBKcBxdWnx-AIYQfA-NQKUR1cRXeF9fAiI&libraries=places&callback=initAutocomplete" defer></script>
+{% endif %}
 <script>
 (function () {
   var isEditing = !!window.CF_EDIT_FORUM_ID;
-  var DRAFT_KEY = "ccc-create-forum-draft-v3";
+  var DRAFT_KEY = "ccc-create-forum-draft-v4";
+  var LEGACY_DRAFT_KEY = "ccc-create-forum-draft-v3";
   var wizard = document.getElementById("cf-wizard");
   if (!wizard) return;
 
-  var TOTAL = 3;
-  var LABELS = ["Details, map & story", "Tags & access", "Files & submit"];
-  var STEP1_IDS = ["id_title", "id_firstName", "id_lastName", "id_location", "id_content"];
+  var TOTAL = 5;
+  var LABELS = ["Title & your name", "Map location", "Description", "Tags & access", "Review & submit"];
+  var REQUIRED_FIELDS = {
+    1: ["id_title", "id_firstName", "id_lastName"],
+    2: ["id_location"],
+    3: ["id_content"],
+  };
 
   var form = document.getElementById("cf-create-forum-form");
   var steps = wizard.querySelectorAll(".cf-wizard__slide");
@@ -341,7 +477,7 @@
     }
     var geoEl = getGeoInput();
     return {
-      v: 3,
+      v: 4,
       title: val("id_title"),
       firstName: val("id_firstName"),
       lastName: val("id_lastName"),
@@ -349,6 +485,7 @@
       content: val("id_content"),
       associated: radioVal("associated"),
       private_public: radioVal("private_public"),
+      disable_comments: !!(form && form.querySelector('input[name="disable_comments"]:checked')),
       tags: tags,
       geoResult: geoEl ? geoEl.value : "",
       step: current,
@@ -383,11 +520,14 @@
       var rp = form.querySelector('input[name="private_public"][value="' + escSel(d.private_public) + '"]');
       if (rp) rp.checked = true;
     }
+    var disableComments = form.querySelector('input[name="disable_comments"]');
+    if (disableComments) disableComments.checked = !!d.disable_comments;
     if (d.tags && d.tags.length) {
       form.querySelectorAll('input[name="tags"]').forEach(function (cb) {
         cb.checked = d.tags.indexOf(cb.value) !== -1;
       });
     }
+    updateReview();
     function setVal(id, v) {
       var el = document.getElementById(id);
       if (el && v != null) el.value = v;
@@ -397,10 +537,52 @@
     }
   }
 
+  function updateReview() {
+    function value(id, fallback) {
+      var field = document.getElementById(id);
+      return field && field.value.trim() ? field.value.trim() : fallback;
+    }
+    function setReview(id, text) {
+      var target = document.getElementById(id);
+      if (target) target.textContent = text;
+    }
+    function selectedLabel(name) {
+      var selected = form.querySelector('input[name="' + name + '"]:checked');
+      if (!selected) return "Not selected";
+      var label = selected.labels && selected.labels[0];
+      return label ? label.textContent.trim() : selected.value;
+    }
+
+    var selectedTags = Array.from(
+      form.querySelectorAll('input[name="tags"]:checked')
+    ).map(function (checkbox) {
+      var label = checkbox.labels && checkbox.labels[0];
+      return label ? label.textContent.trim() : checkbox.value;
+    });
+    var submitter = [
+      value("id_firstName", ""),
+      value("id_lastName", ""),
+    ].filter(Boolean).join(" ");
+    var commentsDisabled = form.querySelector('input[name="disable_comments"]');
+
+    setReview("cf-review-title", value("id_title", "Not entered"));
+    setReview("cf-review-submitter", submitter || "Not entered");
+    setReview("cf-review-location", value("id_location", "Not entered"));
+    setReview("cf-review-description", value("id_content", "Not entered"));
+    setReview("cf-review-tags", selectedTags.join(", ") || "None selected");
+    setReview("cf-review-associated", selectedLabel("associated"));
+    setReview("cf-review-visibility", selectedLabel("private_public"));
+    setReview(
+      "cf-review-comments",
+      commentsDisabled && commentsDisabled.checked ? "Comments disabled" : "Comments enabled"
+    );
+  }
+
   function saveDraft() {
     if (isEditing) return;
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(collectDraft()));
+      localStorage.removeItem(LEGACY_DRAFT_KEY);
       if (draftLine) draftLine.textContent = "Draft saved in this browser";
       if (draftDiscard) draftDiscard.hidden = false;
     } catch (e) {}
@@ -409,6 +591,7 @@
   function clearDraft() {
     try {
       localStorage.removeItem(DRAFT_KEY);
+      localStorage.removeItem(LEGACY_DRAFT_KEY);
       if (draftLine) draftLine.textContent = "";
       if (draftDiscard) draftDiscard.hidden = true;
     } catch (e) {}
@@ -418,8 +601,14 @@
     if (isEditing) return null;
     try {
       var raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) return JSON.parse(raw);
+      raw = localStorage.getItem(LEGACY_DRAFT_KEY);
       if (!raw) return null;
-      return JSON.parse(raw);
+      var legacyDraft = JSON.parse(raw);
+      if (legacyDraft.v !== 3) return null;
+      legacyDraft.v = 4;
+      legacyDraft.step = ({ 1: 1, 2: 4, 3: 5 })[legacyDraft.step] || 1;
+      return legacyDraft;
     } catch (e) {
       return null;
     }
@@ -432,13 +621,16 @@
 
   if (form) {
     form.addEventListener("input", function (e) {
+      if (e.target.id === "id_location" && getGeoInput()) getGeoInput().value = "";
       scheduleSave();
+      updateReview();
       var inv = e.target && e.target.closest && e.target.closest(".cf-field--invalid");
       if (inv) inv.classList.remove("cf-field--invalid");
       clearClientMsg();
     });
     form.addEventListener("change", function (e) {
       scheduleSave();
+      updateReview();
       var inv = e.target && e.target.closest && e.target.closest(".cf-field--invalid");
       if (inv) inv.classList.remove("cf-field--invalid");
       clearClientMsg();
@@ -451,11 +643,13 @@
     });
   }
 
-  function validateStep1Fields() {
+  function validateRequiredFields(stepNum) {
+    var requiredIds = REQUIRED_FIELDS[stepNum] || [];
     var ok = true;
     var firstFocus = null;
-    for (var i = 0; i < STEP1_IDS.length; i++) {
-      var el = document.getElementById(STEP1_IDS[i]);
+    var consentMissing = false;
+    for (var i = 0; i < requiredIds.length; i++) {
+      var el = document.getElementById(requiredIds[i]);
       if (!el || !String(el.value || "").trim()) {
         ok = false;
         if (el) {
@@ -464,74 +658,85 @@
         }
       }
     }
-    if (!ok && firstFocus) {
-      try {
-        firstFocus.focus();
-        firstFocus.scrollIntoView({ block: "center", behavior: "smooth" });
-      } catch (err) {
-        firstFocus.focus();
+    if (stepNum === 2) {
+      var mapsConsent = document.getElementById("id_google_maps_consent");
+      if (!mapsConsent || !mapsConsent.checked) {
+        ok = false;
+        consentMissing = true;
+        if (mapsConsent) {
+          markFieldInvalid(mapsConsent);
+          if (!firstFocus) firstFocus = mapsConsent;
+        }
       }
-      showClientMsg("Please fill in every required field in step 1 (title, names, address, and description).");
+    }
+    if (!ok) {
+      if (firstFocus) {
+        try {
+          firstFocus.focus();
+          firstFocus.scrollIntoView({ block: "center", behavior: "smooth" });
+        } catch (err) {
+          firstFocus.focus();
+        }
+      }
+      var message = "Complete the required fields in Step " + stepNum + " (" + LABELS[stepNum - 1] + ").";
+      if (consentMissing) {
+        message += " Choose whether to share the address with Google Maps.";
+      }
+      showClientMsg(message);
     }
     return ok;
   }
 
-  function validateStep2Fields() {
+  function validateStep4Fields() {
     var a = form.querySelector('input[name="associated"]:checked');
     var p = form.querySelector('input[name="private_public"]:checked');
-    var ok = true;
     if (!a) {
-      ok = false;
       var ia = form.querySelector('input[name="associated"]');
       if (ia) markFieldInvalid(ia);
     }
     if (!p) {
-      ok = false;
       var ip = form.querySelector('input[name="private_public"]');
       if (ip) markFieldInvalid(ip);
     }
-    if (!ok) {
-      var focusEl = form.querySelector('input[name="associated"]') || form.querySelector('input[name="private_public"]');
-      if (focusEl) {
-        try {
-          focusEl.focus();
-          focusEl.scrollIntoView({ block: "center", behavior: "smooth" });
-        } catch (err) {
-          focusEl.focus();
-        }
-      }
-      showClientMsg("Please choose both options under Tags & access before continuing or submitting.");
-    }
-    return ok;
+    var valid = !!a && !!p;
+    if (!valid) showClientMsg("Choose an answer for both radio groups in Step 4 (Tags & access).");
+    return valid;
+  }
+
+  function focusFirstInvalid(stepNum) {
+    var slide = wizard.querySelector('.cf-wizard__slide[data-cf-step="' + stepNum + '"]');
+    if (!slide) return;
+    var firstInvalid = slide.querySelector(
+      ".cf-field--invalid input:not([type='hidden']), .cf-field--invalid textarea, .cf-field--invalid select, .cf-field--invalid gmp-place-autocomplete"
+    );
+    if (!firstInvalid) return;
+    firstInvalid.focus();
+    firstInvalid.scrollIntoView({ block: "center", behavior: "smooth" });
   }
 
   function validateStep(stepNum) {
     if (!form) return true;
-    if (stepNum === 3) return true;
     clearClientMsg();
     clearStepInvalidUI(stepNum);
-    if (stepNum === 1) return validateStep1Fields();
-    if (stepNum === 2) return validateStep2Fields();
+    if (REQUIRED_FIELDS[stepNum]) return validateRequiredFields(stepNum);
+    if (stepNum === 4) return validateStep4Fields();
     return true;
   }
 
   function validateAllBeforeSubmit() {
     clearClientMsg();
     clearAllInvalidUI();
-    if (!validateStep1Fields()) {
-      goToStep(1);
-      return false;
-    }
-    clearAllInvalidUI();
-    if (!validateStep2Fields()) {
-      goToStep(2);
-      return false;
+    for (var stepNum = 1; stepNum < TOTAL; stepNum++) {
+      if (!validateStep(stepNum)) {
+        goToStep(stepNum);
+        return false;
+      }
     }
     clearClientMsg();
     return true;
   }
 
-  function setStep(n) {
+  function setStep(n, focusHeading) {
     if (n < 1 || n > TOTAL) return;
     current = n;
     steps.forEach(function (el) {
@@ -553,7 +758,10 @@
     var barFill = document.getElementById("cf-wizard-bar-fill");
     var track = document.getElementById("cf-wizard-track");
     if (barFill) barFill.style.width = (100 * n) / TOTAL + "%";
-    if (track) track.setAttribute("aria-valuenow", String(n));
+    if (track) {
+      track.setAttribute("aria-valuenow", String(n));
+      track.setAttribute("aria-valuetext", "Step " + n + " of " + TOTAL);
+    }
     if (btnBack) {
       btnBack.disabled = n <= 1;
       btnBack.hidden = false;
@@ -570,17 +778,9 @@
       btnSubmit.tabIndex = showSubmit ? 0 : -1;
     }
     var panel = wizard.querySelector('.cf-wizard__slide[data-cf-step="' + n + '"]');
-    if (panel && n < TOTAL) {
-      var focusable = panel.querySelector(
-        'input:not([type="hidden"]):not([type="submit"]), textarea, select, button:not([disabled])'
-      );
-      if (focusable) {
-        try {
-          focusable.focus({ preventScroll: true });
-        } catch (e) {
-          focusable.focus();
-        }
-      }
+    if (focusHeading && panel) {
+      var heading = panel.querySelector(".cf-step-intro__title");
+      if (heading) heading.focus();
     }
     try {
       history.replaceState(null, "", "#step=" + n);
@@ -589,7 +789,7 @@
   }
 
   function goToStep(n) {
-    setStep(n);
+    setStep(n, true);
   }
 
   wizard.querySelectorAll("[data-cf-step-to]").forEach(function (el) {
@@ -599,7 +799,11 @@
       clearClientMsg();
       if (n > current) {
         for (var s = current; s < n; s++) {
-          if (!validateStep(s)) return;
+          if (!validateStep(s)) {
+            if (s !== current) goToStep(s);
+            else focusFirstInvalid(s);
+            return;
+          }
         }
       }
       goToStep(n);
@@ -613,29 +817,31 @@
   }
   if (btnNext) {
     btnNext.addEventListener("click", function () {
-      if (!validateStep(current)) return;
+      if (!validateStep(current)) {
+        focusFirstInvalid(current);
+        return;
+      }
       goToStep(current + 1);
     });
   }
 
   if (form) {
     form.addEventListener("submit", function (e) {
+      if (current !== TOTAL) {
+        if (!validateAllBeforeSubmit()) {
+          e.preventDefault();
+          return false;
+        }
+        e.preventDefault();
+        goToStep(TOTAL);
+        return false;
+      }
       if (!validateAllBeforeSubmit()) {
         e.preventDefault();
         return false;
       }
       if (!isEditing) clearDraft();
     });
-  }
-
-  if (isEditing) {
-    var locEl = document.getElementById("id_location");
-    if (locEl) {
-      locEl.addEventListener("input", function () {
-        var g = document.getElementById("id_geoResult");
-        if (g) g.value = "";
-      });
-    }
   }
 
   var errList = document.querySelector("#create-forum-page .errorlist");
@@ -645,7 +851,7 @@
       var es = parseInt(stepEl.getAttribute("data-cf-step"), 10);
       if (!isNaN(es)) goToStep(es);
     } else {
-      setStep(1);
+      goToStep(1);
     }
   } else {
     var hash = (window.location.hash || "").match(/^#step=(\d+)/);
@@ -653,7 +859,7 @@
     var d = null;
     if (!isEditing) {
       d = loadDraft();
-      if (d && d.v === 3 && !errList) {
+      if (d && d.v === 4 && !errList) {
         applyDraft(d);
         restored = true;
         if (draftLine) draftLine.textContent = "Restored your draft from this browser";
@@ -670,6 +876,7 @@
       setStep(1);
     }
   }
+  updateReview();
 })();
 </script>
 {% endblock %}

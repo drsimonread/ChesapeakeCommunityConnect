@@ -24,7 +24,7 @@
 #create-forum-page .cf-field.cf-field--invalid .cc-field-input,
 #create-forum-page .cf-field.cf-field--invalid textarea,
 #create-forum-page .cf-field.cf-field--invalid .cf-control {
-  border-color: var(--cf-invalid) !important;
+  border-color: var(--cf-invalid);
   box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.2);
 }
 
@@ -145,21 +145,21 @@
 
 /* Cards inside the shell: match contrib-panel / account-form */
 #create-forum-page .cf-create-shell .cf-wizard__slide .cf-gf-card {
-  margin: 1rem 1.25rem 1.35rem !important;
-  border-radius: 12px !important;
-  border: 2px solid var(--cf-border-mid, #5f7288) !important;
-  box-shadow: 0 1px 3px rgba(0, 32, 92, 0.08) !important;
-  background: #fff !important;
+  margin: 1rem 1.25rem 1.35rem;
+  border-radius: 12px;
+  border: 2px solid var(--cf-border-mid, #5f7288);
+  box-shadow: 0 1px 3px rgba(0, 32, 92, 0.08);
+  background: #fff;
 }
 
 #create-forum-page .cf-create-shell .cf-wizard__slide .cf-gf-card + .cf-gf-card {
-  margin-top: 1.5rem !important;
+  margin-top: 1.5rem;
 }
 
 @media (max-width: 520px) {
   #create-forum-page .cf-create-shell .cf-wizard__slide .cf-gf-card {
-    margin-left: 0.75rem !important;
-    margin-right: 0.75rem !important;
+    margin-left: 0.75rem;
+    margin-right: 0.75rem;
   }
 }
 
@@ -249,11 +249,11 @@
 }
 
 #create-forum-page .cf-wizard__slide[hidden] {
-  display: none !important;
+  display: none;
 }
 
 #create-forum-page .cf-wizard__slide:not([hidden]) {
-  display: block !important;
+  display: block;
 }
 
 .cf-wizard__progress {
@@ -434,12 +434,12 @@
 
 .cf-wizard__step--submit {
   padding: 1.5rem 1.5rem 1.45rem;
-  margin: 1.25rem 1.25rem 1rem !important;
-  border: 2px solid var(--cf-border-mid, #5f7288) !important;
-  border-left: 4px solid var(--gold) !important;
-  border-radius: 12px !important;
-  background: linear-gradient(180deg, #fffefb 0%, #f8fafc 100%) !important;
-  box-shadow: 0 2px 10px rgba(0, 32, 92, 0.07) !important;
+  margin: 1.25rem 1.25rem 1rem;
+  border: 2px solid var(--cf-border-mid, #5f7288);
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fffefb 0%, #f8fafc 100%);
+  box-shadow: 0 2px 10px rgba(0, 32, 92, 0.07);
 }
 
 .cf-submit-heading {
@@ -621,7 +621,7 @@
   margin: 0;
   font-size: 1.08rem;
   font-weight: 800;
-  color: var(--blue) !important;
+  color: var(--blue);
   background: transparent;
   border: none;
   border-bottom: 1px solid #e2e8f0;
@@ -843,9 +843,9 @@
   line-height: 1.5;
   color: #1a1d26;
   caret-color: var(--blue);
-  background: #fff !important;
-  border: 2px solid var(--cf-border-strong, #4a5d72) !important;
-  border-radius: 10px !important;
+  background: #fff;
+  border: 2px solid var(--cf-border-strong, #4a5d72);
+  border-radius: 10px;
   box-shadow: inset 0 1px 4px rgba(0, 32, 92, 0.08);
   transition:
     border-color 0.15s,
@@ -861,17 +861,17 @@
 
 #create-forum-page .cf-field .cc-field-input:hover,
 #create-forum-page .cf-field textarea:hover {
-  border-color: var(--cf-border-mid, #5f7288) !important;
+  border-color: var(--cf-border-mid, #5f7288);
 }
 
 #create-forum-page .cf-field .cc-field-input:focus,
 #create-forum-page .cf-field textarea:focus {
   outline: none;
-  border-color: var(--blue) !important;
+  border-color: var(--blue);
   box-shadow:
     inset 0 1px 4px rgba(0, 32, 92, 0.06),
-    0 0 0 3px rgba(0, 32, 92, 0.15) !important;
-  background: #fff !important;
+    0 0 0 3px rgba(0, 32, 92, 0.15);
+  background: #fff;
 }
 
 #create-forum-page .cf-field input[type="file"] {
