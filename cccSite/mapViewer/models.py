@@ -64,3 +64,34 @@ class PostComment(models.Model):
         return f"Comment by {self.author_label} on {self.post}"
     #https://forum.djangoproject.com/t/url-template-tag-get-absolute-url-and-views/21249
     #https://levelup.gitconnected.com/django-quick-tips-get-absolute-url-1c22321f806b
+
+
+class Notification(models.Model):
+    POST_COMMENT = "post_comment"
+    COMMENT_REPLY = "comment_reply"
+    TYPE_CHOICES = (
+        (POST_COMMENT, "Comment on your post"),
+        (COMMENT_REPLY, "Reply to your comment"),
+    )
+
+    recipient = models.ForeignKey(
+        Member, on_delete=models.CASCADE, related_name="notifications"
+    )
+    actor = models.ForeignKey(
+        Member, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="sent_notifications",
+    )
+    post = models.ForeignKey(MapPost, on_delete=models.CASCADE, related_name="notifications")
+    comment = models.ForeignKey(
+        PostComment, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="notifications",
+    )
+    notification_type = models.CharField(max_length=20, choices=TYPE_CHOICES)
+    created = models.DateTimeField(auto_now_add=True)
+    is_read = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ("-created",)
+
+    def __str__(self):
+        return f"{self.get_notification_type_display()} for {self.recipient}"

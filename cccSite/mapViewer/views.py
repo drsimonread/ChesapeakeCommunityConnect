@@ -13,7 +13,7 @@ import googlemaps
 from googlemaps.exceptions import ApiError, Timeout, TransportError
 from datetime import datetime
 from Janitor.forms import CommentRepForm, PostRepForm
-from .models import MapPost, MapTag, PostComment
+from .models import MapPost, MapTag, Notification, PostComment
 import logging
 
 
@@ -300,12 +300,26 @@ def post_detail(request, want):
                     if parent is None:
                         comment_form.add_error(None, "That comment is no longer available.")
                 if comment_form.is_valid():
-                    PostComment.objects.create(
+                    created_comment = PostComment.objects.create(
                         post=lookAt,
                         author_id=request.session["user"],
                         parent=parent,
                         content=comment_form.cleaned_data["content"],
                     )
+                    recipient = parent.author if parent else lookAt.author
+                    notification_type = (
+                        Notification.COMMENT_REPLY
+                        if parent
+                        else Notification.POST_COMMENT
+                    )
+                    if recipient:
+                        Notification.objects.create(
+                            recipient=recipient,
+                            actor=created_comment.author,
+                            post=lookAt,
+                            comment=created_comment,
+                            notification_type=notification_type,
+                        )
                     return redirect(
                         f"{reverse('mapViewer:post_detail', args=[want])}#comments"
                     )
@@ -356,6 +370,30 @@ def post_detail(request, want):
                                                                "comment_count": len(comments),
                                                                "nearby_posts": _nearby_posts(lookAt)})
     return redirect(reverse("mapViewer:default"))
+
+
+def notifications(request):
+    member_id = request.session.get("user")
+    if not member_id:
+        return redirect(f"{reverse('account:signin')}?next={request.path}")
+
+    if request.method == "POST":
+        notification_id = request.POST.get("notification")
+        notification = get_object_or_404(
+            Notification, pk=notification_id, recipient_id=member_id
+        )
+        notification.is_read = True
+        notification.save(update_fields=("is_read",))
+        return redirect("mapViewer:notifications")
+
+    member_notifications = Notification.objects.filter(
+        recipient_id=member_id
+    ).select_related("actor", "post", "comment")
+    return render(
+        request,
+        "mapViewer/notifications.html",
+        {"notifications": member_notifications},
+    )
 
 
 

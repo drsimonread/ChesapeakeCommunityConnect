@@ -32,6 +32,9 @@
                             <a class="nav-link" href="{% url 'account:manage' %}">Edit Account</a>
                             <a class="nav-link" href="{% url 'account:create_forum' %}">Create Post</a>
                             <a class="nav-link" href="{% url 'account:my_forums' %}">My Forums</a>
+                            <a class="nav-link" href="{% url 'mapViewer:notifications' %}">
+                                Notifications{% if unread_notification_count %} ({{ unread_notification_count }}){% endif %}
+                            </a>
                             <form class="nav-account-form" action="{% url 'account:signout' %}" method="post">
                                 {% csrf_token %}
                                 <button class="nav-link nav-account__button" type="submit">Sign Out</button>

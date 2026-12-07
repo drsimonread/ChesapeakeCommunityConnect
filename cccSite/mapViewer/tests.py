@@ -11,7 +11,7 @@ from django.urls import reverse
 
 from account.models import Member
 from Janitor.models import CommentReport
-from .models import MapPost, MapTag, PostComment
+from .models import MapPost, MapTag, Notification, PostComment
 
 
 @override_settings(DEBUG=False)
@@ -267,6 +267,77 @@ class PostCommentTests(TestCase):
         response = self.client.get(post_url)
         self.assertContains(response, "Comments (2)")
         self.assertContains(response, "This is a reply.")
+
+    def test_comments_and_replies_notify_their_respective_authors(self):
+        self.sign_in_as_commenter()
+        post_url = reverse("mapViewer:post_detail", args=[self.post.pk])
+        self.client.post(post_url, {
+            "action": "comment",
+            "content": "A comment on the post.",
+        })
+
+        post_notification = Notification.objects.get()
+        self.assertEqual(post_notification.recipient, self.author)
+        self.assertEqual(post_notification.notification_type, Notification.POST_COMMENT)
+
+        comment = PostComment.objects.get()
+        self.sign_in_as(self.author)
+        response = self.client.get(reverse("mapViewer:notifications"))
+        self.assertContains(response, "commented on your post")
+        self.assertEqual(response.context["unread_notification_count"], 1)
+
+        self.client.post(post_url, {
+            "action": "comment",
+            "content": "A reply to the comment.",
+            "parent": comment.pk,
+        })
+
+        reply_notification = Notification.objects.get(
+            notification_type=Notification.COMMENT_REPLY
+        )
+        self.assertEqual(reply_notification.recipient, self.commenter)
+        self.assertEqual(reply_notification.actor, self.author)
+        self.assertEqual(reply_notification.comment.content, "A reply to the comment.")
+
+        self.sign_in_as_commenter()
+        response = self.client.get(reverse("mapViewer:notifications"))
+        self.assertContains(response, "replied to your comment")
+        self.assertEqual(response.context["unread_notification_count"], 1)
+
+        self.client.post(
+            reverse("mapViewer:notifications"),
+            {"notification": reply_notification.pk},
+        )
+        reply_notification.refresh_from_db()
+        self.assertTrue(reply_notification.is_read)
+
+    def test_users_receive_notifications_for_their_own_comments_and_replies(self):
+        self.sign_in_as(self.author)
+        post_url = reverse("mapViewer:post_detail", args=[self.post.pk])
+        self.client.post(post_url, {
+            "action": "comment",
+            "content": "A comment on my own post.",
+        })
+        comment = PostComment.objects.get()
+        post_notification = Notification.objects.get()
+        self.assertEqual(post_notification.recipient, self.author)
+        self.assertEqual(post_notification.actor, self.author)
+        self.assertEqual(post_notification.notification_type, Notification.POST_COMMENT)
+
+        self.client.post(post_url, {
+            "action": "comment",
+            "content": "A reply to my own comment.",
+            "parent": comment.pk,
+        })
+        reply_notification = Notification.objects.get(
+            notification_type=Notification.COMMENT_REPLY
+        )
+        self.assertEqual(reply_notification.recipient, self.author)
+        self.assertEqual(reply_notification.actor, self.author)
+
+        response = self.client.get(reverse("mapViewer:notifications"))
+        self.assertContains(response, "You")
+        self.assertEqual(response.context["unread_notification_count"], 2)
 
     def test_comment_author_can_edit_comment(self):
         comment = PostComment.objects.create(
