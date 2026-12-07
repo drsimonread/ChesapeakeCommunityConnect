@@ -379,6 +379,26 @@
   margin-bottom: 12px;
 }
 
+.comment-form--edit {
+  margin-bottom: 12px;
+}
+
+.comment-action-form {
+  margin: 0 0 0 auto;
+  order: 1;
+}
+
+.comment-delete-button {
+  background-color: #b42318;
+  color: #fff;
+}
+
+.comment-delete-button:hover,
+.comment-delete-button:focus-visible {
+  background-color: #8f1d1b;
+  color: #fff;
+}
+
 .comment__replies {
   margin: -18px 0 0 18px;
   padding: 18px 0 1px 18px;

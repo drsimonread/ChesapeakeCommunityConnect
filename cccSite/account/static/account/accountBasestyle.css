@@ -1434,6 +1434,36 @@
 }
 
 /* Profile + edit profile */
+.contrib-page--account .post-action-button {
+    background-color: #00205c;
+    border: 0;
+    color: #f3c10d;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.contrib-page--account .post-action-button:hover,
+.contrib-page--account .post-action-button:focus-visible {
+    background-color: #f3c10d;
+    color: #00205c;
+}
+
+.report-user-section summary.post-action-button {
+    display: inline-block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    list-style: none;
+}
+
+.report-user-section summary.post-action-button::-webkit-details-marker {
+    display: none;
+}
+
+.report-user-section .report-panel form {
+    margin-top: 12px;
+}
+
 .account-profile__card {
     background: #fff;
     border: 1px solid rgba(0, 32, 92, 0.1);

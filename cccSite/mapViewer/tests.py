@@ -4,6 +4,7 @@ from runpy import run_path
 from unittest.mock import patch
 
 from django.conf import settings
+from django.contrib.auth import get_user_model
 from django.contrib.staticfiles import finders
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
@@ -163,6 +164,12 @@ class PostCommentTests(TestCase):
         session["rank"] = self.commenter.ranking
         session.save()
 
+    def sign_in_as(self, member):
+        session = self.client.session
+        session["user"] = member.pk
+        session["rank"] = member.ranking
+        session.save()
+
     def test_post_detail_shows_comment_section_to_signed_out_visitor(self):
         response = self.client.get(
             reverse("mapViewer:post_detail", args=[self.post.pk])
@@ -260,6 +267,173 @@ class PostCommentTests(TestCase):
         response = self.client.get(post_url)
         self.assertContains(response, "Comments (2)")
         self.assertContains(response, "This is a reply.")
+
+    def test_comment_author_can_edit_comment(self):
+        comment = PostComment.objects.create(
+            post=self.post,
+            author=self.commenter,
+            content="Original comment",
+        )
+        self.sign_in_as(self.commenter)
+
+        response = self.client.post(
+            reverse("mapViewer:post_detail", args=[self.post.pk]),
+            {
+                "action": "edit_comment",
+                "comment": comment.pk,
+                "content": "Edited comment",
+            },
+        )
+
+        self.assertRedirects(
+            response,
+            reverse("mapViewer:post_detail", args=[self.post.pk])
+            + f"#comment-{comment.pk}",
+        )
+        comment.refresh_from_db()
+        self.assertEqual(comment.content, "Edited comment")
+
+    def test_comment_author_sees_edit_and_delete_controls(self):
+        comment = PostComment.objects.create(
+            post=self.post,
+            author=self.commenter,
+            content="My comment",
+        )
+        self.sign_in_as(self.commenter)
+
+        response = self.client.get(
+            reverse("mapViewer:post_detail", args=[self.post.pk])
+        )
+
+        self.assertContains(response, "Save changes")
+        self.assertContains(response, 'value="delete_comment"')
+
+    def test_moderator_sees_delete_but_not_edit_control(self):
+        comment = PostComment.objects.create(
+            post=self.post,
+            author=self.commenter,
+            content="A member comment",
+        )
+        moderator = Member.objects.create(
+            name="Moderator",
+            email="moderator@example.com",
+            ranking=98,
+        )
+        self.sign_in_as(moderator)
+
+        response = self.client.get(
+            reverse("mapViewer:post_detail", args=[self.post.pk])
+        )
+
+        self.assertContains(response, 'value="delete_comment"')
+        self.assertNotContains(response, "Save changes")
+
+    def test_comment_author_can_delete_comment(self):
+        comment = PostComment.objects.create(
+            post=self.post,
+            author=self.commenter,
+            content="Comment to delete",
+        )
+        reply = PostComment.objects.create(
+            post=self.post,
+            author=self.author,
+            parent=comment,
+            content="Reply to preserve",
+        )
+        self.sign_in_as(self.commenter)
+
+        response = self.client.post(
+            reverse("mapViewer:post_detail", args=[self.post.pk]),
+            {"action": "delete_comment", "comment": comment.pk},
+        )
+
+        self.assertRedirects(
+            response,
+            reverse("mapViewer:post_detail", args=[self.post.pk]) + "#comments",
+        )
+        self.assertFalse(PostComment.objects.filter(pk=comment.pk).exists())
+        reply.refresh_from_db()
+        self.assertIsNone(reply.parent)
+
+    def test_another_member_cannot_edit_or_delete_comment(self):
+        comment = PostComment.objects.create(
+            post=self.post,
+            author=self.author,
+            content="Author's comment",
+        )
+        self.sign_in_as(self.commenter)
+        post_url = reverse("mapViewer:post_detail", args=[self.post.pk])
+
+        edit_response = self.client.post(
+            post_url,
+            {
+                "action": "edit_comment",
+                "comment": comment.pk,
+                "content": "Unauthorized edit",
+            },
+        )
+        delete_response = self.client.post(
+            post_url,
+            {"action": "delete_comment", "comment": comment.pk},
+        )
+
+        self.assertEqual(edit_response.status_code, 403)
+        self.assertEqual(delete_response.status_code, 403)
+        comment.refresh_from_db()
+        self.assertEqual(comment.content, "Author's comment")
+
+    def test_moderators_and_admins_can_delete_comments(self):
+        for rank, name in ((98, "Moderator"), (99, "Administrator")):
+            with self.subTest(rank=rank):
+                comment = PostComment.objects.create(
+                    post=self.post,
+                    author=self.commenter,
+                    content=f"Comment for rank {rank}",
+                )
+                staff_member = Member.objects.create(
+                    name=name,
+                    email=f"{name.lower()}@example.com",
+                    ranking=rank,
+                )
+                self.sign_in_as(staff_member)
+
+                response = self.client.post(
+                    reverse("mapViewer:post_detail", args=[self.post.pk]),
+                    {"action": "delete_comment", "comment": comment.pk},
+                )
+
+                self.assertRedirects(
+                    response,
+                    reverse("mapViewer:post_detail", args=[self.post.pk])
+                    + "#comments",
+                )
+                self.assertFalse(PostComment.objects.filter(pk=comment.pk).exists())
+
+    def test_only_comment_author_can_edit_even_when_moderator(self):
+        comment = PostComment.objects.create(
+            post=self.post,
+            author=self.commenter,
+            content="Comment from another member",
+        )
+        moderator = Member.objects.create(
+            name="Moderator",
+            email="moderator@example.com",
+            ranking=98,
+        )
+        self.sign_in_as(moderator)
+
+        response = self.client.post(
+            reverse("mapViewer:post_detail", args=[self.post.pk]),
+            {
+                "action": "edit_comment",
+                "comment": comment.pk,
+                "content": "Moderator edit",
+            },
+        )
+
+        self.assertEqual(response.status_code, 403)
+        comment.refresh_from_db()
+        self.assertEqual(comment.content, "Comment from another member")
 
     def test_reply_parent_must_belong_to_current_post(self):
         self.sign_in_as_commenter()
@@ -393,6 +567,63 @@ class PostCommentTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertFalse(CommentReport.objects.exists())
+
+
+class CommentAdminTests(TestCase):
+    def setUp(self):
+        admin_user = get_user_model().objects.create_superuser(
+            username="comment-admin",
+            email="comment-admin@example.com",
+            password="test-password",
+        )
+        self.client.force_login(admin_user)
+        member = Member.objects.create(
+            name="Comment author",
+            email="comment-author@example.com",
+        )
+        post = MapPost.objects.create(
+            title="Admin discussion",
+            content="Post content",
+            author=member,
+            description="Post description",
+            geoCode={},
+            visibility=1,
+        )
+        self.comment = PostComment.objects.create(
+            post=post,
+            author=member,
+            content="Comment for admin review",
+        )
+        self.report = CommentReport.objects.create(
+            comment=self.comment,
+            reason="Reported comment reason",
+        )
+
+    def test_admin_can_review_and_delete_comments_and_reports(self):
+        reports_url = reverse("admin:Janitor_commentreport_changelist")
+        comments_url = reverse(
+            "admin:mapViewer_postcomment_change",
+            args=[self.comment.pk],
+        )
+
+        self.assertContains(self.client.get(reports_url), "Reported comment reason")
+        self.assertContains(self.client.get(comments_url), "Reported comment reason")
+
+        report_delete_url = reverse(
+            "admin:Janitor_commentreport_delete",
+            args=[self.report.pk],
+        )
+        report_response = self.client.post(report_delete_url, {"post": "yes"})
+        self.assertEqual(report_response.status_code, 302)
+        self.assertFalse(CommentReport.objects.filter(pk=self.report.pk).exists())
+
+        comment_delete_url = reverse(
+            "admin:mapViewer_postcomment_delete",
+            args=[self.comment.pk],
+        )
+        comment_response = self.client.post(comment_delete_url, {"post": "yes"})
+        self.assertEqual(comment_response.status_code, 302)
+        self.assertFalse(PostComment.objects.filter(pk=self.comment.pk).exists())
 
 
 class GuestPostTests(TestCase):

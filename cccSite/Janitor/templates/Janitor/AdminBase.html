@@ -11,6 +11,7 @@
         <li><a class="button" href="{% url 'Janitor:pending_posts' %}">Approve Posts</a></li>
         <li><a class="button" href="{%url 'Janitor:tagList' %}">Manage Tags</a></li>
         <li><a class="button" href="{% url 'Janitor:reportList' %}">Reports</a></li>
+        {%if rank == 98 or rank == 99%}<li><a class="button" href="{% url 'Janitor:comment_list' %}">Manage Comments</a></li>{%endif%}
         <li><a class="button" href="{% url 'Janitor:messageList'%}">Contact Requests</a></li>
         {%if rank == 99%}<li><a class="button" href="{% url 'Janitor:memberList'%}">Manage Users</a></li>{%endif%}
         <li><a class="button" href="#about">Export Data</a></li>

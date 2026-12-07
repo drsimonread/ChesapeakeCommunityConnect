@@ -18,6 +18,29 @@
     <p class="comment__content">{{ comment.content }}</p>
 
     <div class="comment-actions">
+        {% if comment.can_edit %}
+        <details class="comment__edit">
+            <summary class="post-action-button">Edit</summary>
+            <form class="comment-form comment-form--edit" action="{{ request.path }}#comment-{{ comment.pk }}" method="post">
+                {% csrf_token %}
+                {% include "privacy_notice_links.html" %}
+                <input type="hidden" name="action" value="edit_comment">
+                <input type="hidden" name="comment" value="{{ comment.pk }}">
+                {{ comment.edit_form.as_p }}
+                <button type="submit" class="post-action-button">Save changes</button>
+            </form>
+        </details>
+        {% endif %}
+
+        {% if comment.can_delete %}
+        <form class="comment-action-form" action="{{ request.path }}#comments" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="delete_comment">
+            <input type="hidden" name="comment" value="{{ comment.pk }}">
+            <button type="submit" class="post-action-button comment-delete-button">Delete</button>
+        </form>
+        {% endif %}
+
         {% if request.session.user and can_comment %}
         <details class="comment__reply">
             <summary class="post-action-button">Reply</summary>

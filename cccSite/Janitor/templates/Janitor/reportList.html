@@ -33,7 +33,7 @@ No reports!
     {%for item in entry.1%}
     <p>{{item.reason}}</p>
     {%endfor%}
-    <button>Manage Comment</button>
+    <a class="button" href="{% url 'Janitor:comment_list' %}#comment-{{entry.0.pk}}">Manage Comment</a>
 </div>
 {%endfor%}
 {%else%}

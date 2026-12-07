@@ -22,4 +22,5 @@ urlpatterns = [
     path("create-forum/", views.create_forum, name="create_forum"),
     path("view/", views.account_all, name="account_list"),
     path("view/<want>", views.account_view, name='account_view'),
+    path("report-user/", views.report_user, name="report_user"),
 ]

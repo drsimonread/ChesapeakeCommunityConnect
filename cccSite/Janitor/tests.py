@@ -2,8 +2,8 @@ from django.test import TestCase
 from django.urls import reverse
 
 from account.models import Member
-from mapViewer.models import MapPost
-from .models import PostReport, UserReport
+from mapViewer.models import MapPost, PostComment
+from .models import CommentReport, PostReport, UserReport
 
 
 class MemberManagementTests(TestCase):
@@ -102,3 +102,89 @@ class PendingPostReviewTests(TestCase):
         )
         self.post.refresh_from_db()
         self.assertEqual(self.post.visibility, -1)
+
+
+class CommentModerationTests(TestCase):
+    def setUp(self):
+        self.author = Member.objects.create(
+            name="Comment author",
+            email="comment-author@example.com",
+        )
+        self.post = MapPost.objects.create(
+            title="Moderated discussion",
+            content="Post content",
+            description="Post description",
+            geoCode={},
+            visibility=1,
+        )
+        self.comment = PostComment.objects.create(
+            post=self.post,
+            author=self.author,
+            content="Comment needing moderation",
+        )
+        self.report = CommentReport.objects.create(
+            comment=self.comment,
+            reason="Please review this comment",
+        )
+        self.url = reverse("Janitor:comment_list")
+
+    def sign_in_as(self, member):
+        session = self.client.session
+        session["user"] = member.pk
+        session["rank"] = member.ranking
+        session.save()
+
+    def test_moderators_and_admins_can_review_and_delete_comments(self):
+        for rank, name in ((98, "Moderator"), (99, "Administrator")):
+            with self.subTest(rank=rank):
+                comment = PostComment.objects.create(
+                    post=self.post,
+                    author=self.author,
+                    content=f"Comment for rank {rank}",
+                )
+                CommentReport.objects.create(
+                    comment=comment,
+                    reason=f"Report for rank {rank}",
+                )
+                staff_member = Member.objects.create(
+                    name=name,
+                    email=f"{name.lower()}@example.com",
+                    ranking=rank,
+                )
+                self.sign_in_as(staff_member)
+
+                response = self.client.get(self.url)
+                self.assertContains(response, comment.content)
+                self.assertContains(response, f"Report for rank {rank}")
+
+                response = self.client.post(
+                    self.url,
+                    {"action": "delete_comment", "comment": comment.pk},
+                )
+
+                self.assertRedirects(response, self.url + "?deleted=1")
+                self.assertFalse(PostComment.objects.filter(pk=comment.pk).exists())
+                self.assertFalse(
+                    CommentReport.objects.filter(comment=comment).exists()
+                )
+
+    def test_non_moderator_cannot_access_or_delete_comments(self):
+        self.sign_in_as(self.author)
+
+        response = self.client.get(self.url)
+        self.assertRedirects(
+            response,
+            reverse("mapViewer:default"),
+            fetch_redirect_response=False,
+        )
+
+        response = self.client.post(
+            self.url,
+            {"action": "delete_comment", "comment": self.comment.pk},
+        )
+        self.assertRedirects(
+            response,
+            reverse("mapViewer:default"),
+            fetch_redirect_response=False,
+        )
+        self.assertTrue(PostComment.objects.filter(pk=self.comment.pk).exists())

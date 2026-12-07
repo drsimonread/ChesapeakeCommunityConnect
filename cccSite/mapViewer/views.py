@@ -1,8 +1,8 @@
 from django.core import serializers
-from django.shortcuts import render, redirect
+from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
 from .models import *
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse, HttpResponseForbidden
 from django.http import JsonResponse
 from django.conf import settings
 from math import asin, cos, isfinite, radians, sin, sqrt
@@ -216,8 +216,19 @@ def post_detail(request, want):
     reported_comment_id = None
     comment_report_form = None
     comment_report_comment_id = None
+    edit_comment_form = None
+    edit_comment_id = None
     if MapPost.objects.filter(pk=want).exists():
         lookAt= MapPost.objects.get(pk=want)
+        session_member_id = request.session.get("user")
+        session_member = (
+            Member.objects.filter(pk=session_member_id).only("ranking").first()
+            if session_member_id
+            else None
+        )
+        can_moderate_comments = (
+            session_member is not None and session_member.ranking in (98, 99)
+        )
         reporter = PostRepForm(initial={'post':lookAt})
         comment_form = PostCommentForm()
         if request.method == 'POST' and request.POST.get("action") == "report":
@@ -239,6 +250,38 @@ def post_detail(request, want):
                 comment_report_form.save()
                 reported_comment_id = reported_comment.pk
                 comment_report_form = None
+        elif request.method == "POST" and request.POST.get("action") in {
+            "edit_comment",
+            "delete_comment",
+        }:
+            try:
+                comment_id = int(request.POST.get("comment", ""))
+            except (TypeError, ValueError):
+                raise Http404("Comment not found.")
+            edited_comment = get_object_or_404(
+                PostComment, pk=comment_id, post=lookAt
+            )
+            can_edit_comment = edited_comment.author_id == session_member_id
+            if request.POST.get("action") == "edit_comment":
+                if not can_edit_comment:
+                    return HttpResponseForbidden()
+                edit_comment_id = edited_comment.pk
+                edit_comment_form = PostCommentForm(request.POST)
+                if edit_comment_form.is_valid():
+                    edited_comment.content = edit_comment_form.cleaned_data["content"]
+                    edited_comment.save(update_fields=("content",))
+                    return redirect(
+                        f"{reverse('mapViewer:post_detail', args=[want])}"
+                        f"#comment-{edited_comment.pk}"
+                    )
+            else:
+                if not (can_edit_comment or can_moderate_comments):
+                    return HttpResponseForbidden()
+                edited_comment.replies.update(parent=edited_comment.parent)
+                edited_comment.delete()
+                return redirect(
+                    f"{reverse('mapViewer:post_detail', args=[want])}#comments"
+                )
         elif request.method == "POST" and request.POST.get("action") == "comment":
             if not request.session.get("user"):
                 return redirect(f"{reverse('account:signin')}?next={request.path}")
@@ -276,6 +319,18 @@ def post_detail(request, want):
                 comments_by_parent.setdefault(comment.parent_id, []).append(comment)
             for comment in comments:
                 comment.thread_replies = comments_by_parent.get(comment.pk, [])
+                comment.can_edit = comment.author_id == session_member_id
+                comment.can_delete = comment.can_edit or can_moderate_comments
+                if (
+                    comment.can_edit
+                    and str(comment.pk) == str(edit_comment_id)
+                    and edit_comment_form
+                ):
+                    comment.edit_form = edit_comment_form
+                elif comment.can_edit:
+                    comment.edit_form = PostCommentForm(
+                        initial={"content": comment.content}
+                    )
                 if comment.pk == reported_comment_id:
                     comment.reported = True
                 else:

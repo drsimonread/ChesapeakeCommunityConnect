@@ -14,9 +14,52 @@ from django.test import TestCase, Client, override_settings
 from django.urls import reverse
 from django.utils import timezone
 
+from Janitor.models import UserReport
 from .models import AccountCreation, Member, GLogIn
 from .services import approve_signup
 from mapViewer.models import MapPost, PostComment
+
+
+class UserReportViewTests(TestCase):
+    def setUp(self):
+        self.profile = Member.objects.create(
+            name="Reported Member",
+            email="reported@example.com",
+        )
+        self.url = reverse("account:report_user")
+
+    def test_user_report_is_saved_and_redirects_to_profile(self):
+        response = self.client.post(
+            self.url,
+            {
+                "reported_user_id": self.profile.pk,
+                "reason": "Abusive profile content",
+            },
+        )
+
+        self.assertRedirects(response, self.profile.get_absolute_url)
+        report = UserReport.objects.get()
+        self.assertEqual(report.account, self.profile)
+        self.assertEqual(report.reason, "Abusive profile content")
+
+    def test_user_report_rejects_empty_reason(self):
+        response = self.client.post(
+            self.url,
+            {"reported_user_id": self.profile.pk, "reason": "   "},
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(UserReport.objects.exists())
+
+    def test_user_report_rejects_unknown_member(self):
+        response = self.client.post(
+            self.url,
+            {"reported_user_id": 999999, "reason": "Invalid target"},
+        )
+
+        self.assertEqual(response.status_code, 404)
+        self.assertFalse(UserReport.objects.exists())
+
 
 class AccountViewsTest(TestCase):
     def setUp(self):

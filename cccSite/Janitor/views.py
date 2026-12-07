@@ -3,10 +3,23 @@ from django.http import HttpResponse, HttpResponseBadRequest
 from django.urls import reverse
 from boiler.models import Message
 from account.models import Member
-from .models import PostReport, UserReport
-from mapViewer.models import MapPost, MapTag
+from .models import CommentReport, PostReport, UserReport
+from mapViewer.models import MapPost, MapTag, PostComment
 from .forms import *
 from django.db.models import Count
+
+
+def _has_moderation_access(request):
+    member_id = request.session.get("user")
+    try:
+        member_id = int(member_id)
+    except (TypeError, ValueError):
+        return False
+    return Member.objects.filter(
+        pk=member_id,
+        ranking__in=(98, 99),
+    ).exists()
+
 
 # Create your views here.
 def default(request):
@@ -100,6 +113,9 @@ def exportData(request):
     return HttpResponse("Not implemented yet")
 
 def reportList(request):
+    if not _has_moderation_access(request):
+        return redirect(reverse("mapViewer:default"))
+
     msg=""
     if request.method == "POST":
         if request.POST.get('type') == 'user':
@@ -138,5 +154,32 @@ def reportList(request):
         'pList' : pList,
         'cList' : cList,
         'uList' : uList,
+    })
+
+
+def commentList(request):
+    if not _has_moderation_access(request):
+        return redirect(reverse("mapViewer:default"))
+
+    if request.method == "POST":
+        if request.POST.get("action") != "delete_comment":
+            return HttpResponseBadRequest("Choose a valid comment action.")
+        try:
+            comment_id = int(request.POST.get("comment", ""))
+        except (TypeError, ValueError):
+            return HttpResponseBadRequest("Choose a valid comment.")
+        comment = get_object_or_404(PostComment, pk=comment_id)
+        comment.replies.update(parent=comment.parent)
+        comment.delete()
+        return redirect(f"{reverse('Janitor:comment_list')}?deleted=1")
+
+    comments = (
+        PostComment.objects.select_related("author", "post", "parent")
+        .prefetch_related("commentreport_set")
+        .order_by("-created")
+    )
+    return render(request, "Janitor/commentList.html", {
+        "comments": comments,
+        "deleted": request.GET.get("deleted") == "1",
     })
 

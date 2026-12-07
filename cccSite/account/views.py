@@ -6,8 +6,9 @@ from google.oauth2 import id_token
 from google.auth.transport import requests
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse, HttpResponseBadRequest
 from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
 from .models import *
 from .forms import CreateAccountForm, SearchAccountForm, CreateForumForm
 from django.db.models import Count
@@ -33,6 +34,7 @@ from django.contrib.auth.models import User
 from PIL import Image
 from .models import Member, GLogIn, AccountCreation
 from .services import approve_signup, delete_member
+from Janitor.models import UserReport
 
 logger = logging.getLogger(__name__)
 
@@ -527,6 +529,22 @@ def account_view(request, want):
         "profile": view_inz,
         **_visible_forums_context(request, view_inz),
     })
+
+
+@require_POST
+def report_user(request):
+    try:
+        reported_user_id = int(request.POST.get("reported_user_id", ""))
+    except (TypeError, ValueError):
+        raise Http404("Reported member not found.")
+
+    profile = get_object_or_404(Member, pk=reported_user_id)
+    reason = request.POST.get("reason", "").strip()
+    if not reason:
+        return HttpResponseBadRequest("A report reason is required.")
+
+    UserReport.objects.create(account=profile, reason=reason)
+    return redirect(profile.get_absolute_url)
     
 
 # the username/password account that belongs to a signed-in member, or None if they only sign in with Google.

@@ -53,81 +53,47 @@
     </div>
   </section>
 
-  <!-- Report User Button -->
-   <section class="report-user-section">
-    <button id="reportUserButton" class="btn btn-danger">Report User</button>
-   </section>
-
-  <!-- Modal for reporting user -->
-   <div id="reportUserModal" class="modal">
-    <div class="modal-content">
-      <span class="close">&times;</span>
-      <h2>Report User</h2>
-      <form id="reportUserForm" method="POST" action="/report-user">
+  <section class="report-user-section">
+    <details class="report-panel">
+      <summary class="post-action-button">Report User</summary>
+      <form method="POST" action="{% url 'account:report_user' %}">
         {% csrf_token %}
-        <label for="reason"> Reason for Report:</label>
+        <label for="reason">Reason for Report:</label>
         <textarea id="reason" name="reason" rows="4" required></textarea>
         <input type="hidden" name="reported_user_id" value="{{ profile.id }}">
-        <button type="submit" class="btn btn-danger">Submit Report</button>
+        <button type="submit" class="post-action-button">Submit Report</button>
       </form>
+    </details>
+  </section>
+   <section class="account-posts" aria-labelledby="account-posts-title">
+    <div class="account-posts__header">
+      <div>
+        <span class="account-posts__kicker">Community activity</span>
+        <h2 id="account-posts-title" class="account-posts__title">Visible forums</h2>
+      </div>
     </div>
-   </div>
+    {% include "account/_visible_forum_filters.html" %}
+    {% if visible_posts %}
+    <ul class="account-posts__list">
+      {% for post in visible_posts %}
+      <li class="account-posts__item">
+        <div class="account-posts__body">
+          <h3 class="account-posts__post-title">{{ post.title }}</h3>
+          <p class="account-posts__description">{{ post.description }}</p>
+          <small class="account-posts__date">Posted {{ post.created|date:"F j, Y" }}</small>
+        </div>
+        <a class="account-posts__open" href="{{ post.get_absolute_url }}">Open forum <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      {% if has_forum_filters %}
+      <p class="account-posts__empty">No visible forums match these filters.</p>
+      {% else %}
+      <p class="account-posts__empty">Your visible forums will appear here.</p>
+      {% endif %}
+    {% endif %}
+  </section>
+</div>
 </div>
 {% endblock accountFunc %}
-
-<style>
-  .modal {
-    display: none;
-    position: fixed;
-    z-index: 1;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    overflow: auto;
-    background-color: rgba(0, 0, 0, 0.4);
-  }
-
-  .modal-content {
-    background-color: #fefefe;
-    margin: 15% auto;
-    padding: 20px;
-    border: 1px solid #888;
-    width: 50%;
-  }
-
-  .close {
-    color: #aaa;
-    float: right;
-    font-size: 28px;
-    font-weight: bold;
-  }
-
-  .close:hover,
-  .close:focus {
-    color: black;
-    text-decoration: none;
-    cursor: pointer;
-  }
-</style>
-
-<!-- Javascript for modal functionality -->
-  <script>
-    const modal = document.getElementById("reportUserModal");
-    const btn = document.getElementById("reportUserButton");
-    const span = document.getElementsByClassName("close")[0];
-
-    btn.onclick = function() {
-      modal.style.display = "block";
-    };
-
-    span.onclick = function() {
-      modal.style.display = "none";
-    };
-
-    window.onclick = function(event) {
-      if (event.target === modal) {
-        modal.style.display = "none";
-      }
-    };
-  </script>
