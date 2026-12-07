@@ -19,7 +19,11 @@ class ProductionFileServingTests(SimpleTestCase):
         assets = {
             "base/basestyle.css": "text/css",
             "base/site-surface.css": "text/css",
+            "base/third-party-choice.css": "text/css",
+            "base/third-party-choice.js": "text/javascript",
+            "base/vendor/boxicons/css/boxicons.min.css": "text/css",
             "mapViewer/mappagestyle.css": "text/css",
+            "mapViewer/vendor/bulma.min.css": "text/css",
             "mapViewer/map-script.js": "text/javascript",
             "base/assets/smcm-seal.png": "image/png",
         }
@@ -61,6 +65,7 @@ class MapPostCreationTests(TestCase):
                 "title": "Community location",
                 "description": "A useful community location",
                 "location": "123 Main Street",
+                "google_maps_consent": "on",
                 "content": "A useful community location",
                 "geoResult": (
                     '{"geometry": {"location": {"lat": 38.98, "lng": -76.49}}}'
@@ -74,6 +79,23 @@ class MapPostCreationTests(TestCase):
             post.geoCode,
             {"geometry": {"location": {"lat": 38.98, "lng": -76.49}}},
         )
+
+    @override_settings(GOOGLE_API_KEY="test-google-key")
+    @patch("mapViewer.forms.googlemaps.Client")
+    def test_map_post_does_not_geocode_without_address_choice(self, client_factory):
+        response = self.client.post(
+            reverse("mapViewer:default"),
+            {
+                "title": "No-choice location",
+                "description": "A location without an address-sharing choice",
+                "location": "123 Main Street",
+                "content": "A location without an address-sharing choice",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(MapPost.objects.filter(title="No-choice location").exists())
+        client_factory.assert_not_called()
 
 
 class MapPostTagsTests(TestCase):
@@ -149,6 +171,70 @@ class PostCommentTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Comments (0)")
         self.assertContains(response, "Sign in")
+
+    def test_post_detail_lists_nearby_posts_closest_first(self):
+        nearer_post = MapPost.objects.create(
+            title="Nearer post",
+            content="Nearby",
+            author=self.author,
+            description="Nearby",
+            geoCode={"lat": 39.05, "lng": -76.49},
+            visibility=1,
+        )
+        farther_post = MapPost.objects.create(
+            title="Farther post",
+            content="Nearby",
+            description="Nearby",
+            geoCode={
+                "geometry": {
+                    "location": {"lat": 39.15, "lng": -76.49},
+                },
+            },
+            visibility=1,
+        )
+        MapPost.objects.create(
+            title="Outside radius",
+            content="Too far away",
+            description="Too far away",
+            geoCode={"lat": 39.30, "lng": -76.49},
+            visibility=1,
+        )
+        MapPost.objects.create(
+            title="Pending nearby post",
+            content="Not visible",
+            description="Not visible",
+            geoCode={"lat": 39.00, "lng": -76.49},
+            visibility=0,
+        )
+        MapPost.objects.create(
+            title="Post without coordinates",
+            content="No location",
+            description="No location",
+            geoCode={},
+            visibility=1,
+        )
+
+        response = self.client.get(
+            reverse("mapViewer:post_detail", args=[self.post.pk])
+        )
+
+        self.assertEqual(response.status_code, 200)
+        nearby_posts = response.context["nearby_posts"]
+        self.assertEqual(
+            [post.title for post in nearby_posts],
+            ["Another discussion", nearer_post.title, farther_post.title],
+        )
+        self.assertLess(
+            nearby_posts[1].distance_miles,
+            nearby_posts[2].distance_miles,
+        )
+        self.assertContains(response, "Nearby posts")
+        self.assertContains(
+            response,
+            reverse("mapViewer:post_detail", args=[nearer_post.pk]),
+        )
+        self.assertContains(response, "By Post Author")
+        self.assertContains(response, "By Guest contributor")
 
     def test_signed_in_user_can_create_nested_comments(self):
         self.sign_in_as_commenter()
@@ -321,6 +407,7 @@ class GuestPostTests(TestCase):
             "city": "Anytown",
             "state": "MD",
             "zipcode": "20601",
+            "google_maps_consent": "on",
         }
 
     def test_map_page_offers_login_and_guest_paths(self):
@@ -406,3 +493,65 @@ class GuestPostTests(TestCase):
         self.assertTrue(response.context["guest_post_open"])
         self.assertContains(response, "We couldn&#x27;t find that address.")
         self.assertFalse(MapPost.objects.exists())
+
+    @override_settings(GOOGLE_API_KEY="test-google-key")
+    @patch("mapViewer.views.googlemaps.Client")
+    def test_guest_submission_does_not_geocode_without_address_choice(self, client_factory):
+        post_data = self.post_data.copy()
+        post_data.pop("google_maps_consent")
+
+        response = self.client.post(self.post_url, post_data)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context["guest_post_open"])
+        self.assertFalse(MapPost.objects.exists())
+        client_factory.assert_not_called()
+
+
+# issue #78: the map filter works on the page without reloading, so the page sends every visible post
+# (with its text and topics), and the topics list has a search box
+class MapFilterTests(TestCase):
+    def setUp(self):
+        self.oysters = MapTag.objects.create(name="Oysters")
+        self.history = MapTag.objects.create(name="History")
+        self.reef = MapPost.objects.create(title="Reef restoration", content="Rebuilding the oyster reef",
+                                           description="reef", geoCode={"lat": 38.1, "lng": -76.4}, visibility=1)
+        self.reef.tags.set([self.oysters])
+        self.walk = MapPost.objects.create(title="History walk", content="Colonial sites",
+                                           description="walk", geoCode={"lat": 38.2, "lng": -76.4}, visibility=1)
+        self.walk.tags.set([self.history])
+        MapPost.objects.create(title="Pending post", content="oyster", description="p",
+                               geoCode={"lat": 38.3, "lng": -76.4}, visibility=0)
+
+    def map_data(self, response):
+        import json
+        return {item["fields"]["title"]: item["fields"] for item in json.loads(response.context["widgets"])}
+
+    def test_page_sends_every_visible_post_with_text_and_topics(self):
+        response = self.client.get(reverse("mapViewer:default") + "?q=oyster")
+        data = self.map_data(response)
+        self.assertEqual(set(data), {"Reef restoration", "History walk"})  # filtered on the page, not the server
+        self.assertEqual(data["Reef restoration"]["content"], "Rebuilding the oyster reef")
+        self.assertEqual(data["Reef restoration"]["tags"], [self.oysters.pk])
+
+    def test_url_filter_still_hides_non_matching_uploads(self):
+        response = self.client.get(reverse("mapViewer:default") + f"?q=oyster&t={self.oysters.pk}")
+        self.assertContains(response, f'data-post-id="{self.reef.pk}">', html=False)
+        self.assertContains(response, f'data-post-id="{self.walk.pk}" hidden>', html=False)
+        self.assertNotContains(response, "Pending post")
+        self.assertContains(response, '<p id="uploads-empty" hidden>', html=False)
+
+    def test_no_matches_shows_message(self):
+        response = self.client.get(reverse("mapViewer:default") + "?q=nothing-matches")
+        self.assertContains(response, '<p id="uploads-empty">', html=False)
+
+    def test_topics_can_be_searched(self):
+        response = self.client.get(reverse("mapViewer:default"))
+        self.assertContains(response, 'id="topic-search"')
+        self.assertContains(response, 'id="filter-count"')
+
+    def test_clear_filters_hidden_until_a_filter_is_set(self):
+        self.assertContains(self.client.get(reverse("mapViewer:default")), 'id="clear-filters"')
+        self.assertRegex(self.client.get(reverse("mapViewer:default")).content.decode(), r'id="clear-filters"[^>]*hidden')
+        filtered = self.client.get(reverse("mapViewer:default") + "?q=reef").content.decode()
+        self.assertNotRegex(filtered, r'id="clear-filters"[^>]*hidden')

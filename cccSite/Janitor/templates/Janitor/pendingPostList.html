@@ -22,17 +22,14 @@
     {% endif %}
     <p>
       Submitted by:
-      {% if post.author %}
-        {{ post.author }}
-      {% else %}
-        Guest
-      {% endif %}
+      {{ post.author_label }}
     </p>
     {% if post.guest_email %}
       <p>Guest email: <a href="mailto:{{ post.guest_email }}">{{ post.guest_email }}</a></p>
     {% endif %}
     <form action="{% url 'Janitor:pending_posts' %}" method="post">
       {% csrf_token %}
+      {% include "privacy_notice_links.html" %}
       <input type="hidden" name="pk" value="{{ post.pk }}">
       <button type="submit" name="action" value="approve">Approve</button>
       <button type="submit" name="action" value="reject">Reject</button>

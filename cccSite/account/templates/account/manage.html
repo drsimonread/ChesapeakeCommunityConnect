@@ -29,6 +29,7 @@
 
     <form class="account-form" action="{% url 'account:manage' %}" method="post" enctype="multipart/form-data">
       {% csrf_token %}
+      {% include "privacy_notice_links.html" %}
 
       {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
 
@@ -60,6 +61,9 @@
           <i class="bx bx-save" aria-hidden="true"></i>&nbsp; Save changes
         </button>
         <a class="account-btn account-btn--secondary" href="{% url 'account:default' %}">Cancel</a>
+        <a class="account-btn account-btn--secondary" href="{% url 'account:download_data' %}">
+          <i class="bx bx-download" aria-hidden="true"></i>&nbsp; Download my data
+        </a>
       </div>
     </form>
   </section>
@@ -80,7 +84,7 @@
     }
 
     .submitB {
-        background-color: #f3c10d;
+        background-color: var(--color-focus);
         padding: 10px;
         border-radius: 3px;
         border: none;
@@ -100,8 +104,8 @@
         margin-left: 10px;
         padding: 10px;
         border-radius: 3px;
-        background-color: #e0e0e0;
-        color: #00205c;
+        background-color: var(--color-surface-tint);
+        color: var(--color-brand);
         font-size: 15px;
         text-align: center;
         text-decoration: none;
@@ -109,7 +113,7 @@
     }
 
     .cancelB:hover {
-        background-color: #c0c0c0;
+        background-color: var(--color-border);
     }
 
     .current-profile-image {
@@ -129,7 +133,7 @@
     .password-section {
         margin-top: 30px;
         padding-top: 20px;
-        border-top: 1px solid #c0c0c0;
+        border-top: 1px solid var(--color-border);
     }
 
     .password-section label {
@@ -144,7 +148,7 @@
         max-width: 100%;
         padding: 10px;
         margin: 5px auto 15px;
-        border: 1px solid #8a8a8a;
+        border: 1px solid var(--color-border);
         border-radius: 5px;
     }
 
@@ -160,13 +164,13 @@
     }
 
     .password-message--error {
-        background-color: #fde2e2;
-        color: #8a1c1c;
+        background-color: var(--color-danger-surface);
+        color: var(--color-danger);
     }
 
     .password-message--success {
-        background-color: #e2f5e5;
-        color: #1c5e2a;
+        background-color: var(--color-success-surface);
+        color: var(--color-success);
     }
 
 </style>
@@ -185,6 +189,7 @@
             {% if has_password %}
             <form action="{% url 'account:manage' %}" id="password-form" method="post">
                 {% csrf_token %}
+                {% include "privacy_notice_links.html" %}
                 <label for="current_password">Current password</label>
                 <input class="passwordField" type="password" id="current_password" name="current_password" autocomplete="current-password" required>
                 <label for="new_password">New password</label>
@@ -214,12 +219,25 @@
          data-auto_prompt="false"
          data-state="{{ google_link_return }}">
     </div>
+    <button type="button" class="third-party-choice"
+            data-google-identity-choice data-google-choice-manual
+            data-google-choice-no-remember
+            data-google-choice-status="google-link-status">
+        Continue with Google to link account
+    </button>
+    <p id="google-link-status" class="third-party-choice-status" role="status" hidden></p>
     <div class="g_id_signin" data-type="standard" data-shape="rectangular"
          data-theme="outline" data-text="continue_with" data-size="large"
          data-state="{{ google_link_return }}"></div>
 </section>
-<script src="https://accounts.google.com/gsi/client" async></script>
 {% elif has_password and not has_google_login %}
 <p>Sign in with your password again to link a Google account.</p>
 {% endif %}
+
+<!--delete my account (issue #150)-->
+<section class="password-section" aria-labelledby="delete-account-title">
+    <h2 id="delete-account-title">Delete my account</h2>
+    <p>Permanently delete your account and personal details.</p>
+    <a class="submitB" href="{% url 'account:delete_account' %}">Delete my account</a>
+</section>
 {% endblock accountFunc %}

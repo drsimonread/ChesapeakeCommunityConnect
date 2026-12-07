@@ -1,5 +1,9 @@
+import json
 import re
+from datetime import timedelta
+from io import BytesIO
 from unittest.mock import patch
+from zipfile import ZipFile
 from urllib.parse import urlsplit
 
 from django.contrib.auth import get_user_model
@@ -8,10 +12,11 @@ from django.core import mail
 from django.db import IntegrityError, transaction
 from django.test import TestCase, Client, override_settings
 from django.urls import reverse
+from django.utils import timezone
 
 from .models import AccountCreation, Member, GLogIn
 from .services import approve_signup
-from mapViewer.models import MapPost
+from mapViewer.models import MapPost, PostComment
 
 class AccountViewsTest(TestCase):
     def setUp(self):
@@ -34,11 +39,200 @@ class AccountViewsTest(TestCase):
         self.assertContains(response, "Test User")
         self.assertContains(response, reverse("account:create_forum"))
 
+    def test_default_view_searches_and_filters_visible_forums_by_location(self):
+        matching_post = MapPost.objects.create(
+            title="Community project",
+            content="A river cleanup project",
+            author=self.user,
+            description="River cleanup",
+            geoCode={
+                "formatted_address": "Annapolis, Maryland",
+                "geometry": {"location": {"lat": 38.98, "lng": -76.49}},
+            },
+            visibility=1,
+        )
+        MapPost.objects.create(
+            title="River cleanup",
+            content="A local project",
+            author=self.user,
+            description="A local project",
+            geoCode={
+                "formatted_address": "Denton, Maryland",
+                "geometry": {"location": {"lat": 38.88, "lng": -75.83}},
+            },
+            visibility=1,
+        )
+        MapPost.objects.create(
+            title="Pending river project",
+            content="An unpublished project",
+            author=self.user,
+            description="River cleanup",
+            geoCode={"formatted_address": "Annapolis, Maryland"},
+            visibility=0,
+        )
+
+        response = self.client.get(
+            reverse("account:default"),
+            {"q": "river", "location": "Annapolis"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            list(response.context["visible_posts"]),
+            [matching_post],
+        )
+        self.assertContains(response, "Community project")
+        self.assertNotContains(response, "Denton, Maryland")
+        self.assertContains(response, "Filter by location")
+
+    def test_default_view_sorts_visible_forums(self):
+        older_post = MapPost.objects.create(
+            title="Zulu forum",
+            content="Forum",
+            author=self.user,
+            description="Forum",
+            geoCode={},
+            visibility=1,
+        )
+        newer_post = MapPost.objects.create(
+            title="Alpha forum",
+            content="Forum",
+            author=self.user,
+            description="Forum",
+            geoCode={},
+            visibility=1,
+        )
+        MapPost.objects.filter(pk=older_post.pk).update(
+            created=timezone.now() - timedelta(days=2)
+        )
+        MapPost.objects.filter(pk=newer_post.pk).update(
+            created=timezone.now() - timedelta(days=1)
+        )
+
+        for sort, expected_titles in (
+            ("az", ["Alpha forum", "Zulu forum"]),
+            ("za", ["Zulu forum", "Alpha forum"]),
+            ("oldest", ["Zulu forum", "Alpha forum"]),
+        ):
+            with self.subTest(sort=sort):
+                response = self.client.get(
+                    reverse("account:default"),
+                    {"sort": sort},
+                )
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(
+                    [post.title for post in response.context["visible_posts"]],
+                    expected_titles,
+                )
+
+    def test_profile_view_filters_visible_forums(self):
+        matching_post = MapPost.objects.create(
+            title="Community project",
+            content="A river cleanup project",
+            author=self.user,
+            description="River cleanup",
+            geoCode={"formatted_address": "Annapolis, Maryland"},
+            visibility=1,
+        )
+        MapPost.objects.create(
+            title="River cleanup",
+            content="A local project",
+            author=self.user,
+            description="A local project",
+            geoCode={"formatted_address": "Denton, Maryland"},
+            visibility=1,
+        )
+        profile_url = reverse("account:account_view", args=[self.user.pk])
+
+        response = self.client.get(
+            profile_url,
+            {"q": "river", "location": "Annapolis", "sort": "az"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(list(response.context["visible_posts"]), [matching_post])
+        self.assertContains(response, "Filter by location")
+        self.assertContains(response, 'option value="az" selected')
+        self.assertContains(response, "Community project")
+        self.assertNotContains(response, "Denton, Maryland")
+
     def test_manage_view_shows_current_profile_image(self):
         response = self.client.get(reverse("account:manage"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Current profile image:")
         self.assertContains(response, self.user.pic.url)
+        self.assertContains(response, "Download my data")
+
+    def test_download_data_requires_sign_in(self):
+        self.session.flush()
+
+        response = self.client.get(reverse("account:download_data"))
+
+        self.assertRedirects(response, reverse("account:signin"))
+
+    def test_download_data_exports_profile_posts_comments_and_photo(self):
+        other_member = Member.objects.create(
+            name="Other User",
+            email="other@example.com",
+            ranking=1,
+        )
+        own_post = MapPost.objects.create(
+            title="My forum",
+            content="My forum content",
+            author=self.user,
+            description="My forum",
+            geoCode={"lat": 38.98, "lng": -76.49},
+            visibility=0,
+        )
+        other_post = MapPost.objects.create(
+            title="Other forum",
+            content="Other forum content",
+            author=other_member,
+            description="Other forum",
+            geoCode={},
+            visibility=1,
+        )
+        PostComment.objects.create(
+            post=other_post,
+            author=self.user,
+            content="My comment",
+        )
+        PostComment.objects.create(
+            post=own_post,
+            author=other_member,
+            content="Another person's comment",
+        )
+        with self.user.pic.open("rb") as photo:
+            expected_photo = photo.read()
+
+        response = self.client.get(reverse("account:download_data"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response["Content-Type"], "application/zip")
+        self.assertIn("no-store", response["Cache-Control"])
+        with ZipFile(BytesIO(response.content)) as archive:
+            profile = json.loads(archive.read("profile.json"))
+            posts = json.loads(archive.read("posts.json"))
+            comments = json.loads(archive.read("comments.json"))
+            consent = json.loads(archive.read("consent.json"))
+
+            self.assertEqual(
+                set(archive.namelist()),
+                {
+                    "profile.json",
+                    "posts.json",
+                    "comments.json",
+                    "consent.json",
+                    profile["photo_file"],
+                },
+            )
+            self.assertEqual(profile["name"], self.user.name)
+            self.assertEqual(len(posts), 1)
+            self.assertEqual(posts[0]["title"], "My forum")
+            self.assertEqual(posts[0]["visibility_label"], "pending")
+            self.assertEqual([comment["content"] for comment in comments], ["My comment"])
+            self.assertIsNone(consent["record"])
+            self.assertEqual(archive.read(profile["photo_file"]), expected_photo)
 
     def test_signin_redirects_signed_in_user_to_account_page(self):
         response = self.client.get(reverse("account:signin"))
@@ -57,7 +251,7 @@ class AccountViewsTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(
             response,
-            'href="' + reverse("account:account_list") + '" style="background-color: #f3c10d; color: #00205c;"',
+            'href="' + reverse("account:account_list") + '" style="background-color: var(--color-focus); color: var(--color-brand);"',
         )
         self.assertContains(response, reverse("account:account_list"))
         self.assertContains(response, "Contributors")
@@ -70,7 +264,7 @@ class AccountViewsTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(
             response,
-            'href="' + reverse("account:account_list") + '" style="background-color: #f3c10d; color: #00205c;"',
+            'href="' + reverse("account:account_list") + '" style="background-color: var(--color-focus); color: var(--color-brand);"',
         )
         self.assertContains(response, reverse("account:account_list"))
         self.assertContains(response, "Contributors")
@@ -103,11 +297,13 @@ class AccountViewsTest(TestCase):
         self.assertContains(response, "Sign Out")
         self.assertNotContains(
             response,
-            'href="' + reverse("account:account_list") + '" style="background-color: #f3c10d; color: #00205c;"',
+            'href="' + reverse("account:account_list") + '" style="background-color: var(--color-focus); color: var(--color-brand);"',
         )
         self.assertNotContains(response, 'position:fixed;width: 15%')
 
     def test_account_search_lists_visible_forum_authors(self):
+        self.user.about = "Community organizer and local gardener."
+        self.user.save()
         MapPost.objects.create(
             title="Visible forum",
             content="A visible forum",
@@ -121,7 +317,44 @@ class AccountViewsTest(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Test User")
+        self.assertContains(response, "Community organizer and local gardener.")
         self.assertContains(response, "1 forum")
+        self.assertContains(
+            response,
+            f'class="account-btn account-btn--primary account-btn--compact" href="{reverse("account:default")}">View more</a>',
+        )
+
+    def test_contributor_directory_includes_members_without_forums_and_paginates_them(self):
+        Member.objects.create(
+            name="New Contributor",
+            email="new-contributor@example.com",
+            ranking=1,
+        )
+        for index in range(20):
+            Member.objects.create(
+                name=f"Directory Member {index:02d}",
+                email=f"directory-member-{index}@example.com",
+                ranking=1,
+            )
+
+        first_page = self.client.get(reverse("account:account_list"))
+
+        self.assertEqual(first_page.status_code, 200)
+        self.assertEqual(first_page.context["page_obj"].paginator.count, 22)
+        self.assertEqual(first_page.context["page_obj"].paginator.num_pages, 2)
+        self.assertContains(first_page, 'aria-label="Contributor pages"')
+        self.assertContains(first_page, "Next")
+
+        second_page = self.client.get(reverse("account:account_list"), {"page": "2"})
+
+        self.assertEqual(second_page.status_code, 200)
+        new_contributor = next(
+            member
+            for member in second_page.context["users"]
+            if member.name == "New Contributor"
+        )
+        self.assertEqual(new_contributor.num_forums, 0)
+        self.assertContains(second_page, "0 forums")
 
     def test_contributor_alphabet_navigator_filters_by_first_letter(self):
         MapPost.objects.create(
@@ -170,11 +403,22 @@ class AccountViewsTest(TestCase):
             [member.name for member in response.context["users"]],
             ["Test User", "Alpha User"],
         )
+        self.assertContains(
+            response,
+            f'class="account-btn account-btn--primary account-btn--compact" href="{alpha_user.get_absolute_url}">View more</a>',
+        )
 
     def test_create_forum_page_uses_existing_template(self):
         response = self.client.get(reverse("account:create_forum"))
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Create a forum")
+        self.assertContains(response, 'data-cf-total-steps="5"')
+        self.assertContains(response, "Step 2 of 5")
+        self.assertContains(response, "Review your forum details")
+        self.assertContains(response, "<legend>Is this forum associated with an organization?</legend>", html=False)
+        self.assertContains(response, "<legend>Visibility</legend>", html=False)
+        self.assertContains(response, 'aria-live="polite" aria-atomic="true"')
+        self.assertContains(response, 'id="cf-location-keyboard-help"')
 
     def test_create_forum_submission_creates_pending_post(self):
         response = self.client.post(reverse("account:create_forum"), {
@@ -182,6 +426,7 @@ class AccountViewsTest(TestCase):
             "firstName": "Test",
             "lastName": "User",
             "location": "123 Main Street",
+            "google_maps_consent": "on",
             "content": "A community forum description",
             "associated": "yes",
             "private_public": "public",
@@ -193,6 +438,51 @@ class AccountViewsTest(TestCase):
         )
         self.assertEqual(post.geoCode, {"lat": 38.98, "lng": -76.49})
 
+    def test_create_forum_location_errors_are_attached_to_the_location_field(self):
+        with override_settings(GOOGLE_API_KEY="test-key"), patch(
+            "account.forms.googlemaps.Client"
+        ) as client:
+            client.return_value.geocode.return_value = []
+            response = self.client.post(reverse("account:create_forum"), {
+                "title": "Community forum",
+                "firstName": "Test",
+                "lastName": "User",
+                "location": "Unrecognized place",
+                "google_maps_consent": "on",
+                "content": "A forum description",
+                "associated": "yes",
+                "private_public": "public",
+            })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("location", response.context["form"].errors)
+        self.assertContains(response, "Step 2 of 5")
+        error_position = response.content.index(
+            b"The address could not be located. Please check the address and try again."
+        )
+        location_step_position = response.content.index(b'id="cf-section-location"')
+        description_step_position = response.content.index(b'id="cf-section-description"')
+        self.assertGreater(error_position, location_step_position)
+        self.assertLess(error_position, description_step_position)
+
+    @override_settings(GOOGLE_API_KEY="test-google-key")
+    @patch("account.forms.googlemaps.Client")
+    def test_create_forum_does_not_geocode_without_address_choice(self, client_factory):
+        response = self.client.post(reverse("account:create_forum"), {
+            "title": "No-choice forum",
+            "firstName": "Test",
+            "lastName": "User",
+            "location": "123 Main Street",
+            "content": "A forum without an address-sharing choice",
+            "associated": "yes",
+            "private_public": "public",
+        })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(MapPost.objects.filter(title="No-choice forum").exists())
+        client_factory.assert_not_called()
+
+    @override_settings(GOOGLE_API_KEY="test-google-key")
     def test_create_forum_submission_geocodes_typed_address(self):
         with patch("account.forms.googlemaps.Client") as client:
             client.return_value.geocode.return_value = [{
@@ -205,6 +495,7 @@ class AccountViewsTest(TestCase):
                 "firstName": "Test",
                 "lastName": "User",
                 "location": "123 Main Street",
+                "google_maps_consent": "on",
                 "content": "A forum with a typed address",
                 "associated": "yes",
                 "private_public": "public",
@@ -223,6 +514,7 @@ class AccountViewsTest(TestCase):
             "firstName": "Test",
             "lastName": "User",
             "location": "123 Main Street",
+            "google_maps_consent": "on",
             "content": "A forum without comments",
             "associated": "yes",
             "private_public": "public",
@@ -813,3 +1105,201 @@ class PasswordResetTest(TestCase):
         with self.assertLogs("account.views", level="ERROR"):
             response = self.request_link()
         self.assertContains(response, "we've sent it a link")
+
+
+# issue #150 (GDPR-08): deleting an account leaves no trace of the member in the database or the file store,
+# while their posts and comments stay as "Former member" and other people's replies survive
+import io
+import os
+import shutil
+import tempfile
+import time as _time
+
+from django.apps import apps
+from django.contrib.sessions.models import Session
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
+from django.db import models as _models
+from PIL import Image
+
+from Janitor.models import UserReport, PostReport
+from mapViewer.models import PostComment
+
+GEO = {"lat": 38.19, "lng": -76.43}
+
+
+def _png():
+    data = io.BytesIO()
+    Image.new("RGB", (4, 4), "navy").save(data, "PNG")
+    return SimpleUploadedFile("me.png", data.getvalue(), content_type="image/png")
+
+
+class AccountDeletionTest(TestCase):
+    def setUp(self):
+        self.media = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.media, ignore_errors=True)
+        media_override = override_settings(MEDIA_ROOT=self.media)
+        media_override.enable()
+        self.addCleanup(media_override.disable)
+
+        self.email = "deleteme@example.com"
+        self.name = "Unique Deletename"
+        self.member = Member.objects.create(name=self.name, email=self.email, about="Deletename's about text")
+        self.member.pic = _png()
+        self.member.save()
+        self.photo_path = self.member.pic.path
+        account = AccountCreation(member=self.member, email=self.email, username="deletename",
+                                  displayname=self.name, status="accepted", email_verified=True)
+        account.set_password("correct-horse-1")
+        account.save()
+        GLogIn.objects.create(googleID="google-sub-deletename", referTo=self.member)
+
+        self.other = Member.objects.create(name="Other Person", email="other@example.com")
+        self.post = MapPost.objects.create(title="Their post", content="c", description="d", geoCode=GEO,
+                                           author=self.member, visibility=1)
+        self.comment = PostComment.objects.create(post=self.post, author=self.member, content="their comment")
+        self.reply = PostComment.objects.create(post=self.post, author=self.other, parent=self.comment,
+                                                content="a reply by someone else")
+        UserReport.objects.create(account=self.member, reason="report about them")
+        PostReport.objects.create(post=self.post, reason="report about the post")
+
+        self.sign_in(self.client, self.member)
+        self.other_device = Client()
+        self.sign_in(self.other_device, self.member)
+
+    def sign_in(self, client, member):
+        session = client.session
+        session["user"] = member.pk
+        session["rank"] = member.ranking
+        session["name"] = member.name
+        session.save()
+
+    def delete(self, client=None, **data):
+        data = {"password": "correct-horse-1", "understand": "yes", **data}
+        with self.captureOnCommitCallbacks(execute=True):
+            return (client or self.client).post(reverse("account:delete_account"), data)
+
+    def assert_no_trace(self, pk):
+        # every text field of every row in every table: nothing mentions the member's email or name
+        for model in apps.get_models():
+            text_fields = [f.name for f in model._meta.get_fields()
+                           if isinstance(f, (_models.CharField, _models.TextField, _models.EmailField))]
+            for row in model.objects.all().values(*text_fields) if text_fields else []:
+                for value in row.values():
+                    self.assertNotIn(self.email, str(value).lower(), f"{model.__name__} still mentions the email")
+                    self.assertNotIn("deletename", str(value).lower(), f"{model.__name__} still mentions the member")
+        self.assertFalse(Member.objects.filter(pk=pk).exists())
+        for session in Session.objects.all():
+            self.assertNotEqual(session.get_decoded().get("user"), pk)
+        # the file store: the photo and the member's folder are gone
+        self.assertFalse(os.path.exists(self.photo_path))
+        self.assertFalse(os.path.exists(os.path.join(self.media, "users", str(pk))))
+
+    def assert_content_kept(self):
+        self.post.refresh_from_db()
+        self.comment.refresh_from_db()
+        self.assertIsNone(self.post.author)
+        self.assertTrue(self.post.author_deleted)
+        self.assertEqual(self.post.author_label, "Former member")
+        self.assertEqual(self.comment.author_label, "Former member")
+        self.assertTrue(PostComment.objects.filter(pk=self.reply.pk, parent=self.comment, author=self.other).exists())
+        self.assertTrue(PostReport.objects.filter(post=self.post).exists())
+
+    def test_end_to_end_delete_with_password(self):
+        pk = self.member.pk
+        page = self.client.get(reverse("account:delete_account"))
+        self.assertContains(page, "can't be undone")
+        self.assertContains(page, "1 map post and 1 comment")
+
+        response = self.delete()
+        self.assertRedirects(response, reverse("account:account_deleted"))
+        self.assert_no_trace(pk)
+        self.assert_content_kept()
+        # signed out here and on the other device
+        self.assertRedirects(self.client.get(reverse("account:manage")), "/account/signin/", fetch_redirect_response=False)
+        self.assertRedirects(self.other_device.get(reverse("account:manage")), "/account/signin/", fetch_redirect_response=False)
+
+    def test_post_and_comment_pages_show_former_member(self):
+        self.delete()
+        page = self.other_device.get(reverse("mapViewer:post_detail", args=[self.post.pk]))
+        self.assertContains(page, "Former member")
+        self.assertContains(page, "a reply by someone else")
+        self.assertNotContains(page, self.name)
+
+    def test_wrong_password_deletes_nothing(self):
+        response = self.delete(password="wrong")
+        self.assertContains(response, "Your password is incorrect.")
+        self.assertTrue(Member.objects.filter(pk=self.member.pk).exists())
+        self.assertTrue(os.path.exists(self.photo_path))
+
+    def test_must_tick_the_box(self):
+        response = self.delete(understand="")
+        self.assertContains(response, "Tick the box")
+        self.assertTrue(Member.objects.filter(pk=self.member.pk).exists())
+
+    def test_signed_out_user_is_sent_to_sign_in(self):
+        anonymous = Client()
+        response = anonymous.post(reverse("account:delete_account"), {"password": "x", "understand": "yes"})
+        self.assertEqual(response.status_code, 302)
+        self.assertIn(reverse("account:signin"), response.url)
+        self.assertTrue(Member.objects.filter(pk=self.member.pk).exists())
+
+    def google_confirm(self, sub="google-sub-deletename"):
+        self.client.cookies["g_csrf_token"] = "tok"
+        with patch("account.views.id_token.verify_oauth2_token", return_value={"sub": sub, "email": self.email}):
+            return self.client.post(reverse("account:delete_account_google"), {"credential": "c", "g_csrf_token": "tok"})
+
+    def test_google_only_member_deletes_after_reconfirming(self):
+        AccountCreation.objects.filter(member=self.member).delete()
+        pk = self.member.pk
+        page = self.client.get(reverse("account:delete_account"))
+        self.assertContains(page, "confirm it's you with Google")
+        self.assertNotContains(page, 'name="password"')
+        self.assertContains(self.delete(), "Confirm with Google before deleting")
+        self.assertTrue(Member.objects.filter(pk=pk).exists())
+
+        self.assertRedirects(self.google_confirm(), reverse("account:delete_account"), fetch_redirect_response=False)
+        self.assertContains(self.client.get(reverse("account:delete_account")), "Confirmed with Google")
+        self.assertRedirects(self.delete(password=""), reverse("account:account_deleted"))
+        self.assert_no_trace(pk)
+
+    def test_a_different_google_account_is_refused(self):
+        response = self.google_confirm(sub="someone-else")
+        self.assertIn("google=other", response.url)
+        self.assertNotIn("delete_google_confirmed_at", self.client.session)
+
+    def test_google_confirmation_expires(self):
+        AccountCreation.objects.filter(member=self.member).delete()
+        self.google_confirm()
+        session = self.client.session
+        session["delete_google_confirmed_at"] = _time.time() - 600
+        session.save()
+        self.assertContains(self.delete(password=""), "Confirm with Google before deleting")
+        self.assertTrue(Member.objects.filter(pk=self.member.pk).exists())
+
+    def test_admin_delete_follows_the_same_rules(self):
+        pk = self.member.pk
+        admin_client = Client()
+        admin_client.force_login(get_user_model().objects.create_superuser(username="mod", password="x"))
+        admin_client.post(reverse("admin:account_member_change", args=[pk]), {
+            "name": self.name, "email": self.email, "ranking": 1, "about": "edited by a moderator",
+        })
+        from django.contrib.admin.models import LogEntry
+        self.assertTrue(LogEntry.objects.filter(object_repr=self.name).exists())
+        with self.captureOnCommitCallbacks(execute=True):
+            response = admin_client.post(reverse("admin:account_member_changelist"), {
+                "action": "delete_selected", "_selected_action": [pk], "post": "yes",
+            })
+        self.assertEqual(response.status_code, 302)
+        self.assert_no_trace(pk)
+        self.assert_content_kept()
+
+    def test_moderator_command(self):
+        pk = self.member.pk
+        with self.captureOnCommitCallbacks(execute=True):
+            call_command("delete_member", self.email.upper(), "--yes", stdout=io.StringIO())
+        self.assert_no_trace(pk)
+        self.assert_content_kept()
+
+    def test_edit_account_links_to_delete(self):
+        self.assertContains(self.client.get(reverse("account:manage")), reverse("account:delete_account"))

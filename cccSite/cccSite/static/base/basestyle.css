@@ -4,10 +4,10 @@
    ===================================================== */
 
 :root {
-    --smcm-navy: #00205C;
-    --smcm-deep-navy: #00163F;
-    --smcm-gold: #F3C10D;
-    --smcm-white: #FFFFFF;
+    --smcm-navy: var(--color-brand);
+    --smcm-deep-navy: var(--color-brand-deep);
+    --smcm-gold: var(--color-focus);
+    --smcm-white: var(--color-surface);
 }
 
 /* Global reset */
@@ -16,7 +16,7 @@
 }
 
 html * {
-    font-family: 'Baskerville', Georgia, serif !important;
+    font-family: var(--font-family-serif) !important;
 }
 
 html,
@@ -144,8 +144,8 @@ nav a:hover,
     padding: 8px;
     background-color: var(--smcm-white);
     border: 2px solid var(--smcm-navy);
-    border-radius: 8px;
-    box-shadow: 0 6px 15px rgba(0, 32, 92, 0.15);
+    border-radius: var(--radius-md);
+    box-shadow: 0 6px 15px var(--color-shadow);
 }
 
 .nav-account-dropdown .nav-link {
@@ -233,14 +233,14 @@ footer img {
 }
 
 /* Create a Post and Contact buttons */
-#add-marker-button {
+var(--color-text-muted)-marker-button {
     display: block;
     width: 40%;
     margin: 35px auto 20px;
     padding: 10px 20px;
 }
 
-#add-marker-button:hover,
+var(--color-text-muted)-marker-button:hover,
 #show-contact-form-button:hover {
     background-color: var(--smcm-navy);
     color: var(--smcm-gold);
@@ -290,7 +290,7 @@ footer img {
 #about-tab h1,
 #contact-tab h1,
 #map-tab h1,
-#add-marker-form h1,
+var(--color-text-muted)-marker-form h1,
 #signin-tab h1,
 #help-tab h1 {
     width: 60%;
@@ -308,7 +308,7 @@ footer img {
 #about-tab,
 #contact-tab,
 #map-tab,
-#add-marker-form,
+var(--color-text-muted)-marker-form,
 #signin-tab,
 #help-tab {
     text-align: center;
@@ -318,14 +318,14 @@ footer img {
    ADD MARKER FORM
    ===================================================== */
 
-#add-marker-form {
+var(--color-text-muted)-marker-form {
     max-width: 600px;
     margin: 0 auto;
     padding: 20px;
     border: 2px solid var(--smcm-navy);
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     background-color: var(--smcm-white);
-    box-shadow: 0 5px 15px rgba(0, 32, 92, 0.10);
+    box-shadow: 0 5px 15px var(--color-shadow);
 }
 
 /* =====================================================
@@ -379,7 +379,7 @@ footer img {
         margin-left: 0 !important;
     }
 
-    #add-marker-button,
+    var(--color-text-muted)-marker-button,
     #search-button,
     #search-text {
         width: 90%;
@@ -389,7 +389,7 @@ footer img {
     #about-tab h1,
     #contact-tab h1,
     #map-tab h1,
-    #add-marker-form h1,
+    var(--color-text-muted)-marker-form h1,
     #signin-tab h1,
     #help-tab h1 {
         width: 90%;
