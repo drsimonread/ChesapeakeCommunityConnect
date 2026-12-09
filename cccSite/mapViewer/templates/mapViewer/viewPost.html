@@ -1,35 +1,50 @@
+
 {% extends "base/base.html" %}
 {% load static %}
 
 {% block head %}
-<link rel="stylesheet" type="text/css" href="{% static 'mapViewer/viewforum.css' %}">
+<link rel="stylesheet" type="text/css" href="{% static 'mapViewer/viewforum.css' %}?v=20261209a">
 <title>Chesapeake Community Connect - Map</title>
 {% endblock head %}
 
 {% block content %}
 
-
-<br>
+<div class="post-detail-layout">
+<main class="post-detail-main">
 <div id="content" class="body">
-    <h1>{{post.title}}</h1>
+    <h1>{{ post.title }}</h1>
     <br>
-    By {% if post.author %}{{ post.author }}{% else %}Guest contributor{% endif %}
+    By {{ post.author_label }}
     <br>
-    {{post.content}}
+    {{ post.content }}
     <br>
     Tags:
     <br>
-    {%for item in post.tags.all %}
-    {{item.name}}
-    <br>
-    {%endfor%}
+    {% for item in post.tags.all %}
+        {{ item.name }}
+        <br>
+    {% endfor %}
 
     <div class="post-actions">
-        {% if request.session.user %}
+
+        {% if can_manage_post %}
+        <a class="post-action-button"
+           href="{% url 'mapViewer:edit_post' post.pk %}">
+            Edit Post
+        </a>
+
+        <a class="post-action-button"
+           href="{% url 'mapViewer:delete_post' post.pk %}">
+            Delete Post
+        </a>
+        {% endif %}
+
+        {% if request.session.user and can_comment %}
         <details class="comment-composer">
             <summary id="comment-button" class="post-action-button">Comment</summary>
             <form class="comment-form" action="{{ request.path }}#comments" method="post">
                 {% csrf_token %}
+                {% include "privacy_notice_links.html" %}
                 <input type="hidden" name="action" value="comment">
                 {{ comment_form.as_p }}
                 <button type="submit" class="post-action-button">Post comment</button>
@@ -37,25 +52,30 @@
         </details>
         {% endif %}
 
-        {%if hasReported %}
+        {% if hasReported %}
         <p class="report-success" role="status">Your report has been received.</p>
-        {%else%}
+        {% else %}
         <details class="report-panel">
             <summary id="report-button">Report this post</summary>
-            <form action="{{request.build_absolute_uri}}" method="post">
+            <form action="{{ request.build_absolute_uri }}" method="post">
                 {% csrf_token %}
+                {% include "privacy_notice_links.html" %}
                 <input type="hidden" name="action" value="report">
-                {{form.as_p}}
+                {{ form.as_p }}
                 <input type="submit" value="Send Report" id="input-submit">
             </form>
         </details>
-        {%endif%}
-    </div>
+        {% endif %}
 
+    </div>
 </div>
 
 <section id="comments" class="comments-section" aria-labelledby="comments-title">
     <h2 id="comments-title">Comments ({{ comment_count }})</h2>
+
+    {% if not can_comment %}
+    <p class="comments-disabled">Comments are disabled for this post.</p>
+    {% endif %}
 
     {% if not request.session.user %}
     <p class="comments-signin">
@@ -72,5 +92,31 @@
         {% endfor %}
     </div>
 </section>
+
+</main>
+
+<aside class="nearby-posts" aria-labelledby="nearby-posts-title">
+    <h2 id="nearby-posts-title">Nearby posts</h2>
+    <p>Visible posts within 20 miles, closest first.</p>
+
+    {% if nearby_posts %}
+    <ul class="nearby-posts__list">
+        {% for nearby_post in nearby_posts %}
+        <li class="nearby-posts__item">
+            <div class="nearby-posts__details">
+                <a href="{{ nearby_post.get_absolute_url }}">{{ nearby_post.title }}</a>
+                <span class="nearby-posts__author">
+                    By {% if nearby_post.author %}{{ nearby_post.author.name }}{% else %}Guest contributor{% endif %}
+                </span>
+            </div>
+            <span class="nearby-posts__distance">{{ nearby_post.distance_miles|floatformat:1 }} mi</span>
+        </li>
+        {% endfor %}
+    </ul>
+    {% else %}
+    <p>No nearby posts found.</p>
+    {% endif %}
+</aside>
+</div>
 
 {% endblock content %}

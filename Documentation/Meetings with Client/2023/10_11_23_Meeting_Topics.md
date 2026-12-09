@@ -1,4 +1,5 @@
-Hello Parisa,  
+10/11/23 Meeting Topics
+  
 We have a few questions about the project as we are moving forward. If you'd be available to do so, we would like to meet next Wednesday. Per your request, I'm going to attach the questions we have in mind, which will be expanded upon when we meet. 
 
 1\)  The current purpose of the website is to highlight positive work being done in relation to environmental/sustainability projects with innovation and information sharing. Considering this, is a comment/discussion-based feature necessary to implement if it isn't contributing to the purpose of the website? This would include taking an approach to "feature" or "highlight" individual researchers and organizations in a database approach rather than initiating conversation alongside the posts with the chance of most not contributing to the goal. 

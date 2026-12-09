@@ -1,9 +1,14 @@
+from io import BytesIO
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
 from google.oauth2 import id_token
 from google.auth.transport import requests
 from django.shortcuts import render, redirect, get_object_or_404
 from django.urls import reverse
-from django.http import HttpResponse
+from django.http import Http404, HttpResponse, HttpResponseBadRequest
 from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
 from .models import *
 from .forms import CreateAccountForm, SearchAccountForm, CreateForumForm
 from django.db.models import Count
@@ -20,11 +25,16 @@ from django.utils.encoding import force_bytes, force_str
 from django.core.paginator import Paginator
 import logging
 import json
+import smtplib
+import time
+from django.db import IntegrityError, transaction
 from django.http import JsonResponse
 from django.contrib.auth import login
 from django.contrib.auth.models import User
 from PIL import Image
 from .models import Member, GLogIn, AccountCreation
+from .services import approve_signup, delete_member
+from Janitor.models import UserReport
 
 logger = logging.getLogger(__name__)
 
@@ -32,55 +42,127 @@ logger = logging.getLogger(__name__)
 GOOGLE_CLIENT_ID = getattr(settings, "GOOGLE_CLIENT_ID", "")
 
 def google_signin(request):
-    if request.method == "POST":
-        token = request.POST.get("credential", "")
+    if request.method != "POST":
+        return JsonResponse({"success": False}, status=405)
 
+    token = request.POST.get("credential", "")
+    try:
+        claims = id_token.verify_oauth2_token(
+            token,
+            requests.Request(),
+            GOOGLE_CLIENT_ID,
+        )
+    except ValueError:
+        return JsonResponse(
+            {"success": False, "message": "Google sign-in could not be verified."},
+            status=400,
+        )
+
+    google_id = claims.get("sub")
+    email_claim = claims.get("email")
+    email = email_claim.strip().lower() if isinstance(email_claim, str) else ""
+    if not google_id or not email or claims.get("email_verified") is not True:
+        return JsonResponse(
+            {"success": False, "message": "Google must confirm this email address."},
+            status=400,
+        )
+
+    session_member_id = request.session.get("user") if request.session.get("rank", 0) > 0 else None
+    session_member = Member.objects.filter(pk=session_member_id).first()
+    google_login = GLogIn.objects.filter(googleID=google_id).select_related("referTo").first()
+
+    if session_member_id and session_member is None:
+        return JsonResponse(
+            {"success": False, "message": "Sign in again before linking Google."},
+            status=401,
+        )
+
+    if google_login is not None:
+        if session_member and google_login.referTo_id != session_member.pk:
+            return JsonResponse(
+                {"success": False, "message": "This Google account is linked to another member."},
+                status=409,
+            )
+        member = google_login.referTo
+    elif session_member is not None:
+        authenticated_at = request.session.get("password_authenticated_at")
         try:
-            # 1. Verify the Google token
-            idinfo = id_token.verify_oauth2_token(
-                token,
-                requests.Request(),
-                GOOGLE_CLIENT_ID
+            recent_password_signin = 0 <= time.time() - float(authenticated_at) <= 300
+        except (TypeError, ValueError):
+            recent_password_signin = False
+
+        if (
+            not recent_password_signin
+            or session_member.email.casefold() != email.casefold()
+            or not AccountCreation.objects.filter(
+                member=session_member,
+                status="accepted",
+                email_verified=True,
+            ).exists()
+        ):
+            return JsonResponse(
+                {
+                    "success": False,
+                    "message": "Sign in with your password before linking this Google account.",
+                },
+                status=403,
             )
 
-            google_id = idinfo["sub"]  # Google's unique user ID
-            email = idinfo.get("email", "")
-            first_name = idinfo.get("given_name", "")
-            last_name = idinfo.get("family_name", "")
-
-            # 2. Check if this Google ID already exists
-            try:
-                glog = GLogIn.objects.get(googleID=google_id)
-                member = glog.referTo
-            except GLogIn.DoesNotExist:
-                member = Member.objects.filter(email__iexact=email).first()
-                if member is None:
-                    name = " ".join(part for part in (first_name, last_name) if part).strip()
-                    member = Member.objects.create(
-                        name=name or email,
-                        email=email,
-                        ranking=1,
-                    )
-                GLogIn.objects.create(
-                    googleID=google_id,
-                    referTo=member
+        try:
+            GLogIn.objects.create(googleID=google_id, referTo=session_member)
+        except IntegrityError:
+            google_login = GLogIn.objects.filter(
+                googleID=google_id
+            ).select_related("referTo").first()
+            if google_login is None or google_login.referTo_id != session_member.pk:
+                return JsonResponse(
+                    {"success": False, "message": "This Google account is already linked."},
+                    status=409,
                 )
+        member = session_member
+    else:
+        if Member.objects.filter(email__iexact=email).exists():
+            return JsonResponse(
+                {
+                    "success": False,
+                    "message": "Sign in with your password before linking Google to an existing account.",
+                },
+                status=409,
+            )
 
-            # Set the custom session keys used throughout the site.
-            request.session["rank"] = member.ranking
-            request.session["user"] = member.pk
-            request.session["name"] = member.name
+        name = " ".join(
+            part for part in (claims.get("given_name", ""), claims.get("family_name", ""))
+            if part
+        ).strip()
+        try:
+            with transaction.atomic():
+                member = Member.objects.create(
+                    name=name or email,
+                    email=email,
+                    ranking=1,
+                )
+                GLogIn.objects.create(googleID=google_id, referTo=member)
+        except IntegrityError:
+            google_login = GLogIn.objects.filter(
+                googleID=google_id
+            ).select_related("referTo").first()
+            if google_login is None:
+                return JsonResponse(
+                    {
+                        "success": False,
+                        "message": "An account with this email already exists. Sign in with your password.",
+                    },
+                    status=409,
+                )
+            member = google_login.referTo
 
-            return JsonResponse({"success": True})
-
-        except ValueError:
-            return JsonResponse({"success": False, "message": "Invalid token"}, status=400)
-        except Exception:
-            logger.exception("Google sign-in token verification failed")
-            return JsonResponse({"success": False, "message": "Could not verify Google token"}, status=400)
-
-    return JsonResponse({"success": False}, status=405)
-from mapViewer.models import MapPost
+    request.session["rank"] = member.ranking
+    request.session["user"] = member.pk
+    request.session["name"] = member.name
+    if session_member is None:
+        request.session.pop("password_authenticated_at", None)
+    return JsonResponse({"success": True})
+from mapViewer.models import MapPost, PostComment
 from .forms import CreateForumForm, SearchAccountForm
 from urllib.parse import urlencode
 from string import ascii_uppercase
@@ -122,19 +204,25 @@ def signin_form(request):
         account = AccountCreation.objects.filter(
             username__iexact=username,
             status="accepted",
+            email_verified=True,
         ).first()
 
-        if account is not None and account.password == password:
-            member = Member.objects.filter(email__iexact=account.email).first()
+        if account is None:
+            # Spend comparable time checking credentials for unknown users.
+            AccountCreation().set_password(password)
+        elif account.check_password(password):
+            if account.member_id is None:
+                approve_signup(account, from_status="accepted")
+            member = account.member
             if member is None:
-                member = Member.objects.create(
-                    name=account.displayname,
-                    email=account.email,
-                    ranking=1,
-                )
+                return render(request, "account/signin_form.html", {
+                    "error": "This account is not ready to sign in. Contact an administrator for help.",
+                    "next_url": next_url,
+                })
             request.session["rank"] = member.ranking
             request.session["user"] = member.pk
             request.session["name"] = member.name
+            request.session["password_authenticated_at"] = time.time()
             return redirect(next_url)
 
         return render(request, "account/signin_form.html", {
@@ -149,7 +237,7 @@ def signin_form(request):
 
 def signup(request):
     if request.method == "POST":
-        email = request.POST.get("email", "").strip()
+        email = request.POST.get("email", "").strip().lower()
         username = request.POST.get("username", "").strip()
         displayname = request.POST.get("displayname", "").strip()
         password = request.POST.get("password", "")
@@ -161,28 +249,114 @@ def signup(request):
             error = "The passwords do not match."
         elif len(password) < 8:
             error = "Your password must be at least 8 characters long."
-        elif len(password) > AccountCreation._meta.get_field("password").max_length:
+        elif len(password) > AccountCreation.MAX_PASSWORD_LENGTH:
             error = "Your password is too long."
-        elif AccountCreation.objects.filter(email__iexact=email).exists():
-            error = "An account with that email already exists."
-        elif AccountCreation.objects.filter(username__iexact=username).exists():
-            error = "That username is already in use."
         else:
-            AccountCreation.objects.create(
-                email=email,
-                username=username,
-                displayname=displayname,
-                password=password,
-                confirmpassword=confirm,
-                status="pending",
-            )
-            return render(request, "account/signup.html", {
-                "error": "Your account request was submitted for review.",
-            })
+            existing_email_account = AccountCreation.objects.filter(
+                email__iexact=email
+            ).first()
+            if existing_email_account is not None:
+                can_resend = (
+                    existing_email_account.status in {"pending", "accepted"}
+                    and not existing_email_account.email_verified
+                    and existing_email_account.member_id is None
+                    and existing_email_account.username.casefold() == username.casefold()
+                    and existing_email_account.check_password(password)
+                )
+                if can_resend and _send_verification_email(request, existing_email_account):
+                    return render(request, "account/signup.html", {
+                        "message": "Check your email for a new confirmation link.",
+                    })
+                error = (
+                    "We could not send a confirmation email. Please try again later."
+                    if can_resend
+                    else "An account with that email already exists."
+                )
+            elif AccountCreation.objects.filter(username__iexact=username).exists():
+                error = "That username is already in use."
+            elif Member.objects.filter(email__iexact=email).exists():
+                error = "An account with that email already exists."
+            else:
+                account = AccountCreation(
+                    email=email,
+                    username=username,
+                    displayname=displayname,
+                    status="pending",
+                )
+                account.set_password(password)
+                try:
+                    account.save()
+                except IntegrityError:
+                    return render(request, "account/signup.html", {
+                        "error": "That username or email is already in use.",
+                    })
+                if _send_verification_email(request, account):
+                    return render(request, "account/signup.html", {
+                        "message": "Check your email to confirm the address before your account request can be reviewed.",
+                    })
+                account.delete()
+                error = "We could not send a confirmation email. Please try again later."
 
         return render(request, "account/signup.html", {"error": error})
 
     return render(request, "account/signup.html")
+
+
+def _send_verification_email(request, account):
+    token = signing.dumps(
+        {"account_id": account.pk, "email": account.email},
+        salt="account.email_verification",
+    )
+    confirmation_url = request.build_absolute_uri(
+        reverse("account:verify_email", kwargs={"token": token})
+    )
+    try:
+        sent = send_mail(
+            "Confirm your Chesapeake Community Connect email",
+            f"Confirm your email address by opening this link:\n\n{confirmation_url}\n\n"
+            "This link expires in 24 hours.",
+            getattr(settings, "DEFAULT_FROM_EMAIL", "webmaster@localhost"),
+            [account.email],
+            fail_silently=False,
+        )
+    except (OSError, smtplib.SMTPException):
+        logger.exception("Account email-verification message could not be sent")
+        return False
+    return sent == 1
+
+
+def verify_email(request, token):
+    try:
+        payload = signing.loads(
+            token,
+            salt="account.email_verification",
+            max_age=24 * 60 * 60,
+        )
+    except (signing.BadSignature, signing.SignatureExpired):
+        return render(request, "account/signup.html", {
+            "error": "This confirmation link is invalid or has expired. Submit your sign-up again for a new link.",
+        })
+
+    account = AccountCreation.objects.filter(
+        pk=payload.get("account_id"),
+        email=payload.get("email"),
+        status__in=("pending", "accepted"),
+    ).first()
+    if account is None:
+        return render(request, "account/signup.html", {
+            "error": "This confirmation link is invalid or has expired.",
+        })
+    if not account.email_verified:
+        account.email_verified = True
+        update_fields = ["email_verified"]
+        if account.status == "accepted" and account.member_id is None:
+            account.status = "pending"
+            update_fields.append("status")
+        account.save(update_fields=update_fields)
+
+    return render(request, "account/signup.html", {
+        "message": "Your email is confirmed. Your account request can now be reviewed by a moderator.",
+    })
 
 # if a user tries to sign out by URL, redirects to account. if there is a POST request to this url, flushes the session and sends them to confirmation
 def signout(request):
@@ -225,27 +399,63 @@ def authG(request):
         payload = json.loads(result.content)
         if payload.get("success"):
             return redirect(safe_next_url(request, request.POST.get("state")))
+        auth_error = payload.get("message", "Google sign-in could not be verified.")
+    else:
+        auth_error = "Google sign-in could not be verified."
     return render(request, "account/signedout.html", {
-        "auth_error": "Google sign-in could not be verified.",
+        "auth_error": auth_error,
         "google_client_id": GOOGLE_CLIENT_ID,
     })
 
  
- # default account page. send to sign in if not signed in, otherwise displays user info
+def _visible_forums_context(request, member):
+    forum_query = request.GET.get("q", "").strip()
+    location_query = request.GET.get("location", "").strip()
+    sort = request.GET.get("sort", "newest")
+    sort_fields = {
+        "newest": ("-created", "title"),
+        "oldest": ("created", "title"),
+        "az": ("title", "-created"),
+        "za": ("-title", "-created"),
+    }
+    if sort not in sort_fields:
+        sort = "newest"
+
+    visible_posts = MapPost.objects.filter(author=member, visibility=1)
+    if forum_query:
+        visible_posts = visible_posts.filter(
+            Q(title__icontains=forum_query)
+            | Q(description__icontains=forum_query)
+            | Q(content__icontains=forum_query)
+        )
+    if location_query:
+        visible_posts = visible_posts.filter(
+            geoCode__formatted_address__icontains=location_query
+        )
+    visible_posts = visible_posts.order_by(*sort_fields[sort])
+    return {
+        "visible_posts": visible_posts,
+        "forum_query": forum_query,
+        "location_query": location_query,
+        "sort_value": sort,
+        "has_forum_filters": bool(
+            forum_query or location_query or sort != "newest"
+        ),
+    }
+
+
+# default account page. send to sign in if not signed in, otherwise displays user info
 def default(request):
     if request.session.get('rank',0)==0:
         return redirect(reverse("account:signin"))
     else:
         userInz=Member.objects.get(pk=request.session['user']) #get user from session
-        visible_posts = MapPost.objects.filter(
-            author=userInz, visibility=1
-        ).order_by("-created")
         return render(request, 'account/myaccount.html', {
             'name': userInz.name,
             'email' : userInz.email,
             'image' : userInz.pic,
             'about' : userInz.about,
-            'visible_posts': visible_posts,
+            **_visible_forums_context(request, userInz),
         })
     
 def account_all(request):
@@ -262,7 +472,7 @@ def account_all(request):
             "mappost",
             filter=Q(mappost__visibility=1),
         ),
-    ).filter(num_forums__gt=0)
+    )
     if query:
         members = members.filter(name__icontains=query)
     if letter:
@@ -286,6 +496,11 @@ def account_all(request):
 
     return render(request, "account/account_list.html", {
         "is_signed_in": request.session.get("rank", 0) > 0,
+        "current_user_id": (
+            request.session.get("user")
+            if request.session.get("rank", 0) > 0
+            else None
+        ),
         "search": search,
         "search_query": query,
         "selected_letter": letter,
@@ -312,22 +527,40 @@ def account_view(request, want):
     view_inz = get_object_or_404(Member, pk=want)
     return render(request, "account/profile.html", {
         "profile": view_inz,
-        "visible_posts": MapPost.objects.filter(
-            author=view_inz, visibility=1
-        ).order_by("-created"),
+        **_visible_forums_context(request, view_inz),
     })
+
+
+@require_POST
+def report_user(request):
+    try:
+        reported_user_id = int(request.POST.get("reported_user_id", ""))
+    except (TypeError, ValueError):
+        raise Http404("Reported member not found.")
+
+    profile = get_object_or_404(Member, pk=reported_user_id)
+    reason = request.POST.get("reason", "").strip()
+    if not reason:
+        return HttpResponseBadRequest("A report reason is required.")
+
+    UserReport.objects.create(account=profile, reason=reason)
+    return redirect(profile.get_absolute_url)
     
 
 # the username/password account that belongs to a signed-in member, or None if they only sign in with Google.
 # members and their password accounts are linked by email, the same way signin_form links them
 def password_account_for(member):
-    return AccountCreation.objects.filter(email__iexact=member.email, status="accepted").first()
+    return AccountCreation.objects.filter(
+        member=member,
+        status="accepted",
+        email_verified=True,
+    ).first()
 
 # checks the change password form and returns an error message, or None if the new password can be saved
 def password_change_error(account, current, new, confirm):
     if not (current and new and confirm):
         return "Fill in all three password fields."
-    if account.password != current:
+    if not account.check_password(current):
         return "Your current password is incorrect."
     if new != confirm:
         return "The new passwords do not match."
@@ -335,7 +568,7 @@ def password_change_error(account, current, new, confirm):
         return "Your new password must be different from your current password."
     if len(new) < 8:
         return "Your new password must be at least 8 characters long."
-    max_length = AccountCreation._meta.get_field("password").max_length
+    max_length = AccountCreation.MAX_PASSWORD_LENGTH
     if len(new) > max_length:
         return f"Your new password must be at most {max_length} characters long."
     return None
@@ -358,9 +591,8 @@ def manage(request):
                     request.POST.get("confirm_password", ""),
                 )
                 if password_error is None:
-                    account.password = request.POST["new_password"]
-                    account.confirmpassword = request.POST["new_password"]
-                    account.save(update_fields=["password", "confirmpassword"])
+                    account.set_password(request.POST["new_password"])
+                    account.save(update_fields=["password"])
                     return redirect(reverse("account:manage") + "?password=changed")
             form = ManageForm(instance=userInz)
             return render(request, "account/manage.html", {
@@ -379,12 +611,103 @@ def manage(request):
     else:
         userInz=Member.objects.get(pk=request.session['user'])
         form = ManageForm(instance=userInz)
+    password_authenticated_at = request.session.get("password_authenticated_at")
+    try:
+        recent_password_signin = 0 <= time.time() - float(password_authenticated_at) <= 300
+    except (TypeError, ValueError):
+        recent_password_signin = False
     return render(request, "account/manage.html", {
         "form": form,
         "current_profile_image": userInz.pic,
         "has_password": password_account_for(userInz) is not None,
+        "has_google_login": GLogIn.objects.filter(referTo=userInz).exists(),
+        "can_link_google": (
+            password_account_for(userInz) is not None
+            and recent_password_signin
+            and not GLogIn.objects.filter(referTo=userInz).exists()
+        ),
+        "google_client_id": GOOGLE_CLIENT_ID,
+        "google_auth_url": request.build_absolute_uri(reverse("account:authG")),
+        "google_link_return": request.build_absolute_uri(reverse("account:manage") + "?google=linked"),
+        "google_linked": request.GET.get("google") == "linked",
         "password_changed": request.GET.get("password") == "changed",
     })
+
+
+def download_data(request):
+    member_id = request.session.get("user")
+    if request.session.get("rank", 0) <= 0 or not member_id:
+        return redirect(reverse("account:signin"))
+
+    member = get_object_or_404(Member, pk=member_id)
+    posts = list(
+        MapPost.objects.filter(author=member)
+        .prefetch_related("tags")
+        .order_by("pk")
+    )
+    comments = PostComment.objects.filter(author=member).select_related("post").order_by("pk")
+    photo_filename = None
+    photo_bytes = None
+    if member.pic and member.pic.name:
+        photo_filename = f"profile_photo{Path(member.pic.name).suffix}"
+        with member.pic.open("rb") as photo:
+            photo_bytes = photo.read()
+
+    export = BytesIO()
+    with ZipFile(export, "w", compression=ZIP_DEFLATED) as archive:
+        def write_json(filename, data):
+            archive.writestr(
+                filename,
+                json.dumps(data, ensure_ascii=False, indent=2),
+            )
+
+        write_json("profile.json", {
+            "id": member.pk,
+            "name": member.name,
+            "email": member.email,
+            "about": member.about,
+            "ranking": member.ranking,
+            "created": member.created.isoformat(),
+            "photo_file": photo_filename,
+        })
+        write_json("posts.json", [
+            {
+                "id": post.pk,
+                "title": post.title,
+                "content": post.content,
+                "description": post.description,
+                "geoCode": post.geoCode,
+                "created": post.created.isoformat(),
+                "visibility": post.visibility,
+                "visibility_label": post.get_visibility_display(),
+                "comments_enabled": post.comments_enabled,
+                "tags": list(post.tags.order_by("name").values_list("name", flat=True)),
+            }
+            for post in posts
+        ])
+        write_json("comments.json", [
+            {
+                "id": comment.pk,
+                "post_id": comment.post_id,
+                "post_title": comment.post.title,
+                "parent_id": comment.parent_id,
+                "content": comment.content,
+                "created": comment.created.isoformat(),
+            }
+            for comment in comments
+        ])
+        write_json("consent.json", {
+            "record": None,
+            "note": "The application does not currently store a consent record.",
+        })
+        if photo_bytes is not None:
+            archive.writestr(photo_filename, photo_bytes)
+
+    response = HttpResponse(export.getvalue(), content_type="application/zip")
+    response["Content-Disposition"] = f'attachment; filename="ccc-data-export-{member.pk}.zip"'
+    response["Cache-Control"] = "private, no-store"
+    return response
+
 
 # a lot of this code is from google btw. this view verifies google one touch log in credentials
 #view for creating forums
@@ -408,13 +731,17 @@ def make_forum(request):
                 description=description,
                 geoCode=geo_code,
                 visibility=visibility,
+                comments_enabled=not content_form.cleaned_data["disable_comments"],
             )
             if content_form.cleaned_data.get("tags"):
                 forum.tags.set(content_form.cleaned_data["tags"])
             return redirect(reverse("account:my_forums") + "?success=1")
     else:
         content_form = CreateForumForm()
-    return render(request, "account/create_forum.html", {"form": content_form})
+    return render(request, "account/create_forum.html", {
+        "form": content_form,
+        "GOOGLE_API_KEY": settings.GOOGLE_API_KEY,
+    })
 
 def create_forum(request):
     return make_forum(request)
@@ -494,12 +821,11 @@ def reset_password(request, uidb64, token):
             error = "The passwords do not match."
         elif len(new_password) < 8:
             error = "Your password must be at least 8 characters long."
-        elif len(new_password) > AccountCreation._meta.get_field("password").max_length:
+        elif len(new_password) > AccountCreation.MAX_PASSWORD_LENGTH:
             error = "Your password is too long."
         else:
-            account.password = new_password
-            account.confirmpassword = new_password
-            account.save(update_fields=["password", "confirmpassword"])
+            account.set_password(new_password)
+            account.save(update_fields=["password"])
             used_tokens.append(token)
             request.session["used_password_reset_tokens"] = used_tokens
             return redirect(reverse("account:signin_form") + "?reset=done")
@@ -512,3 +838,98 @@ def reset_password(request, uidb64, token):
     return render(request, "account/reset_password.html", {
         "username": account.username,
     })
+
+
+# ---- delete my account (issue #150, GDPR-08) ----
+# the member re-enters their password, or re-confirms with Google, reads what will happen, ticks a box and
+# confirms. delete_member (services.py) does the deleting. their posts and comments stay as "Former member".
+
+DELETE_GOOGLE_CONFIRM_SECONDS = 300  # a Google re-confirmation is good for five minutes
+
+# messages for the ?google= codes the Google re-confirm step redirects back with
+DELETE_GOOGLE_ERRORS = {
+    "failed": "Google could not confirm it's you. Please try again.",
+    "other": "That Google account isn't the one linked to your account.",
+}
+
+
+def _signed_in_member(request):
+    if request.session.get("rank", 0) == 0:
+        return None
+    return Member.objects.filter(pk=request.session.get("user")).first()
+
+
+def _confirmed_with_google_recently(request):
+    try:
+        return 0 <= time.time() - float(request.session.get("delete_google_confirmed_at")) <= DELETE_GOOGLE_CONFIRM_SECONDS
+    except (TypeError, ValueError):
+        return False
+
+
+def delete_account(request):
+    member = _signed_in_member(request)
+    if member is None:
+        return redirect(reverse("account:signin") + "?next=" + reverse("account:delete_account"))
+
+    password_account = password_account_for(member)
+    has_google = GLogIn.objects.filter(referTo=member).exists()
+    google_confirmed = has_google and _confirmed_with_google_recently(request)
+    error = DELETE_GOOGLE_ERRORS.get(request.GET.get("google"))
+
+    if request.method == "POST":
+        error = None
+        if request.POST.get("understand") != "yes":
+            error = "Tick the box to confirm you understand that this can't be undone."
+        elif google_confirmed:
+            pass
+        elif password_account is not None:
+            if not password_account.check_password(request.POST.get("password", "")):
+                error = "Your password is incorrect."
+        else:
+            error = "Confirm with Google before deleting your account."
+
+        if error is None:
+            delete_member(member)
+            request.session.flush()
+            return redirect("account:account_deleted")
+
+    from mapViewer.models import MapPost, PostComment
+    return render(request, "account/delete_account.html", {
+        "member": member,
+        "has_password": password_account is not None,
+        "has_google": has_google,
+        "google_confirmed": google_confirmed,
+        "post_count": MapPost.objects.filter(author=member).count(),
+        "comment_count": PostComment.objects.filter(author=member).count(),
+        "google_client_id": GOOGLE_CLIENT_ID,
+        "google_confirm_url": request.build_absolute_uri(reverse("account:delete_account_google")),
+        "error": error,
+    })
+
+
+# Google posts its sign-in result here (like authG). if it is the Google account linked to the signed-in
+# member, the delete page lets them delete for the next five minutes without a password
+@csrf_exempt
+def delete_account_google(request):
+    delete_page = reverse("account:delete_account")
+    member = _signed_in_member(request)
+    if request.method != "POST" or member is None:
+        return redirect(delete_page)
+
+    csrf_token = request.POST.get("g_csrf_token")
+    if not csrf_token or csrf_token != request.COOKIES.get("g_csrf_token"):
+        return redirect(delete_page + "?google=failed")
+    try:
+        claims = id_token.verify_oauth2_token(request.POST.get("credential", ""), requests.Request(), GOOGLE_CLIENT_ID)
+    except ValueError:
+        return redirect(delete_page + "?google=failed")
+
+    if not GLogIn.objects.filter(referTo=member, googleID=claims.get("sub") or "").exists():
+        return redirect(delete_page + "?google=other")
+
+    request.session["delete_google_confirmed_at"] = time.time()
+    return redirect(delete_page)
+
+
+def account_deleted(request):
+    return render(request, "account/account_deleted.html")

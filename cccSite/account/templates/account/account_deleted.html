@@ -1,0 +1,20 @@
+{% extends "account/accountBase.html" %}
+{% block accHead %}
+{% load static %}
+<title>Chesapeake Community Connect - Account Deleted</title>
+<link rel="stylesheet" type="text/css" href="{% static 'base/signinStyling.css' %}?v=2">
+{% endblock accHead %}
+
+{% block accountFunc %}
+<!--shown after a member deletes their account (issue #150)-->
+<section class="account-form-page">
+    <h1 class="account-form-heading">Account Deleted</h1>
+    <p role="status">
+        Your account and personal details have been deleted, and you have been signed out on every device.
+        Thank you for contributing to Chesapeake Community Connect.
+    </p>
+    <div class="form-actions">
+        <a class="form-button" href="{% url 'mapViewer:default' %}">Go to the map</a>
+    </div>
+</section>
+{% endblock accountFunc %}

@@ -4,7 +4,7 @@
   - Could there be a playformt o serve both purposes, or should we focus on the local project?  
   - Columbia team considering a platform themselves, she can share it with us for us to think about it
 
-Overall: Kylie & Shameer
+Overall: Project Team
 
 1. Name of the Website? (Name of the project)   
 - Not sure yet  
@@ -21,7 +21,7 @@ Overall: Kylie & Shameer
 5. In terms of production, are there any preferences for the web development platform or content management system? For instance, should we consider using platforms like Wix or WordPress?   
 - 
 
-Map: Malik & Sam
+Map: Map Team
 
 1. Markers. In the legend of the example website, there are map markers that tell whether something involves nuclear waste, tourism, etc. What kind of markers would the customer like to mark the map with?   
 - The website shall feature a basic marker and coded in different colors to differentiation   
@@ -32,7 +32,7 @@ Map: Malik & Sam
 4. What is the scope of the map? (Include all of maryland, the us, just local …)   
 - The website shall keep this regional scope to largely cover the chesapeake area
 
-Features: John & Matthew & Jordan
+Features: Feature Team
 
 1. What would a resource hub look like and what might be included?   
 - The website shall be a open source platform where information can be uploaded for research, as well as a platform where users may search for local community initiatives  to join.  
@@ -49,7 +49,7 @@ Features: John & Matthew & Jordan
 - Interested in thinks being open source for definitions, so people can be constantly updating definitions and examples  
 - Wants things to be as open source as possible, have ability to make own tags
 
-Audio/Info Upload: Yaro & Alex
+Audio/Info Upload: Upload Team
 
 1. Do you want a commenting function available for the uploaded information  
 - Worried that without enough oversight making sure things are appropriate, it might be a good idea to avoid comments  
@@ -64,7 +64,7 @@ Audio/Info Upload: Yaro & Alex
 - Wants to have administration watch other things before they are posted  
 - Things approved BEFORE being uploaded
 
-**UI: Isabella & Marjon**
+**UI: UI Team**
 
 1. **Is there anything you specifically like or dislike about the sample Environmental Justice (EJ) Atlas. For example, any specific layouts, navigation, etc.**  
    1. The website shall focus on solutions to environmental conflict. To be specific: the website shall focus on community solutions and the innovation involved in solving environmental conflicts.  
@@ -95,7 +95,7 @@ Audio/Info Upload: Yaro & Alex
 5. **Navigation**  
 - Something simple but similar to that
 
-Account: Naheed & Garrett
+Account: Account Team
 
 1. Do you want users to have an account in order to view/upload/comment… or no account necessary?  
 - This website shall be open source for users to access   
@@ -103,7 +103,7 @@ Account: Naheed & Garrett
 2. Account Creation: do we want an email verification step for admin. If it’s class based, instead of open access to features like upload, possibly grant users access through whitelisting?  
 - For admin, email verification will be required
 
-Documentation: Brittany
+Documentation: Documentation Team
 
 1. Would the documentation being delivered via email for authorization for each version work for you?  
 - Email is fine  

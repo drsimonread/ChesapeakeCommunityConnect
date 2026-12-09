@@ -1,9 +1,5 @@
 **Notes from Meeting with CCC Customer 11/18/2025**
 
-**Attendees:**  
-**FA25 Project Lead: Amy Weaver**  
-**Customer: Parisa Rinaldi ([pnrinaldi@smcm.edu](mailto:pnrinaldi@smcm.edu))**
-
 **Map Page**
 
 - *Tag Titles*: Keep the same  

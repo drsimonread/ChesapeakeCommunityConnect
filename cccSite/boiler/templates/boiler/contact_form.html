@@ -20,6 +20,7 @@
               method="post">
 
             {% csrf_token %}
+            {% include "privacy_notice_links.html" %}
 
             <div class="contact-field">
                 <label for="{{ form.sender.id_for_label }}">Your Name</label>

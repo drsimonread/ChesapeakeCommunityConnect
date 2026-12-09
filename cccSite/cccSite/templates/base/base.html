@@ -3,8 +3,10 @@
 {% load static %}
 <head>
     <meta charset="UTF-8">
+    <link rel="stylesheet" type="text/css" href="{% static 'base/tokens.css' %}">
     <link rel="stylesheet" type="text/css" href="{% static 'base/basestyle.css' %}">
-    <link href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="{% static 'base/third-party-choice.css' %}?v=20261203a">
+    <link href="{% static 'base/vendor/boxicons/css/boxicons.min.css' %}" rel="stylesheet">
     {% block head%}{%endblock head%}
 </head>
 
@@ -16,12 +18,14 @@
         <nav>
             <ul> 
                 <li><img src= "{%static 'base/assets/smcm-seal.png' %}" alt="SMCM Logo" id="smcm-logo"></li>
-                <li><a class="nav-link" href="{% url 'mapViewer:default'%}" {%if '/about/' not in request.path and '/contact/' not in request.path and '/help/' not in request.path and '/account/' not in request.path and '/admin/' not in request.path%}style="background-color: #f3c10d; color: #00205c;"{%endif%}>Map</a></li>
-                <li><a class="nav-link" href="{% url 'boiler:about'%}" {%if '/about/' in request.path%} style="background-color: #f3c10d; color: #00205c;"{%endif%}>About Us</a><!--<link rel="stylesheet" type="text/css" href="{% static 'base/aboutstyle.css' %}"></li> -->
-                {% comment %} <li><a class="nav-link" href="{% url 'boiler:contact'%}" {%if '/contact/' in request.path%}style="background-color: #f3c10d; color: #00205c;" {%endif%}>Contact</a></li> {% endcomment %}
-                <li><a class="nav-link" href="{% url 'boiler:help'%}" {%if '/help/' in request.path%}style="background-color: #f3c10d; color: #00205c;" {%endif%}>Help/FAQs</a></li>
-                <li><a class="nav-link" href="{%url 'account:account_list'%}" {%if request.resolver_match.url_name == 'account_list'%}style="background-color: #f3c10d; color: #00205c;" {%endif%}>Contributors</a></li>
-                {%if rank > 1 %}<li><a class="nav-link" href="{%url 'Janitor:default'%}" {%if '/admin/' in request.path%}style="background-color: #f3c10d; color: #00205c;" {%endif%}>Admin</a></li> {%endif%}
+                <li><a class="nav-link" href="{% url 'mapViewer:default' %}"{% if request.resolver_match.namespace == 'mapViewer' %} style="background-color: var(--color-focus); color: var(--color-brand);"{% endif %}>Map</a></li>
+                <li><a class="nav-link" href="{% url 'boiler:about'%}" {%if '/about/' in request.path%} style="background-color: var(--color-focus); color: var(--color-brand);"{%endif%}>About Us</a><!--<link rel="stylesheet" type="text/css" href="{% static 'base/aboutstyle.css' %}"></li> -->
+                {% comment %} <li><a class="nav-link" href="{% url 'boiler:contact'%}" {%if '/contact/' in request.path%}style="background-color: var(--color-focus); color: var(--color-brand);" {%endif%}>Contact</a></li> {% endcomment %}
+                <li><a class="nav-link" href="{% url 'boiler:help'%}" {%if '/help/' in request.path%}style="background-color: var(--color-focus); color: var(--color-brand);" {%endif%}>Help/FAQs</a></li>
+                <li><a class="nav-link" href="{%url 'account:account_list'%}" {%if request.resolver_match.url_name == 'account_list'%}style="background-color: var(--color-focus); color: var(--color-brand);" {%endif%}>Contributors</a></li>
+                {% if rank == 98 or rank == 99 or request.moderation_rank %}
+                <li><a class="nav-link" href="{% url 'Janitor:default' %}"{% if request.resolver_match.namespace == 'Janitor' %} style="background-color: var(--color-focus); color: var(--color-brand);"{% endif %}>Moderation</a></li>
+                {% endif %}
                 {%if rank > 0 %}
                 <li class="nav-auth nav-account-menu">
                     <details>
@@ -31,6 +35,9 @@
                             <a class="nav-link" href="{% url 'account:manage' %}">Edit Account</a>
                             <a class="nav-link" href="{% url 'account:create_forum' %}">Create Post</a>
                             <a class="nav-link" href="{% url 'account:my_forums' %}">My Forums</a>
+                            <a class="nav-link" href="{% url 'mapViewer:notifications' %}">
+                                Notifications{% if unread_notification_count %} ({{ unread_notification_count }}){% endif %}
+                            </a>
                             <form class="nav-account-form" action="{% url 'account:signout' %}" method="post">
                                 {% csrf_token %}
                                 <button class="nav-link nav-account__button" type="submit">Sign Out</button>
@@ -40,7 +47,7 @@
                 </li>
                 {%endif%}
                 {%if rank == 0 %}
-                <li class="nav-auth" style="margin-left: auto; margin-right: 48px;"><a class="nav-link nav-auth__link" href="{% url 'account:signin' %}" style="background-color: #f3c10d; color: #00205c;">Sign In</a></li>
+                <li class="nav-auth" style="margin-left: auto; margin-right: 48px;"><a class="nav-link nav-auth__link" href="{% url 'account:signin' %}" style="background-color: var(--color-focus); color: var(--color-brand);">Sign In</a></li>
                 {%endif%}
             </ul>
         </nav>
@@ -50,11 +57,17 @@
     <!-- Footer -->
     <footer>
         <div class="footer-content">
-            <img src="{%static 'base/assets/smcm-logo.png' %}" alt="SMCM Logo" id="smcm-logo">
+            <img src="{%static 'base/assets/smcm-logo-white.png' %}" alt="SMCM Logo" id="smcm-logo" height="100">
             &copy; 2026 SMCM Capstone Website
+            <nav class="footer-privacy-links" aria-label="Privacy information">
+                <a href="{% url 'boiler:privacy_notice' %}">Privacy notice</a>
+                <a href="{% url 'boiler:cookie_notice' %}">Cookie notice</a>
+                <a href="{% url 'boiler:accessibility_statement' %}"> Accessibility Statement </a>
+            </nav>
         </div>
     </footer>
 
+    <script src="{% static 'base/third-party-choice.js' %}" defer></script>
 </body>
 {% endwith %}
 </html>

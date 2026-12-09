@@ -1,8 +1,8 @@
 :root {
-    --smcm-navy: #00205C;
-    --smcm-deep-navy: #00163F;
-    --smcm-gold: #F3C10D;
-    --smcm-white: #FFFFFF;
+    --smcm-navy: var(--color-brand);
+    --smcm-deep-navy: var(--color-brand-deep);
+    --smcm-gold: var(--color-focus);
+    --smcm-white: var(--color-surface);
 }
 
 * {
@@ -16,11 +16,11 @@
     padding: 35px 24px 55px;
     background: var(--smcm-white);
     color: var(--smcm-navy);
-    font-family: 'Baskerville', Georgia, serif;
+    font-family: var(--font-family-serif);
 }
 
 .contact-page * {
-    font-family: 'Baskerville', Georgia, serif;
+    font-family: var(--font-family-serif);
 }
 
 /* Page introduction */
@@ -79,8 +79,8 @@
     padding: 28px;
     background: var(--smcm-white);
     border: 2px solid var(--smcm-navy);
-    border-radius: 12px;
-    box-shadow: 0 6px 18px rgba(0, 32, 92, 0.12);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 6px 18px var(--color-shadow);
 }
 
 /* Individual fields */
@@ -124,7 +124,7 @@
 .contact-field ul.errorlist {
     margin: 0;
     padding-left: 20px;
-    color: #00205C;
+    color: var(--color-brand);
 }
 
 /* Submit button */

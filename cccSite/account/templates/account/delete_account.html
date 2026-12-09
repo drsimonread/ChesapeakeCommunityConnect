@@ -1,0 +1,153 @@
+{% extends "account/accountBase.html" %}
+{% block accHead %}
+{% load static %}
+<title>Chesapeake Community Connect - Delete My Account</title>
+<link rel="stylesheet" type="text/css" href="{% static 'base/signinStyling.css' %}?v=2">
+<style>
+    /* extra styles for this page; the rest comes from the shared account-form styles */
+    .delete-warning {
+        margin: 0 0 20px;
+        padding: 15px 18px;
+        border: 2px solid #B42318;
+        border-radius: 8px;
+        line-height: 1.45;
+    }
+
+    .delete-warning h2 {
+        margin: 0 0 8px;
+        color: #B42318;
+        font-size: 20px;
+    }
+
+    .delete-warning ul {
+        margin: 0 0 12px;
+        padding-left: 20px;
+    }
+
+    .delete-warning p:last-child {
+        margin-bottom: 0;
+    }
+
+    .delete-confirmed {
+        margin: 0 0 20px;
+        padding: 12px;
+        border: 1px solid #1C5E2A;
+        border-radius: 5px;
+        color: #1C5E2A;
+        text-align: center;
+    }
+
+    .delete-google {
+        margin: 0 0 20px;
+        text-align: center;
+    }
+
+    .delete-google .g_id_signin {
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .delete-understand {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        font-size: 17px;
+        font-weight: normal;
+        text-align: left;
+    }
+
+    .delete-understand input {
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+        flex: none;
+    }
+
+    .form-button--danger {
+        background-color: #B42318;
+        border-color: #B42318;
+        color: #FFFFFF;
+    }
+
+    .form-button--danger:hover {
+        background-color: #7A1810;
+        border-color: #7A1810;
+    }
+</style>
+{% endblock accHead %}
+
+{% block accountFunc %}
+<!--delete my account (issue #150, GDPR-08). the member confirms with their password or Google, then deletes-->
+<section class="account-form-page">
+
+    <h1 class="account-form-heading">Delete My Account</h1>
+
+    <div class="delete-warning" role="note">
+        <h2>This can't be undone</h2>
+        <p>Deleting your account removes:</p>
+        <ul>
+            <li>your account, name, email address and "about" text</li>
+            <li>your profile photo</li>
+            <li>your sign-in details{% if has_password %}, including your password{% endif %}{% if has_google %} and your link to Google{% endif %}</li>
+            <li>your sign-ins on every device</li>
+        </ul>
+        <p>
+            Your {{ post_count }} map post{{ post_count|pluralize }} and {{ comment_count }} comment{{ comment_count|pluralize }}
+            will stay on the site, shown as by "Former member", so other people's replies still make sense.
+            If you want any of them removed, ask a moderator to remove them <strong>before</strong> you delete your account,
+            because afterwards they can no longer be linked to you.
+        </p>
+    </div>
+
+    {% if error %}
+        <p class="account-form-error" role="alert">{{ error }}</p>
+    {% endif %}
+
+    {% if has_google and not google_confirmed %}
+        <div class="delete-google">
+            <p>{% if has_password %}Enter your password below, or confirm with Google:{% else %}First, confirm it's you with Google:{% endif %}</p>
+            <div id="g_id_onload"
+                 data-client_id="{{ google_client_id }}"
+                 data-context="use"
+                 data-ux_mode="popup"
+                 data-login_uri="{{ google_confirm_url }}"
+                 data-auto_prompt="false">
+            </div>
+            <div class="g_id_signin" data-type="standard" data-shape="rectangular"
+                 data-theme="outline" data-text="continue_with" data-size="large"></div>
+        </div>
+        <script src="https://accounts.google.com/gsi/client" async></script>
+    {% endif %}
+
+    {% if google_confirmed or has_password %}
+    <form class="account-form" action="{% url 'account:delete_account' %}" method="post">
+        {% csrf_token %}
+        {% if google_confirmed %}
+            <p class="delete-confirmed" role="status">Confirmed with Google. You have five minutes to finish.</p>
+        {% else %}
+            <div class="form-field">
+                <label for="delete-password">Your password:</label>
+                <input class="account-form-input" type="password" id="delete-password" name="password"
+                       autocomplete="current-password" required>
+            </div>
+        {% endif %}
+        <div class="form-field">
+            <label class="delete-understand" for="delete-understand">
+                <input type="checkbox" id="delete-understand" name="understand" value="yes" required>
+                I understand that my account will be deleted permanently and can't be recovered.
+            </label>
+        </div>
+        <div class="form-actions">
+            <button class="form-button form-button--danger" type="submit">Delete my account</button>
+            <a class="form-button form-button--secondary" href="{% url 'account:manage' %}">Cancel</a>
+        </div>
+    </form>
+    {% else %}
+    <div class="form-actions">
+        <a class="form-button form-button--secondary" href="{% url 'account:manage' %}">Cancel</a>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock accountFunc %}

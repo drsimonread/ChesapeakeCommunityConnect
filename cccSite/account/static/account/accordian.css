@@ -1,7 +1,7 @@
 .accordion {
-    background-color: #c2c2c2;
+    background-color: var(--color-border);
     /* Yellow background */
-    color: #00205c;
+    color: var(--color-brand);
     /* Dark blue text */
     border-bottom: 2px solid;
     padding: 10px 20px;

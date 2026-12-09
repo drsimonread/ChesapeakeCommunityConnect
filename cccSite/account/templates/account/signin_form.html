@@ -3,7 +3,7 @@
 {% load static %}
 <title>Chesapeake Community Connect - Sign In</title>
 <link rel="stylesheet" type="text/css" href="{% static 'base/signinStyling.css' %}?v=2">
-{% include "account/_reset_styles.html" %}
+
 {% endblock accHead %}
 
 {% block accountFunc %}
@@ -24,6 +24,7 @@
           autocomplete="off">
 
         {% csrf_token %}
+        {% include "privacy_notice_links.html" %}
         <input type="hidden" name="next" value="{{ next_url }}">
 
         <div class="form-field">

@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.utils import timezone
+from Janitor.models import CommentReport
 from .models import *
 # Register your models here.
 admin.site.register(MapTag)
@@ -37,3 +38,23 @@ class MapPostAdmin(admin.ModelAdmin):
     def get_tags(self, obj):
         return ", ".join([tag.name for tag in obj.tags.all()])
     get_tags.short_description = 'Tags'
+
+
+class CommentReportInline(admin.TabularInline):
+    model = CommentReport
+    extra = 0
+
+
+@admin.register(PostComment)
+class PostCommentAdmin(admin.ModelAdmin):
+    list_display = ("id", "comment_preview", "author_label", "post", "parent", "created")
+    list_filter = ("created", "post")
+    search_fields = ("content", "author__name", "author__email", "post__title")
+    list_select_related = ("author", "post", "parent")
+    readonly_fields = ("created",)
+    inlines = (CommentReportInline,)
+    ordering = ("-created",)
+
+    @admin.display(description="Comment")
+    def comment_preview(self, obj):
+        return obj.content[:80]

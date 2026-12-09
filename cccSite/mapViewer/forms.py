@@ -144,6 +144,13 @@ class GuestPostForm(forms.Form):
     city = forms.CharField(max_length=100, required=False, label="City")
     state = forms.CharField(max_length=100, required=False, label="State")
     zipcode = forms.CharField(max_length=20, required=False, label="Zipcode")
+    google_maps_consent = forms.BooleanField(
+        required=True,
+        label="I agree to send this address to Google Maps to locate this post.",
+        error_messages={
+            "required": "Choose whether to share this address with Google Maps to create the map location."
+        },
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -155,6 +162,13 @@ class MakePostForm(forms.Form):
     title = forms.CharField(max_length=100, label="Title")
     description = forms.CharField(label="Description", widget=forms.Textarea)
     location = forms.CharField(max_length=200, label="Address", widget=forms.TextInput)
+    google_maps_consent = forms.BooleanField(
+        required=True,
+        label="I agree to send this address to Google Maps to locate this post.",
+        error_messages={
+            "required": "Choose whether to share this address with Google Maps to create the map location."
+        },
+    )
     content = forms.CharField(label="Content", widget=forms.Textarea)
     tags = forms.ModelMultipleChoiceField(
         queryset=MapTag.objects.all(),
@@ -180,6 +194,24 @@ class MakePostForm(forms.Form):
         else:
             self.add_error("location", ValidationError(_("Invalid Address"), code="adderr"))
         return cleaned_data
+
+
+class EditPostForm(forms.Form):
+    title = forms.CharField(max_length=100, label="Title")
+    description = forms.CharField(
+        label="Description",
+        widget=forms.Textarea,
+    )
+    content = forms.CharField(
+        label="Content",
+        widget=forms.Textarea,
+    )
+    tags = forms.ModelMultipleChoiceField(
+        queryset=MapTag.objects.all(),
+        widget=forms.CheckboxSelectMultiple,
+        label="Tags",
+        required=False,
+    )
 
 
 class PostCommentForm(forms.Form):
