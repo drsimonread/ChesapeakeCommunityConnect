@@ -191,6 +191,11 @@ function openSection(button) {
 for (let i = 0; i < accordions.length; i++) {
     accordions[i].setAttribute("aria-expanded", "false");
 
+    // link each question to its answer so screen readers announce what the button opens
+    const panel = accordions[i].nextElementSibling;
+    panel.id = panel.id || `faq-answer-${i + 1}`;
+    accordions[i].setAttribute("aria-controls", panel.id);
+
     accordions[i].addEventListener("click", function () {
         const wasOpen = this.classList.contains("active");
 
