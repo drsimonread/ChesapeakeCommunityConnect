@@ -187,6 +187,25 @@
   min-width: 0;
 }
 
+.post-detail-main #content {
+  text-align: center;
+}
+
+.post-detail-main #content h1 {
+  box-sizing: border-box;
+  width: 92%;
+  max-width: 56rem;
+  margin: 0 auto 2.75rem;
+  padding: 0.55rem 1rem;
+  border-bottom: 4px solid var(--color-focus);
+  border-radius: var(--radius-md);
+  background: var(--color-brand);
+  color: var(--color-focus);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
 .nearby-posts {
   background: #fff;
   border: 1px solid #cbd5e1;
