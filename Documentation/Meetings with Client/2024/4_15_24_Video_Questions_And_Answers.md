@@ -1,5 +1,5 @@
   
-From parisa:
+Video Questions and Answers:
 
 I know y'all may be tight on time at the end of the semester, but it would be really great if you could do a little video that introduces all of the work you have put into this project. It could be something like just explaining the story of the project. What was the original prompt you had, how did you decide what needed to be done, how did you split up and organize the work, what were the hard questions you had to answer? I think something like that would really help people understand and value this project, be inspired, and get to know more about what you do as computer science students\! Please let me know what you think, and if it would be possible to have the QR actually lead to the video (with a link in the video to the actual web platform). I am thinking of a cell phone video that can be uploaded to youtube or shared via instagram, but I'm not sure how people feel about that. Our department uses Instagram, and would be able to promote your work through that avenue.
 
