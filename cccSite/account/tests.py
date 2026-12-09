@@ -294,7 +294,7 @@ class AccountViewsTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(
             response,
-            'href="' + reverse("account:account_list") + '" style="background-color: #f3c10d; color: #00205c;"',
+            'href="' + reverse("account:account_list") + '" style="background-color: var(--color-focus); color: var(--color-brand);"',
         )
         self.assertContains(response, reverse("account:account_list"))
         self.assertContains(response, "Contributors")
@@ -307,7 +307,7 @@ class AccountViewsTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(
             response,
-            'href="' + reverse("account:account_list") + '" style="background-color: #f3c10d; color: #00205c;"',
+            'href="' + reverse("account:account_list") + '" style="background-color: var(--color-focus); color: var(--color-brand);"',
         )
         self.assertContains(response, reverse("account:account_list"))
         self.assertContains(response, "Contributors")
@@ -340,7 +340,7 @@ class AccountViewsTest(TestCase):
         self.assertContains(response, "Sign Out")
         self.assertNotContains(
             response,
-            'href="' + reverse("account:account_list") + '" style="background-color: #f3c10d; color: #00205c;"',
+            'href="' + reverse("account:account_list") + '" style="background-color: var(--color-focus); color: var(--color-brand);"',
         )
         self.assertNotContains(response, 'position:fixed;width: 15%')
 

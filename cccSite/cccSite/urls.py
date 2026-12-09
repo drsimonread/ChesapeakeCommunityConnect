@@ -27,7 +27,7 @@ urlpatterns = [
     path('DJadmin/', admin.site.urls),
     path("", include("mapViewer.urls")),
     path("", include("boiler.urls")),
-    path("admin/", include("Janitor.urls")),
+    path("moderator/", include("Janitor.urls")),
     # django.conf.urls.static.static() adds no route when DEBUG is False.
     re_path(rf"^{re.escape(settings.MEDIA_URL.lstrip('/'))}(?P<path>.*)$", serve,
             {"document_root": settings.MEDIA_ROOT}),

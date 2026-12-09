@@ -1,6 +1,9 @@
 {%extends "Janitor/AdminBase.html"%}
 
+{% block moderation_title %}Manage tags{% endblock %}
+
 {% block adminFunc %}
+<h1>Manage tags</h1>
 {{msg}}
 <form action="{% url 'Janitor:tagList'%}"  method="post">
     {% csrf_token %}

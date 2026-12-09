@@ -1,6 +1,5 @@
 /* =====================================================
    SIGN-IN AND ACCOUNT CREATION
-   SMCM NAVY, GOLD, AND WHITE THEME
    ===================================================== */
 
 .account-form-page,
@@ -13,21 +12,21 @@
     max-width: 600px;
     margin: 40px auto;
     padding: 30px;
-    background-color: #FFFFFF;
-    border: 2px solid #00205C;
-    border-radius: 12px;
-    box-shadow: 0 4px 14px rgba(0, 32, 92, 0.12);
-    color: #00205C;
-    font-family: 'Baskerville', serif;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-brand);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 14px var(--color-shadow);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
 }
 
 .account-form-heading {
     margin: 0 0 25px;
     padding: 15px;
-    background-color: #F3C10D;
-    border-radius: 8px;
-    color: #00205C;
-    font-family: 'Baskerville', serif;
+    background-color: var(--color-focus);
+    border-radius: var(--radius-md);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
     font-size: 30px;
     text-align: center;
 }
@@ -45,7 +44,7 @@
 .form-field label {
     display: block;
     margin-bottom: 7px;
-    color: #00205C;
+    color: var(--color-brand);
     font-size: 18px;
     font-weight: bold;
     text-align: left;
@@ -56,26 +55,49 @@
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
-    border: 1px solid #00205C;
-    border-radius: 5px;
-    background-color: #FFFFFF;
-    color: #00205C;
-    font-family: 'Baskerville', serif;
+    border: 1px solid var(--color-brand);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
     font-size: 16px;
 }
 
 .account-form-input:focus {
-    outline: 2px solid #F3C10D;
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
 }
 
 .account-form-error {
     margin: 0 0 20px;
     padding: 12px;
-    border: 1px solid #B42318;
-    border-radius: 5px;
-    background-color: #FFFFFF;
-    color: #B42318;
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-danger);
+    text-align: center;
+}
+
+.account-form-success {
+    margin: 0 0 20px;
+    padding: 12px;
+    border: 1px solid var(--color-success);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-success);
+    text-align: center;
+}
+
+.account-form-intro {
+    margin: 0 0 20px;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.account-form-link {
+    display: block;
+    margin-top: 15px;
+    color: var(--color-brand);
     text-align: center;
 }
 
@@ -94,11 +116,11 @@
     width: 170px;
     min-height: 44px;
     padding: 10px 18px;
-    border: 2px solid #F3C10D;
-    border-radius: 6px;
-    background-color: #F3C10D;
-    color: #00205C;
-    font-family: 'Baskerville', serif;
+    border: 2px solid var(--color-focus);
+    border-radius: var(--radius-md);
+    background-color: var(--color-focus);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
     font-size: 17px;
     font-weight: bold;
     text-align: center;
@@ -108,36 +130,32 @@
 }
 
 .form-button:hover {
-    background-color: #00205C;
-    border-color: #00205C;
-    color: #FFFFFF;
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-text-inverse);
     text-decoration: none;
 }
 
 .form-button--secondary {
-    background-color: #FFFFFF;
-    border-color: #00205C;
-    color: #00205C;
+    background-color: var(--color-surface);
+    border-color: var(--color-brand);
+    color: var(--color-brand);
 }
 
 .form-button--secondary:hover {
-    background-color: #00205C;
-    border-color: #00205C;
-    color: #FFFFFF;
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-text-inverse);
 }
 
-
-/* =====================================================
-   ORIGINAL SIGN-IN LANDING PAGE
-   ===================================================== */
-
+/* Original sign-in landing page */
 .containerS1,
 .containerS2 {
+    display: flex;
+    justify-content: center;
     width: 100%;
     margin: 25px auto;
     padding: 10px;
-    display: flex;
-    justify-content: center;
 }
 
 .wrapperS1,
@@ -146,27 +164,26 @@
     max-width: 850px;
     margin: 0 auto;
     padding: 20px;
-    border-radius: 10px;
-    color: #00205C;
-    font-family: 'Baskerville', serif;
+    border-radius: var(--radius-lg);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
 }
 
 .heading {
     margin: 0 0 20px;
     padding: 15px;
-    border-radius: 8px;
-    background-color: #F3C10D;
-    color: #00205C;
-    font-family: 'Baskerville', serif;
+    border-radius: var(--radius-md);
+    background-color: var(--color-focus);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
     text-align: center;
 }
 
-/*fix this*/
 .google-signin-widget,
 .g_id_signin {
-    display: flex ;
-    justify-content: center ;
-    width: 100% ;
+    display: flex;
+    justify-content: center;
+    width: 100%;
     margin: 15px auto;
 }
 
@@ -187,10 +204,10 @@
     width: 190px;
     min-height: 44px;
     padding: 10px 18px;
-    border: 2px solid #F3C10D;
-    border-radius: 6px;
-    background-color: #F3C10D;
-    color: #00205C;
+    border: 2px solid var(--color-focus);
+    border-radius: var(--radius-md);
+    background-color: var(--color-focus);
+    color: var(--color-brand);
     font-weight: bold;
     text-align: center;
     text-decoration: none;
@@ -199,118 +216,112 @@
 
 #Signin:hover,
 #create-an-account:hover {
-    background-color: #00205C;
-    border-color: #00205C;
-    color: #FFFFFF;
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-text-inverse);
     text-decoration: none;
 }
 
 .containerS2 p {
-    color: #00205C;
+    color: var(--color-brand);
     font-size: 18px;
     line-height: 1.7;
 }
 
-.account-form-success {
-  margin: 0 0 20px;
-  padding: 12px;
-  border: 1px solid #1C5E2A;
-  border-radius: 5px;
-  background-color: #FFFFFF;
-  color: #1C5E2A;
-  text-align: center;
- }
-
-.account-form-intro {
-  margin: 0 0 20px;
-  font-size: 17px;
-  line-height: 1.4;
-}
-
-.account-form-link {
-  display: block;
-  margin-top: 15px;
-  color: #00205C;
-  text-align: center;
-}
- .contributors-signin-prompt {
-    display: flex ;
+.contributors-signin-prompt {
+    display: flex;
     justify-content: center;
     width: 100%;
-    margin: 0 ;
-    text-align: center ;
-  }
+    margin: 0;
+    text-align: center;
+}
 
-  .contributors-signin-prompt .wrapperS1 {
+.contributors-signin-prompt .wrapperS1 {
     width: 90%;
     margin: 0 auto;
-  }
+}
 
-  .contributors-signin-prompt #Signin {
+.contributors-signin-prompt #Signin {
     display: inline-block;
     padding: 10px 20px;
     border: 0;
-    border-radius: 8px;
-    background-color: #f3c10d;
-    color: #00205c;
+    border-radius: var(--radius-md);
+    background-color: var(--color-focus);
+    color: var(--color-brand);
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
-  }
+}
 
-  .contributors-signin-prompt #Signin:hover {
-    background-color: #e67e22;
-    color: #00205c;
+.contributors-signin-prompt #Signin:hover {
+    background-color: var(--color-brand-mid);
+    color: var(--color-text-inverse);
     text-decoration: none;
-  }
+}
 
-  .contributors-signin-message {
+.contributors-signin-message {
     display: block;
     width: 100%;
     margin: 1rem auto;
     font-size: 1.5rem;
     line-height: 1.5;
     text-align: center;
-  }
+}
 
-  .contributors-signin-link {
-    display: none ;
-  }
+.contributors-signin-link {
+    display: none;
+}
 
-  .dir-search__alphabet {
+.dir-search__alphabet {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.65rem 1rem;
     padding: 1rem 1.15rem;
-    border: 2px solid #f3c10d;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #00205c 0%, #0b3d7a 100%);
-    box-shadow: 0 6px 20px rgba(0, 32, 92, 0.28);
-  }
+    border: 2px solid var(--color-focus);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-mid) 100%);
+    box-shadow: 0 6px 20px var(--color-shadow);
+}
 
-  .dir-search__alphabet-label {
-    color: #fff;
+.dir-search__alphabet-label {
+    color: var(--color-text-inverse);
     font-weight: 700;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-  }
+}
 
-  .dir-search__alphabet-link {
-    color: #fff;
+.dir-search__alphabet-link {
+    color: var(--color-text-inverse);
     font-weight: 700;
-  }
+}
 
-  .dir-search__alphabet-link:hover,
-  .dir-search__alphabet-link.is-active {
-    color: #00205c;
-    background: #f3c10d;
-  }
+.dir-search__alphabet-link:hover,
+.dir-search__alphabet-link.is-active {
+    background: var(--color-focus);
+    color: var(--color-brand);
+}
 
-  /* Optional: Add styles for better appearance */
-/* ============================
-   ACCESSIBILITY HELPERS
-============================ */
+.dir-search__sort-field {
+    flex: 0 1 16rem;
+}
+
+.dir-search__sort-field select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.85rem;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text);
+    font-size: 0.9375rem;
+}
+
+.dir-search__sort-field select:focus {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -323,55 +334,44 @@
     border: 0;
 }
 
-/* ============================
-   SEARCH FORM
-============================ */
 .search-form {
     display: flex;
     align-items: center;
     gap: 12px;
     margin-bottom: 25px;
     padding: 15px;
-    background: #fff;
-    border-radius: 10px;
-    border: 1px solid var(--gray-border);
-    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 1px 4px var(--color-shadow);
 }
 
-/* Style Django form fields */
 .search-form input,
 .search-form select {
-    padding: 0.7em;
-    border-radius: 8px;
-    border: 1px solid var(--gray-border);
     width: 100%;
+    padding: 0.7em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
     font-size: 15px;
 }
 
-/* Search button */
 #search-btn {
-    background-color: var(--gold);
-    color: var(--blue);
     padding: 0.7em 1.2em;
-    border-radius: 8px;
-    border: none;
+    border: 0;
+    border-radius: var(--radius-md);
+    background-color: var(--color-focus);
+    color: var(--color-brand);
     font-weight: 700;
     cursor: pointer;
-    transition: background-color 0.25s ease,
-                transform 0.15s ease,
-                box-shadow 0.2s ease;
-    box-shadow: var(--shadow-soft);
+    transition: background-color 0.25s ease, transform 0.15s ease;
+    box-shadow: 0 1px 4px var(--color-shadow);
 }
 
 #search-btn:hover {
-    background-color: var(--gold-hover);
+    background-color: var(--color-focus-surface);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-hover);
 }
 
-/* ============================
-   USER LIST
-============================ */
 .user-list {
     list-style: none;
     padding: 0;
@@ -379,38 +379,37 @@
 }
 
 .user-item {
-    padding: 15px 12px;
-    border-bottom: 1px solid var(--gray-border);
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #fff;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
     transition: background-color 0.25s ease;
 }
 
 .user-item:hover {
-    background-color: var(--gray-light);
+    background-color: var(--color-surface-tint);
 }
 
 .user-details {
     min-width: 0;
 }
 
-/* Username link */
 .user-link {
+    color: var(--color-brand-mid);
     font-weight: 700;
     text-decoration: none;
-    color: var(--blue);
     transition: color 0.25s ease;
 }
 
 .user-link:hover {
-    color: var(--gold-hover);
+    color: var(--color-link-hover);
 }
 
 .user-about {
     margin: 0.35rem 0 0;
-    color: #555;
+    color: var(--color-text-muted);
     white-space: pre-wrap;
 }
 
@@ -420,136 +419,16 @@
     gap: 0.75rem;
 }
 
-/* Forum count badge */
 .forum-count {
-    font-size: 14px;
-    color: #555;
-    background: var(--gray-light);
     padding: 4px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--gray-border);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-tint);
+    color: var(--color-text-muted);
+    font-size: 14px;
 }
 
-.dir-search__sort-field {
-    flex: 0 1 16rem;
-}
-
-.dir-search__sort-field select {
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0.65rem 0.85rem;
-    border: 0;
-    border-radius: var(--dir-radius-sm, 8px);
-    background: transparent;
-    color: #0f172a;
-    font-size: 0.9375rem;
-}
-
-.dir-search__sort-field select:focus {
-    outline: none;
-}
-
-/* ============================
-   RESPONSIVE DESIGN
-============================ */
-@media(max-width: 600px) {
-    .search-form {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .user-item {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-    }
-}
-
-.signin-actions #create-an-account,
-.signin-actions .button {
-    display: block;
-    box-sizing: border-box;
-    flex: 1 1 0;
-    width: auto;
-    margin: 0;
-    padding: 10px 20px;
-    border: 0;
-    border-radius: 8px;
-    background-color: #f3c10d;
-    color: #00205c;
-    font-weight: 700;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.signin-actions {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    width: 70%;
-    margin: 1rem auto;
-}
-
-.google-signin-widget {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-    margin: 1rem auto;
-}
-
-.signin-actions #create-an-account:hover,
-.signin-actions .button:hover {
-     background-color: #e67e22;
-     color: #00205c;
-     text-decoration: none;
- }
-/* =====================================================
-   RESPONSIVE LAYOUT
-   ===================================================== */
-
-@media (max-width: 600px) {
-    .account-form-page {
-        width: 94%;
-        margin: 20px auto;
-        padding: 20px 15px;
-    }
-
-    .account-form-heading {
-        font-size: 25px;
-    }
-
-    .form-actions {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .form-button {
-        width: 100%;
-    }
-
-    .wrapperS1,
-    .wrapperS2 {
-        width: 100%;
-        padding: 10px;
-    }
-
-    .containerS1,
-    .containerS2 {
-        padding: 5px;
-    }
-
-    #Signin,
-    #create-an-account {
-        width: 100%;
-    }
-}
-
-/* =====================================================
-   SIGN-IN PAGE: HELP/FAQ CARD STYLE (#186)
-   Values copied from boiler/static/boiler/helpstyle.css
-   ===================================================== */
-
+/* Sign-in landing page cards */
 .signin-layout,
 .signin-layout * {
     box-sizing: border-box;
@@ -565,27 +444,25 @@
     align-items: stretch;
 }
 
-/* Matches .card on the Help page */
 .signin-card {
     padding: 24px;
-    background: #ffffff;
-    color: #00205c;
-    border: 1px solid #00205c;
-    border-radius: 10px;
-    box-shadow: 0 10px 24px rgba(0, 32, 92, 0.10);
-    font-family: "Segoe UI", Arial, sans-serif;
+    border: 1px solid var(--color-brand);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 10px 24px var(--color-shadow);
+    color: var(--color-brand);
+    font-family: var(--font-family-sans);
     text-align: center;
 }
 
-/* Heading + gold divider, matches .card h2 and .subtitle */
 .signin-card .heading {
     margin: 4px 0 18px;
     padding: 0 0 10px;
-    background: none;
-    border-bottom: 2px solid #f3c10d;
+    border-bottom: 2px solid var(--color-focus);
     border-radius: 0;
-    color: #00205c;
-    font-family: Georgia, "Times New Roman", serif;
+    background: none;
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
     font-size: 20px;
     font-weight: bold;
     text-align: center;
@@ -593,13 +470,13 @@
 
 .signin-card p {
     margin: 0 0 14px;
-    color: #00205c;
+    color: var(--color-brand);
     font-size: 14px;
     line-height: 1.6;
 }
 
 .signin-card a:not(.button) {
-    color: #00205c;
+    color: var(--color-link);
     text-decoration: underline;
 }
 
@@ -607,7 +484,6 @@
     text-align: left;
 }
 
-/* Matches .button on the Help page; applies to all three buttons */
 .signin-card .button,
 .signin-card .signin-actions #create-an-account {
     display: inline-flex;
@@ -615,11 +491,11 @@
     align-items: center;
     margin: 0;
     padding: 11px 18px;
-    background: #f3c10d;
-    color: #00205c;
-    border: 1px solid #00205c;
-    border-radius: 7px;
-    font-family: "Segoe UI", Arial, sans-serif;
+    border: 1px solid var(--color-brand);
+    border-radius: var(--radius-md);
+    background: var(--color-focus);
+    color: var(--color-brand);
+    font-family: var(--font-family-sans);
     font-size: 15px;
     font-weight: 700;
     text-align: center;
@@ -630,9 +506,9 @@
 
 .signin-card .button:hover,
 .signin-card .signin-actions #create-an-account:hover {
-    background: #ffd84d;
-    color: #00205c;
-    border-color: #00205c;
+    background: var(--color-focus-surface);
+    border-color: var(--color-brand);
+    color: var(--color-brand);
     text-decoration: none;
     transform: translateY(-1px);
 }
@@ -671,7 +547,61 @@
     max-width: 200px;
 }
 
+@media (max-width: 600px) {
+    .account-form-page {
+        width: 94%;
+        margin: 20px auto;
+        padding: 20px 15px;
+    }
+
+    .account-form-heading {
+        font-size: 25px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-button {
+        width: 100%;
+    }
+
+    .wrapperS1,
+    .wrapperS2 {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .containerS1,
+    .containerS2 {
+        padding: 5px;
+    }
+
+    #Signin,
+    #create-an-account {
+        width: 100%;
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .user-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
+
 @media (max-width: 480px) {
+    .signin-layout {
+        grid-template-columns: minmax(0, 1fr);
+        width: 94%;
+        gap: 20px;
+    }
+
     .signin-card .signin-actions {
         flex-direction: column;
         align-items: stretch;

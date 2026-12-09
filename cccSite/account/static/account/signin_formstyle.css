@@ -20,33 +20,33 @@ form input, form textarea {
   border: 0;
   outline: 0;
   padding: 1em;
-  -moz-border-radius: 8px;
-  -webkit-border-radius: 8px;
-  border-radius: 8px;
+  -moz-border-radius: var(--radius-md);
+  -webkit-border-radius: var(--radius-md);
+  border-radius: var(--radius-md);
   display: block;
   width: 100%;
   margin-top: 1em;
-  font-family: 'Baskerville';
+  font-family: var(--font-family-serif);
   /* font-weight: bold; */
-  -moz-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
-  -webkit-box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  -moz-box-shadow: 0 1px 1px var(--color-shadow);
+  -webkit-box-shadow: 0 1px 1px var(--color-shadow);
+  box-shadow: 0 1px 1px var(--color-shadow);
   resize: none;
 }
 form input:focus, form textarea:focus {
-  -moz-box-shadow: 0 0px 2px #f3c10d;
-  -webkit-box-shadow: 0 0px 2px #f3c10d;
-  box-shadow: 0 0px 2px #f3c10d;
+  -moz-box-shadow: 0 0px 2px var(--color-focus) !important;
+  -webkit-box-shadow: 0 0px 2px var(--color-focus) !important;
+  box-shadow: 0 0px 2px var(--color-focus) !important;
 }
 form #input-submit {
-  color: #00205c;
-  background: #f3c10d;
+  color: var(--color-brand);
+  background: var(--color-focus);
   cursor: pointer;
 }
 form #input-submit:hover {
-  -moz-box-shadow: 0 1px 1px 1px rgba(170, 170, 170, 0.6);
-  -webkit-box-shadow: 0 1px 1px 1px rgba(170, 170, 170, 0.6);
-  box-shadow: 0 1px 1px 1px rgba(170, 170, 170, 0.6);
+  -moz-box-shadow: 0 1px 1px 1px var(--color-shadow);
+  -webkit-box-shadow: 0 1px 1px 1px var(--color-shadow);
+  box-shadow: 0 1px 1px 1px var(--color-shadow);
 }
 form textarea {
   height: 154px;
@@ -64,6 +64,29 @@ form textarea {
 
 .left {
   margin-right: 2%;
+}
+
+.account-form-success {
+  margin: 0 0 20px;
+  padding: 12px;
+  border: 1px solid var(--color-success);
+  border-radius: 5px;
+  background-color: var(--color-surface);
+  color: var(--color-success);
+  text-align: center;
+ }
+
+.account-form-intro {
+  margin: 0 0 20px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.account-form-link {
+  display: block;
+  margin-top: 15px;
+  color: var(--color-brand);
+  text-align: center;
 }
 
 @media (max-width: 480px) {
