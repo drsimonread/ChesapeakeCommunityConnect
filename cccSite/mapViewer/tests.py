@@ -857,3 +857,153 @@ class MapFilterTests(TestCase):
         self.assertRegex(self.client.get(reverse("mapViewer:default")).content.decode(), r'id="clear-filters"[^>]*hidden')
         filtered = self.client.get(reverse("mapViewer:default") + "?q=reef").content.decode()
         self.assertNotRegex(filtered, r'id="clear-filters"[^>]*hidden')
+
+class PostManagementTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+
+        self.author = Member.objects.create(
+            name="Post Author",
+            email="author@example.com",
+            ranking=1,
+        )
+
+        self.other_user = Member.objects.create(
+            name="Other User",
+            email="other@example.com",
+            ranking=1,
+        )
+
+        self.tag = MapTag.objects.create(name="Community")
+
+        self.post = MapPost.objects.create(
+            title="Original Post",
+            content="Original content",
+            description="Original description",
+            author=self.author,
+            geoCode={"lat": 38.98, "lng": -76.49},
+            visibility=1,
+        )
+
+        self.post.tags.add(self.tag)
+
+    def sign_in_as(self, member):
+        session = self.client.session
+        session["user"] = member.pk
+        session["rank"] = member.ranking
+        session.save()
+
+    def test_author_can_edit_own_post(self):
+        self.sign_in_as(self.author)
+
+        response = self.client.post(
+            reverse("mapViewer:edit_post", args=[self.post.pk]),
+            {
+                "title": "Updated Post",
+                "description": "Updated description",
+                "content": "Updated content",
+                "tags": [str(self.tag.pk)],
+            },
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        self.post.refresh_from_db()
+        self.assertEqual(self.post.title, "Updated Post")
+        self.assertEqual(self.post.description, "Updated description")
+        self.assertEqual(self.post.content, "Updated content")
+        self.assertIn(self.tag, self.post.tags.all())
+
+    def test_author_can_delete_own_post(self):
+        self.sign_in_as(self.author)
+
+        comment = PostComment.objects.create(
+            post=self.post,
+            author=self.other_user,
+            content="A comment on this post",
+        )
+
+        response = self.client.post(
+            reverse("mapViewer:delete_post", args=[self.post.pk])
+        )
+
+        self.assertEqual(response.status_code, 302)
+        self.assertFalse(MapPost.objects.filter(pk=self.post.pk).exists())
+        self.assertFalse(PostComment.objects.filter(pk=comment.pk).exists())
+
+    def test_other_user_cannot_edit_post(self):
+        self.sign_in_as(self.other_user)
+
+        response = self.client.post(
+            reverse("mapViewer:edit_post", args=[self.post.pk]),
+            {
+                "title": "Unauthorized edit",
+                "description": "Unauthorized",
+                "content": "Unauthorized",
+                "tags": [],
+            },
+        )
+
+        self.assertEqual(response.status_code, 403)
+
+        self.post.refresh_from_db()
+        self.assertEqual(self.post.title, "Original Post")
+
+    def test_other_user_cannot_delete_post(self):
+        self.sign_in_as(self.other_user)
+
+        response = self.client.post(
+            reverse("mapViewer:delete_post", args=[self.post.pk])
+        )
+
+        self.assertEqual(response.status_code, 403)
+        self.assertTrue(MapPost.objects.filter(pk=self.post.pk).exists())
+
+    def test_signed_out_user_cannot_edit_or_delete_post(self):
+        edit_response = self.client.post(
+            reverse("mapViewer:edit_post", args=[self.post.pk]),
+            {
+                "title": "Unauthorized edit",
+                "description": "Unauthorized",
+                "content": "Unauthorized",
+                "tags": [],
+            },
+        )
+
+        self.assertEqual(edit_response.status_code, 302)
+        self.assertIn(reverse("account:signin"), edit_response.url)
+
+        delete_response = self.client.post(
+            reverse("mapViewer:delete_post", args=[self.post.pk])
+        )
+
+        self.assertEqual(delete_response.status_code, 302)
+        self.assertIn(reverse("account:signin"), delete_response.url)
+        self.assertTrue(MapPost.objects.filter(pk=self.post.pk).exists())
+
+    def test_signed_in_user_cannot_edit_guest_post(self):
+        self.sign_in_as(self.other_user)
+
+        guest_post = MapPost.objects.create(
+            title="Guest Post",
+            content="Guest content",
+            description="Guest description",
+            author=None,
+            geoCode={"lat": 38.98, "lng": -76.49},
+            visibility=1,
+        )
+
+        response = self.client.post(
+            reverse("mapViewer:edit_post", args=[guest_post.pk]),
+            {
+                "title": "Unauthorized edit",
+                "description": "Unauthorized",
+                "content": "Unauthorized",
+                "tags": [],
+            },
+        )
+
+        self.assertEqual(response.status_code, 403)
+
+        guest_post.refresh_from_db()
+        self.assertEqual(guest_post.title, "Guest Post")

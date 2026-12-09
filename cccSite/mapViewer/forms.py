@@ -196,6 +196,24 @@ class MakePostForm(forms.Form):
         return cleaned_data
 
 
+class EditPostForm(forms.Form):
+    title = forms.CharField(max_length=100, label="Title")
+    description = forms.CharField(
+        label="Description",
+        widget=forms.Textarea,
+    )
+    content = forms.CharField(
+        label="Content",
+        widget=forms.Textarea,
+    )
+    tags = forms.ModelMultipleChoiceField(
+        queryset=MapTag.objects.all(),
+        widget=forms.CheckboxSelectMultiple,
+        label="Tags",
+        required=False,
+    )
+
+
 class PostCommentForm(forms.Form):
     content = forms.CharField(
         label="",
