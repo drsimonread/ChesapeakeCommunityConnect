@@ -1,4 +1,4 @@
-Meeting 10/4/23 \-\> Lily, Kylie, Shameer
+Meeting 10/4/23 
 
 1\) The current purpose of the website is to highlight positive work being done in relation to environmental/sustainability projects with innovation and information sharing. Considering this, is a comment/discussion-based feature necessary to implement if it isn't contributing to the purpose of the website? This would include taking an approach to "feature" or "highlight" individual researchers and organizations in a database approach rather than initiating conversation alongside the posts with the chance of most not contributing to the goal. 
 
