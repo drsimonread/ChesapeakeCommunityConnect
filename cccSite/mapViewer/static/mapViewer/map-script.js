@@ -366,6 +366,13 @@ function setUpMapFilter() {
         filterTopicList();
     });
     document.getElementById("topic-search")?.addEventListener("input", filterTopicList);
+    // Escape clears the topic search and brings back the full topic list
+    document.getElementById("topic-search")?.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !event.target.value) return;
+        event.preventDefault();
+        event.target.value = "";
+        filterTopicList();
+    });
     document.getElementById("clear-filters")?.addEventListener("click", (event) => {
         event.preventDefault();
         document.getElementById("id_q").value = "";
