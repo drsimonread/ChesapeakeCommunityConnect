@@ -53,7 +53,7 @@ python3 manage.py runserver 8080
 
 ### 1. Check disk space
 
-Open a terminal on the VM. Since VS Code can't connect, use SSH from a terminal on your computer, or the SSH button for the VM in the Google Cloud console. You should see a prompt like `rchulvey@cosc-401-vm1:~$`.
+Open a terminal on the VM. Since VS Code can't connect, use SSH from a terminal on your computer, or the SSH button for the VM in the Google Cloud console.
 
 ```
 df -h ~
