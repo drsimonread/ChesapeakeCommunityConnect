@@ -14,7 +14,9 @@
     <a href="{% url 'Janitor:default' %}"{% if current == 'default' %} aria-current="page"{% endif %}>Overview</a>
     <a href="{% url 'Janitor:pending_posts' %}"{% if current == 'pending_posts' %} aria-current="page"{% endif %}>Pending posts</a>
     <a href="{% url 'Janitor:reportList' %}"{% if current == 'reportList' %} aria-current="page"{% endif %}>Reports</a>
-        {%if rank == 98 or rank == 99%}<li><a class="button" href="{% url 'Janitor:comment_list' %}">Manage Comments</a></li>{%endif%}
+    {% if rank == 98 or rank == 99 %}
+      <a href="{% url 'Janitor:comment_list' %}"{% if current == 'comment_list' %} aria-current="page"{% endif %}>Manage comments</a>
+    {% endif %}
     <a href="{% url 'Janitor:messageList' %}"{% if current == 'messageList' %} aria-current="page"{% endif %}>Contact requests</a>
     <a href="{% url 'Janitor:tagList' %}"{% if current == 'tagList' %} aria-current="page"{% endif %}>Manage tags</a>
     {% if request.moderation_rank == 99 %}
