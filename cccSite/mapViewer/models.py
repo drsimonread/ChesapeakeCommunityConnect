@@ -41,6 +41,19 @@ class MapPost(models.Model):
     def get_absolute_url(self):
         return reverse("mapViewer:post_detail", args=[str(self.pk)])
 
+class Bookmark(models.Model):
+    member = models.ForeignKey(Member, on_delete=models.CASCADE, related_name="bookmarks")
+    post = models.ForeignKey(MapPost, on_delete=models.CASCADE, related_name="bookmarks")
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("-created",)
+        constraints = [
+            models.UniqueConstraint(fields=["member", "post"], name="unique_member_post_bookmark"),
+        ]
+
+    def __str__(self):
+        return f"{self.member} bookmarked {self.post}"
 
 class PostComment(models.Model):
     post = models.ForeignKey(MapPost, on_delete=models.CASCADE, related_name="comments")

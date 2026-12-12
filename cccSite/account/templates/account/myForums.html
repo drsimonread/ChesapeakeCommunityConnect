@@ -100,14 +100,30 @@
         {% endfor %}
       </div>
 
-      <button type="button" class="accordion accordion--bookmarked" aria-expanded="false" aria-controls="bookmarked-forums-panel" id="acc-bookmarked">
+            <button type="button" class="accordion accordion--bookmarked" aria-expanded="false" aria-controls="bookmarked-forums-panel" id="acc-bookmarked">
         <span class="accordion__lead"><i class="bx bx-bookmark" aria-hidden="true"></i></span>
         <span class="accordion__label">Bookmarked forums</span>
-        <span class="accordion__badge">0</span>
+        <span class="accordion__badge">{{ bookmarked|length }}</span>
         <span class="accordion__chevron" aria-hidden="true"><i class="bx bx-chevron-down"></i></span>
       </button>
       <div class="panel" id="bookmarked-forums-panel" role="region" aria-labelledby="acc-bookmarked">
-        <p class="empty-msg">Bookmarking is not available yet.</p>
+        {% if not bookmarked %}
+          <p class="empty-msg">You have not bookmarked any forums yet.</p>
+        {% endif %}
+        {% for item in bookmarked %}
+          <div class="forum-row">
+            <div class="forum-row__main">
+              <p class="forum-row__title">{{ item.title }}</p>
+              <p class="forum-row__desc">{{ item.description }}</p>
+            </div>
+            <a class="account-btn account-btn--primary account-btn--compact" href="{{ item.get_absolute_url }}">View</a>
+            <form method="post" action="{% url 'account:toggle_bookmark' item.pk %}">
+              {% csrf_token %}
+              <input type="hidden" name="next" value="{% url 'account:my_forums' %}">
+              <button type="submit" class="account-btn account-btn--compact">Remove</button>
+            </form>
+          </div>
+        {% endfor %}
       </div>
     </div>
   </div>

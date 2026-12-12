@@ -52,6 +52,16 @@
         </details>
         {% endif %}
 
+        {% if post.visibility == 1 %}
+        <form method="post" action="{% url 'account:toggle_bookmark' post.pk %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.path }}">
+            <button type="submit" class="button">
+                {% if is_bookmarked %}Remove bookmark{% else %}Bookmark this forum{% endif %}
+            </button>
+        </form>
+        {% endif %}
+
         {% if hasReported %}
         <p class="report-success" role="status">Your report has been received.</p>
         {% else %}

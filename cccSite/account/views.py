@@ -162,7 +162,7 @@ def google_signin(request):
     if session_member is None:
         request.session.pop("password_authenticated_at", None)
     return JsonResponse({"success": True})
-from mapViewer.models import MapPost, PostComment
+from mapViewer.models import MapPost, PostComment, Bookmark
 from .forms import CreateForumForm, SearchAccountForm
 from urllib.parse import urlencode
 from string import ascii_uppercase
@@ -746,16 +746,45 @@ def make_forum(request):
 def create_forum(request):
     return make_forum(request)
 
+@require_POST
+def toggle_bookmark(request, post_id):
+    post = get_object_or_404(MapPost, pk=post_id)
+    next_url = request.POST.get("next", "")
+    if not url_has_allowed_host_and_scheme(
+        next_url,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        next_url = post.get_absolute_url
+
+    member = _signed_in_member(request)
+    if member is None:
+        return redirect(reverse("account:signin") + "?" + urlencode({"next": next_url}))
+
+    existing = Bookmark.objects.filter(member=member, post=post)
+    if existing.exists():
+        existing.delete()
+    elif post.visibility == 1:  # only approved forums can be newly bookmarked
+        Bookmark.objects.get_or_create(member=member, post=post)
+    return redirect(next_url)
+
 def my_forums(request):
     if request.session.get("rank", 0) == 0:
         return redirect(reverse("account:signin"))
 
     member = Member.objects.get(pk=request.session["user"])
     posts = MapPost.objects.filter(author=member).order_by("-created")
+    bookmarked = [
+        b.post for b in
+        Bookmark.objects.filter(member=member, post__visibility=1)
+        .select_related("post")
+        .order_by("-created")
+    ]
     return render(request, "account/myForums.html", {
         "vis": posts.filter(visibility=1),
         "pend": posts.filter(visibility=0),
         "den": posts.filter(visibility=-1),
+        "bookmarked": bookmarked,
         "forum_just_submitted": request.GET.get("success") == "1",
         "forum_just_updated": request.GET.get("updated") == "1",
     })

@@ -586,6 +586,12 @@ def post_detail(request, want):
                     "comment_count": len(comments),
                     "nearby_posts": _nearby_posts(lookAt),
                     "can_manage_post": is_author,
+                    "is_bookmarked": (
+                        session_member_id is not None
+                        and Bookmark.objects.filter(
+                            member_id=session_member_id, post=lookAt
+                        ).exists()
+                    ),
                 },
             )
 
