@@ -1,0 +1,78 @@
+.moderation {
+    width: min(70rem, calc(100% - 2rem));
+    margin: 2rem auto 3rem;
+    overflow-wrap: anywhere;
+}
+
+.moderation-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #c9d2e1;
+}
+
+.moderation-nav a {
+    color: var(--smcm-navy);
+}
+
+.moderation-nav a[aria-current="page"] {
+    background-color: var(--smcm-gold);
+    font-weight: bold;
+}
+
+.moderation-queues {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 1rem;
+}
+
+.moderation-card,
+.moderation-item,
+.pending-post {
+    display: block;
+    padding: 1rem 1.25rem;
+    border: 1px solid #c9d2e1;
+    border-radius: 0.5rem;
+    background-color: #f6f8fc;
+}
+
+.moderation-card {
+    border-top: 0.25rem solid var(--smcm-navy);
+    color: inherit;
+    text-decoration: none;
+}
+
+.moderation-card:hover,
+.moderation-card:focus-visible {
+    border-color: var(--smcm-navy);
+    background-color: #edf1f8;
+}
+
+.moderation-card h2,
+.pending-post h2 {
+    margin: 0;
+}
+
+.moderation-card h2 {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+.moderation-card p {
+    margin: 0.25rem 0 0;
+}
+
+.moderation-item,
+.pending-post {
+    margin-block: 0.75rem;
+}
+
+.moderation-item summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.moderation-item form {
+    margin-top: 0.75rem;
+}

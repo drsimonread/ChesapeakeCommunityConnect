@@ -1,0 +1,75 @@
+:root {
+    /* Palette */
+    --palette-navy: #00205c;
+    --palette-navy-deep: #00163f;
+    --palette-blue: #0b3d7a;
+    --palette-gold: #f3c10d;
+    --palette-gold-soft: #fff8d6;
+    --palette-white: #ffffff;
+    --palette-ink: #1e293b;
+    --palette-slate: #64748b;
+    --palette-gray: #94a3b8;
+    --palette-border: #cbd5e1;
+    --palette-mist: #f1f5f9;
+    --palette-cloud: #f8fafc;
+    --palette-shadow: #dce3ec;
+    --palette-danger: #b42318;
+    --palette-danger-soft: #fef2f2;
+    --palette-success: #14532d;
+    --palette-success-soft: #f0fdf4;
+
+    /* Semantic colors */
+    --color-text: var(--palette-ink);
+    --color-text-muted: var(--palette-slate);
+    --color-text-inverse: var(--palette-white);
+    --color-surface: var(--palette-white);
+    --color-surface-muted: var(--palette-cloud);
+    --color-surface-tint: var(--palette-mist);
+    --color-border: var(--palette-border);
+    --color-shadow: var(--palette-shadow);
+    --color-brand: var(--palette-navy);
+    --color-brand-deep: var(--palette-navy-deep);
+    --color-brand-mid: var(--palette-blue);
+    --color-link: var(--palette-navy);
+    --color-link-hover: var(--palette-blue);
+    --color-focus: var(--palette-gold);
+    --color-focus-surface: var(--palette-gold-soft);
+    --color-danger: var(--palette-danger);
+    --color-danger-surface: var(--palette-danger-soft);
+    --color-success: var(--palette-success);
+    --color-success-surface: var(--palette-success-soft);
+
+    /* Font stacks */
+    --font-family-serif: "Baskerville", Georgia, serif;
+    --font-family-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    /* Type scale */
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.125rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.5rem;
+    --font-size-3xl: 1.875rem;
+    --font-size-4xl: 2.25rem;
+
+    /* Spacing scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* Radii */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 0.75rem;
+    --radius-xl: 1rem;
+    --radius-2xl: 1.25rem;
+    --radius-pill: 9999px;
+}
+
+/* Breakpoints: 30rem (480px), 32.5rem (520px), 40rem (640px), 48rem (768px), 50rem (800px), 53.125rem (850px). */

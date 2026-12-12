@@ -12,33 +12,31 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 
 from pathlib import Path
 import os
+from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
 from django.conf.global_settings import SECURE_CROSS_ORIGIN_OPENER_POLICY, SECURE_REFERRER_POLICY
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR =  Path(__file__).resolve().parent.parent
 
-# Add or modify the STATIC_URL setting to specify the URL for static files
-STATIC_URL = '/static/'
-STATIC_ROOT = 'static'
-
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'static'),
-]
+# Load private environment variables from the local .env file
+load_dotenv(BASE_DIR / ".env")
+CCCSITE_MODE = os.getenv('CCCSITE_MODE', 'development')
 
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups" 
-SECURE_REFERRER_POLICY = "same-origin-no-downgrade" # this
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
+#BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-rak*1&oe)cu7moh&u+(bq62$&taj$7gdx9-^48-4zs)v*v#_1f'
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or "django-insecure-development-only-key"
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID") or "316865720473-94ccs1oka6ev4kmlv5ii261dirvjkja0.apps.googleusercontent.com"
+DEBUG = CCCSITE_MODE == 'development'
 
 ALLOWED_HOSTS = ['smcm-map-project.ue.r.appspot.com','localhost','127.0.0.1']
 
@@ -60,6 +58,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -81,12 +80,25 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'mapViewer.context_processors.unread_notification_count',
             ],
         },
     },
 ]
 
-GOOGLE_API_KEY = 'AIzaSyDObg89VOn66Pt_0l03pHwKWBdGmPdTX9A'
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
+
+# email, used for password reset links (issue #71).
+# by default emails are printed in the runserver terminal instead of being sent, so this works with no setup.
+# to really send email (e.g. on the live site), set these in .env; see .env.example
+EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+EMAIL_HOST = os.getenv("EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "true").lower() == "true"
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Chesapeake Community Connect <noreply@localhost>")
+PASSWORD_RESET_TIMEOUT = 60 * 60  # password reset links expire after 1 hour
 
 
 WSGI_APPLICATION = 'cccSite.wsgi.application'
@@ -95,12 +107,42 @@ WSGI_APPLICATION = 'cccSite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+if CCCSITE_MODE == 'development':
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': os.getenv('CCCSITE_SQLITE_DB') or BASE_DIR / 'db.sqlite3',
+        }
     }
-}
+elif CCCSITE_MODE == 'production':
+    required_db_vars = ('MARIADB_HOST', 'MARIADB_NAME', 'MARIADB_USER', 'MARIADB_PASSWORD')
+    missing_db_vars = [name for name in required_db_vars if not os.getenv(name, '').strip()]
+    if missing_db_vars:
+        raise ImproperlyConfigured('Missing or empty MariaDB settings: ' + ', '.join(missing_db_vars))
+    if any(char.isspace() for char in os.environ['MARIADB_HOST']):
+        raise ImproperlyConfigured('MARIADB_HOST must not contain whitespace')
+
+    db_port = os.getenv('MARIADB_PORT', '3306')
+    if not db_port.isascii() or not db_port.isdecimal() or len(db_port) > 5 or not 1 <= int(db_port) <= 65535:
+        raise ImproperlyConfigured('MARIADB_PORT must be an integer between 1 and 65535')
+
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'HOST': os.environ['MARIADB_HOST'],
+            'PORT': int(db_port),
+            'NAME': os.environ['MARIADB_NAME'],
+            'USER': os.environ['MARIADB_USER'],
+            'PASSWORD': os.environ['MARIADB_PASSWORD'],
+            'OPTIONS': {
+                'charset': 'utf8mb4',
+                'connect_timeout': 5,
+                'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+            },
+        }
+    }
+else:
+    raise ImproperlyConfigured('CCCSITE_MODE must be development or production')
 
 
 # Password validation
@@ -138,9 +180,11 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
-STATICFILES_DIRS = [BASE_DIR/'cccSite'/'static']
-
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'static'
+STATICFILES_DIRS = [BASE_DIR / 'cccSite' / 'static']
+# Serve the current source assets without requiring a separate collection step.
+WHITENOISE_USE_FINDERS = True
 
 # media files (user uploaded images and files)
 

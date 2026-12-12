@@ -1,0 +1,15 @@
+{% extends "Janitor/AdminBase.html" %}
+
+{% block adminFunc %}
+<h1>Moderation dashboard</h1>
+<div class="moderation-queues">
+  <a class="moderation-card" href="{% url 'Janitor:pending_posts' %}">
+    <h2>Pending posts</h2>
+    <p>{{ pending_count }} post{{ pending_count|pluralize }} awaiting review</p>
+  </a>
+  <a class="moderation-card" href="{% url 'Janitor:reportList' %}">
+    <h2>Reports</h2>
+    <p>{{ report_count }} open report{{ report_count|pluralize }} across posts, comments, and users</p>
+  </a>
+</div>
+{% endblock %}

@@ -1,10 +1,18 @@
-{%extends "Janitor/AdminBase.html"%}
+{% extends "Janitor/AdminBase.html" %}
+
+{% block moderation_title %}Manage users{% endblock %}
 
 {% block adminFunc %}
-{%for item in members %}
-<button class="accordion">{{item.user.name}} ({{item.user.email}}) - Rank: {{item.user.get_ranking_display}} - Visible Posts: {{item.goodposts}} - Reports: {{item.reports}}</button>
-<div class="panel">
-    <p>View Account Page/<a class="button" href="{{item.user.get_admin_url}}">Manage User</a></p>
-</div>
-{%endfor%}
-{% endblock adminFunc %}
+<h1>Manage users</h1>
+{% for item in members %}
+  <details class="moderation-item">
+    <summary>{{ item.user.name }} ({{ item.user.email }}) · {{ item.user.get_ranking_display }} · Visible Posts: {{ item.goodposts }} · Reports: {{ item.reports }}</summary>
+    <p>
+      <a href="{{ item.user.get_absolute_url }}">View profile</a>
+      <a class="button" href="{{ item.user.get_admin_url }}">Manage user</a>
+    </p>
+  </details>
+{% empty %}
+  <p>No other users.</p>
+{% endfor %}
+{% endblock %}

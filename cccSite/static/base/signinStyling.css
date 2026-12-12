@@ -1,57 +1,614 @@
-.heading {
-    text-align: center;
-    align-items: center;
-    background-color: #f3c10d;
-    color: #00205c;
-    border-radius: 10px;
+/* =====================================================
+   SIGN-IN AND ACCOUNT CREATION
+   ===================================================== */
+
+.account-form-page,
+.account-form-page * {
+    box-sizing: border-box;
 }
 
-.g_id_signin {
-    width: 70%;
-    margin: auto;
-    padding: 10px;
-    
-    /*rounded edges for container*/
-    border-radius: 20px;
-}
-
-.create_an_account{
-    width: 70%;
-    margin: auto;
-    padding: 10px;
-    
-    /*rounded edges for container*/
-    border-radius: 20px;
-}
-.containerS1 {
-    margin: 0px 0% 0px 4%;
-    padding-bottom: 20px;
-    width: 100%;
-    align-items: center;
-}
-
-.containerS2 {
-    /*centers div*/
-    margin: 0px 0% 0px 3.5%;
-
-    padding: 10px;
-    width: 100%;
-
-    /*rounded edges for container*/
-    border-radius: 5px;
-}
-
-.wrapperS1,.wrapperS2 {
-    padding: 10px;
+.account-form-page {
     width: 90%;
-    border-radius: 5px;
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-brand);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 4px 14px var(--color-shadow);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
 }
 
-#create-an-account{
-    width: 70%;
-    margin: auto;
+.account-form-heading {
+    margin: 0 0 25px;
+    padding: 15px;
+    background-color: var(--color-focus);
+    border-radius: var(--radius-md);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+    font-size: 30px;
+    text-align: center;
+}
+
+.account-form {
+    width: 100%;
+    margin: 0 auto;
+}
+
+.form-field {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--color-brand);
+    font-size: 18px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.account-form-input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-brand);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+    font-size: 16px;
+}
+
+.account-form-input:focus {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.account-form-error {
+    margin: 0 0 20px;
+    padding: 12px;
+    border: 1px solid var(--color-danger);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-danger);
+    text-align: center;
+}
+
+.account-form-success {
+    margin: 0 0 20px;
+    padding: 12px;
+    border: 1px solid var(--color-success);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-success);
+    text-align: center;
+}
+
+.account-form-intro {
+    margin: 0 0 20px;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.account-form-link {
+    display: block;
+    margin-top: 15px;
+    color: var(--color-brand);
+    text-align: center;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px auto 5px;
+}
+
+.form-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 170px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 2px solid var(--color-focus);
+    border-radius: var(--radius-md);
+    background-color: var(--color-focus);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+    font-size: 17px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.form-button:hover {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-text-inverse);
+    text-decoration: none;
+}
+
+.form-button--secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+}
+
+.form-button--secondary:hover {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-text-inverse);
+}
+
+/* Original sign-in landing page */
+.containerS1,
+.containerS2 {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 25px auto;
     padding: 10px;
-    
-    /*rounded edges for container*/
-    border-radius: 20px;
+}
+
+.wrapperS1,
+.wrapperS2 {
+    width: 90%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: var(--radius-lg);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+}
+
+.heading {
+    margin: 0 0 20px;
+    padding: 15px;
+    border-radius: var(--radius-md);
+    background-color: var(--color-focus);
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+    text-align: center;
+}
+
+.google-signin-widget,
+.g_id_signin {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 15px auto;
+}
+
+.signin-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    margin: 20px auto;
+}
+
+#Signin,
+#create-an-account {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 190px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 2px solid var(--color-focus);
+    border-radius: var(--radius-md);
+    background-color: var(--color-focus);
+    color: var(--color-brand);
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#Signin:hover,
+#create-an-account:hover {
+    background-color: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-text-inverse);
+    text-decoration: none;
+}
+
+.containerS2 p {
+    color: var(--color-brand);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.contributors-signin-prompt {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+}
+
+.contributors-signin-prompt .wrapperS1 {
+    width: 90%;
+    margin: 0 auto;
+}
+
+.contributors-signin-prompt #Signin {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: var(--radius-md);
+    background-color: var(--color-focus);
+    color: var(--color-brand);
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.contributors-signin-prompt #Signin:hover {
+    background-color: var(--color-brand-mid);
+    color: var(--color-text-inverse);
+    text-decoration: none;
+}
+
+.contributors-signin-message {
+    display: block;
+    width: 100%;
+    margin: 1rem auto;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.contributors-signin-link {
+    display: none;
+}
+
+.dir-search__alphabet {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1rem;
+    padding: 1rem 1.15rem;
+    border: 2px solid var(--color-focus);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, var(--color-brand) 0%, var(--color-brand-mid) 100%);
+    box-shadow: 0 6px 20px var(--color-shadow);
+}
+
+.dir-search__alphabet-label {
+    color: var(--color-text-inverse);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dir-search__alphabet-link {
+    color: var(--color-text-inverse);
+    font-weight: 700;
+}
+
+.dir-search__alphabet-link:hover,
+.dir-search__alphabet-link.is-active {
+    background: var(--color-focus);
+    color: var(--color-brand);
+}
+
+.dir-search__sort-field {
+    flex: 0 1 16rem;
+}
+
+.dir-search__sort-field select {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.85rem;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text);
+    font-size: 0.9375rem;
+}
+
+.dir-search__sort-field select:focus {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    padding: 15px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 1px 4px var(--color-shadow);
+}
+
+.search-form input,
+.search-form select {
+    width: 100%;
+    padding: 0.7em;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-size: 15px;
+}
+
+#search-btn {
+    padding: 0.7em 1.2em;
+    border: 0;
+    border-radius: var(--radius-md);
+    background-color: var(--color-focus);
+    color: var(--color-brand);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.25s ease, transform 0.15s ease;
+    box-shadow: 0 1px 4px var(--color-shadow);
+}
+
+#search-btn:hover {
+    background-color: var(--color-focus-surface);
+    transform: translateY(-2px);
+}
+
+.user-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.user-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 12px;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-surface);
+    transition: background-color 0.25s ease;
+}
+
+.user-item:hover {
+    background-color: var(--color-surface-tint);
+}
+
+.user-details {
+    min-width: 0;
+}
+
+.user-link {
+    color: var(--color-brand-mid);
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.user-link:hover {
+    color: var(--color-link-hover);
+}
+
+.user-about {
+    margin: 0.35rem 0 0;
+    color: var(--color-text-muted);
+    white-space: pre-wrap;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.forum-count {
+    padding: 4px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-tint);
+    color: var(--color-text-muted);
+    font-size: 14px;
+}
+
+/* Sign-in landing page cards */
+.signin-layout,
+.signin-layout * {
+    box-sizing: border-box;
+}
+
+.signin-layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    width: 92%;
+    max-width: 900px;
+    margin: 40px auto;
+    align-items: stretch;
+}
+
+.signin-card {
+    padding: 24px;
+    border: 1px solid var(--color-brand);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: 0 10px 24px var(--color-shadow);
+    color: var(--color-brand);
+    font-family: var(--font-family-sans);
+    text-align: center;
+}
+
+.signin-card .heading {
+    margin: 4px 0 18px;
+    padding: 0 0 10px;
+    border-bottom: 2px solid var(--color-focus);
+    border-radius: 0;
+    background: none;
+    color: var(--color-brand);
+    font-family: var(--font-family-serif);
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.signin-card p {
+    margin: 0 0 14px;
+    color: var(--color-brand);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.signin-card a:not(.button) {
+    color: var(--color-link);
+    text-decoration: underline;
+}
+
+.signin-card--info p {
+    text-align: left;
+}
+
+.signin-card .button,
+.signin-card .signin-actions #create-an-account {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 11px 18px;
+    border: 1px solid var(--color-brand);
+    border-radius: var(--radius-md);
+    background: var(--color-focus);
+    color: var(--color-brand);
+    font-family: var(--font-family-sans);
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.signin-card .button:hover,
+.signin-card .signin-actions #create-an-account:hover {
+    background: var(--color-focus-surface);
+    border-color: var(--color-brand);
+    color: var(--color-brand);
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.signin-card .third-party-choice {
+    display: flex;
+    min-width: 220px;
+    margin: 8px auto 12px;
+}
+
+.signin-card .third-party-choice-status {
+    margin: 0 0 12px;
+    font-size: 13px;
+}
+
+.signin-card .google-signin-widget {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin: 12px auto;
+}
+
+.signin-card .signin-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin: 16px auto 0;
+}
+
+.signin-card .signin-actions .button,
+.signin-card .signin-actions #create-an-account {
+    flex: 1 1 0;
+    width: auto;
+    max-width: 200px;
+}
+
+@media (max-width: 600px) {
+    .account-form-page {
+        width: 94%;
+        margin: 20px auto;
+        padding: 20px 15px;
+    }
+
+    .account-form-heading {
+        font-size: 25px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-button {
+        width: 100%;
+    }
+
+    .wrapperS1,
+    .wrapperS2 {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .containerS1,
+    .containerS2 {
+        padding: 5px;
+    }
+
+    #Signin,
+    #create-an-account {
+        width: 100%;
+    }
+
+    .search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .user-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    .signin-layout {
+        grid-template-columns: minmax(0, 1fr);
+        width: 94%;
+        gap: 20px;
+    }
+
+    .signin-card .signin-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .signin-card .signin-actions .button,
+    .signin-card .signin-actions #create-an-account {
+        max-width: none;
+    }
 }

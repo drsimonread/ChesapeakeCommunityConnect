@@ -1,44 +1,47 @@
-{%extends "Janitor/AdminBase.html"%}
+{% extends "Janitor/AdminBase.html" %}
+
+{% block moderation_title %}Reports{% endblock %}
 
 {% block adminFunc %}
-{{msg}}<br>
-Post Reports <br>
-{%if pList%}
-{%for entry in pList %}
-<button class="accordion">{{entry.0.title}} - {{entry.0.num_reports}} Reports <form action="{%url 'Janitor:reportList' %}" method="post">{%csrf_token%}
-    <input type="hidden" name= "type" value="post">
-    <input type="hidden" name= "pk" value="{{entry.0.pk}}">
-    <input type="submit" value="Clear Reports">
-</form></button>
-<div class="panel">
-    {%for item in entry.1%}
-    <p>{{item.reason}}</p>
-    {%endfor%}
-    <button>Manage Post</button>
-</div>
-{%endfor%}
-{%else%}
-No reports!
-{%endif%}
-<br>User Reports <br>
-{%if uList%}
-{%for entry in uList %}
-<button class="accordion">{{entry.0.name}} - {{entry.0.num_reports}} Reports <form action="{%url 'Janitor:reportList' %}" method="post">{%csrf_token%}
-    <input type="hidden" name= "type" value="user">
-    <input type="hidden" name= "pk" value="{{entry.0.pk}}">
-    <input type="submit" value="Clear Reports">
-</form></button> 
+<h1>Reports</h1>
+{% if msg %}
+  <p role="status">{{ msg }}</p>
+{% endif %}
 
-<div class="panel">
-    {%for item in entry.1%}
-        <p>{{item.reason}}</p>
-    {%endfor%}
-    <button>Manage User</button>
-    </div>
-</div>
-{%endfor%}
-{%else%}
-No reports!
-{%endif%}
+<h2>Post reports</h2>
+{% for post, reports in pList %}
+  <details class="moderation-item">
+    <summary>{{ post.title }} · {{ post.num_reports }} report{{ post.num_reports|pluralize }}</summary>
+    <a href="{{ post.get_absolute_url }}">View post</a>
+    {% include "Janitor/reportActions.html" with target=post report_type="post" %}
+  </details>
+{% empty %}
+  <p>No post reports.</p>
+{% endfor %}
 
-{% endblock adminFunc %}
+<h2>Comment reports</h2>
+{% for comment, reports in cList %}
+  <details class="moderation-item">
+    <summary>{{ comment.author }} on {{ comment.post.title }} · {{ comment.num_reports }} report{{ comment.num_reports|pluralize }}</summary>
+    <p>{{ comment.content|linebreaksbr }}</p>
+    <a href="{{ comment.post.get_absolute_url }}#comment-{{ comment.pk }}">View comment</a>
+    {% include "Janitor/reportActions.html" with target=comment report_type="comment" %}
+  </details>
+{% empty %}
+  <p>No comment reports.</p>
+{% endfor %}
+
+<h2>User reports</h2>
+{% for member, reports in uList %}
+  <details class="moderation-item">
+    <summary>{{ member.name }} · {{ member.num_reports }} report{{ member.num_reports|pluralize }}</summary>
+    <a href="{{ member.get_absolute_url }}">View profile</a>
+    {% if request.moderation_rank == 99 %}
+      <a href="{{ member.get_admin_url }}">Manage user</a>
+    {% endif %}
+    {% include "Janitor/reportActions.html" with target=member report_type="user" %}
+  </details>
+{% empty %}
+  <p>No user reports.</p>
+{% endfor %}
+{% endblock %}

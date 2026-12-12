@@ -2,57 +2,44 @@
 {%block accHead%}
 {% load static %}
 
-<script src="https://accounts.google.com/gsi/client" async></script>
 <link rel="stylesheet" type="text/css" href="{% static 'base/signinStyling.css' %}">
 <title>Chesapeake Community Connect - Sign In</title>
 {%endblock accHead%}
 {% block accountFunc %}
-<!--initializes (?) the google API. will need to change the data-login_uri for live site-->
 <div class="body">
-     <div id="g_id_onload" data-client_id="316865720473-94ccs1oka6ev4kmlv5ii261dirvjkja0.apps.googleusercontent.com"
-          data-context="signin" data-ux_mode="popup" data-login_uri="http://localhost:8080/account/authG/"
+          <div id="g_id_onload" data-client_id="{{ google_client_id }}"
+          data-context="signin" data-ux_mode="popup" data-login_uri="{{ google_auth_url }}"
           data-auto_prompt="false">
      </div>
-     <div class="containerS1">
-          <div class="wrapperS1">
-               <h1 class="heading">
-                    Sign in with Google
-               </h1>
-               <!--google sign in button is rendered here-->
-               <div class="g_id_signin" data-type="standard" data-shape="rectangular" data-theme="outline"
-                    data-text="signin" data-size="large" data-logo_alignment="left">
+
+     <div class="signin-layout">
+          <section class="signin-card">
+               <h1 class="heading">Sign in with Google</h1>
+               {% include "privacy_notice_links.html" %}
+               <button type="button" class="button third-party-choice"
+                       data-google-identity-choice
+                       data-google-choice-status="google-signin-status">Continue with Google</button>
+               <p id="google-signin-status" class="third-party-choice-status" role="status" hidden></p>
+               <div class="g_id_signin google-signin-widget" data-type="standard" data-shape="rectangular" data-theme="outline"
+                    data-text="signin" data-size="large" data-logo_alignment="left" data-state="{{ next_url }}">
                </div>
-               <div class = "button" id = "create-an-account"  onclick="showAccountCreation()" style="display: block;">Create an Account</div>
-               
-          </div>
-     </div>
+               <div class="signin-actions">
+                    <a class="button" href="{% url 'account:signin_form' %}?next={{ next_url|urlencode }}">Sign In</a>
+                    <a class="button" id="create-an-account" href="{% url 'account:signup' %}">Create an Account</a>
+               </div>
+          </section>
 
-
-     <div class="containerS2">
-          <div class="wrapperS1">
-               <h1 class="heading">What it means to be a Contributor</h1>
+          <section class="signin-card signin-card--info">
+               <h2 class="heading">What it means to be a Contributor</h2>
                <p>
-                    Labore vel odit sint est omnis ea esse esse. Et voluptate occaecati sequi. Et sed cum explicabo quaerat
-                    aut. Atque qui placeat vitae delectus eaque similique. Eum quis quia ut delectus est earum sint ex. Qui
-                    cumque corrupti et et ullam dolorum ea. Minima ut iste ut. Similique explicabo amet repellat. Ipsa
-                    deserunt in similique animi aperiam consectetur. Unde itaque sint cumque incidunt nihil optio ea.
-                    Molestiae aut quam quasi omnis. Molestiae delectus doloribus reprehenderit aut suscipit. Quae inventore
-                    enim quod non non est. Recusandae vel omnis maiores. Debitis autem hic ipsam illo dicta quis. Rerum dolor
-                    quidem eos alias est quia deleniti. Recusandae doloremque eaque id ab suscipit exercitationem ducimus
-                    dignissimos. Quos consequuntur molestiae aperiam distinctio consequatur cupiditate incidunt est. Ducimus
-                    qui sunt a. Quae sunt odio soluta reiciendis.
+                    Contributors are essential to the Chesapeake Community Connect mission. By creating an account, contributors can
+                    share stories, projects, and updates that help build resilience across the Chesapeake region. They can create
+                    forums and posts, comment on other contributors' work, and help neighbors learn from one another. Every
+                    contribution strengthens community knowledge, supports local action, and brings people together around
+                    environmental solutions and shared opportunities for change.
                </p>
-          </div>
-         
+          </section>
      </div>
 </div>
 
-<script>
-     function showAccountCreation() {
-         const contactForm = document.getElementById("contact-form");
-         contactForm.style.display = "block";
-         const contactButton = document.getElementById("show-create-an-account-button");
-         contactButton.style.display = "none";
-     }
-</script>
 {% endblock accountFunc %}

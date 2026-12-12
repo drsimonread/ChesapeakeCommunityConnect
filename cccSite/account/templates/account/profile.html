@@ -1,0 +1,99 @@
+{% extends "account/accountBase.html" %}
+{% load static %}
+
+{% block accHead %}
+<title>{{ profile.name }} — Chesapeake Community Connect</title>
+{% endblock accHead %}
+
+{% block accountFunc %}
+<div class="contrib-page contrib-page--account" role="main" aria-labelledby="profile-page-title">
+  <header class="contrib-hero">
+    <div class="contrib-hero__inner">
+      <div class="contrib-hero__mark" aria-hidden="true"><i class="bx bx-user"></i></div>
+      <div class="contrib-hero__text">
+        <span class="contrib-hero__kicker">Community contributor</span>
+        <h1 id="profile-page-title" class="contrib-hero__title">{{ profile.name }}</h1>
+        <p class="contrib-hero__lede">Contributor profile</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="account-profile__card" aria-labelledby="profile-details-title">
+    <div class="account-profile__header">
+      <div class="account-profile__header-icon" aria-hidden="true"><i class="bx bx-id-card"></i></div>
+      <div class="account-profile__header-text">
+        <h2 id="profile-details-title" class="account-profile__card-title">Profile details</h2>
+      </div>
+    </div>
+
+    <div class="account-profile__body">
+      <div class="account-profile__avatar-wrap">
+        <div class="account-profile__avatar-ring">
+          <img class="account-profile__avatar" src="{{ profile.pic.url }}" alt="Profile image for {{ profile.name }}">
+        </div>
+      </div>
+
+      <div class="account-profile__details">
+        <dl class="account-profile__dl">
+          <div class="account-profile__dl-row">
+            <dt>Name</dt>
+            <dd>{{ profile.name }}</dd>
+          </div>
+          <div class="account-profile__dl-row">
+            <dt>Email</dt>
+            <dd>{{ profile.email }}</dd>
+          </div>
+        {% if profile.about %}
+        <h3 class="account-profile__about-title">About</h3>
+        <p class="account-profile__about-body">{{ profile.about }}</p>
+        {% else %}
+        <p class="account-profile__about-body account-profile__about--empty">No about information has been added yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="report-user-section">
+    <details class="report-panel">
+      <summary class="post-action-button">Report User</summary>
+      <form method="POST" action="{% url 'account:report_user' %}">
+        {% csrf_token %}
+        <label for="reason">Reason for Report:</label>
+        <textarea id="reason" name="reason" rows="4" required></textarea>
+        <input type="hidden" name="reported_user_id" value="{{ profile.id }}">
+        <button type="submit" class="post-action-button">Submit Report</button>
+      </form>
+    </details>
+  </section>
+   <section class="account-posts" aria-labelledby="account-posts-title">
+    <div class="account-posts__header">
+      <div>
+        <span class="account-posts__kicker">Community activity</span>
+        <h2 id="account-posts-title" class="account-posts__title">Visible forums</h2>
+      </div>
+    </div>
+    {% include "account/_visible_forum_filters.html" %}
+    {% if visible_posts %}
+    <ul class="account-posts__list">
+      {% for post in visible_posts %}
+      <li class="account-posts__item">
+        <div class="account-posts__body">
+          <h3 class="account-posts__post-title">{{ post.title }}</h3>
+          <p class="account-posts__description">{{ post.description }}</p>
+          <small class="account-posts__date">Posted {{ post.created|date:"F j, Y" }}</small>
+        </div>
+        <a class="account-posts__open" href="{{ post.get_absolute_url }}">Open forum <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      {% if has_forum_filters %}
+      <p class="account-posts__empty">No visible forums match these filters.</p>
+      {% else %}
+      <p class="account-posts__empty">Your visible forums will appear here.</p>
+      {% endif %}
+    {% endif %}
+  </section>
+</div>
+</div>
+{% endblock accountFunc %}

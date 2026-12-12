@@ -1,41 +1,29 @@
-{%extends "base/base.html"%}
-{%block head%}
+{% extends "base/base.html" %}
 {% load static %}
-<link rel="stylesheet" type="text/css" href="{% static 'Janitor/accordian.css' %}">
-<link href="https://unpkg.com/boxicons@2.1.1/css/boxicons.min.css" rel="stylesheet">
-<title>Chesapeake Community Connect - Admin</title>
-{%endblock head%}
-{% block content %}
-<div class="body">  
-  {%if rank > 1%}
-    <ul style="position:fixed;width: 15%;">
-        <li><a class="button" href="#home">Approve Posts</a></li>
-        <li><a class="button" href="{%url 'Janitor:tagList' %}">Manage Tags</a></li>
-        <li><a class="button" href="{% url 'Janitor:reportList' %}">Reports</a></li>
-        <li><a class="button" href="{% url 'Janitor:messageList'%}">Contact Requests</a></li>
-        {%if rank == 99%}<li><a class="button" href="{% url 'Janitor:memberList'%}">Manage Users</a></li>{%endif%}
-        <li><a class="button" href="#about">Export Data</a></li>
-    </ul>
-  {%endif%}
-  {%if rank > 1%}
-  <div style="margin-left:15%;padding:1px 16px;">
-    {%block adminFunc%} Welcome to the admin interface. {% endblock adminFunc %}
-  </div>
-</div>
-<script>
-  var acc = document.getElementsByClassName("accordion");
-  var i;
-  for (i = 0; i < acc.length; i++) {
-      acc[i].addEventListener("click", function () {
-          this.classList.toggle("active");
-          var panel = this.nextElementSibling;
-          if (panel.style.maxHeight) {
-              panel.style.maxHeight = null;
-          } else {
-              panel.style.maxHeight = panel.scrollHeight + "px";
-          }
-      });
-  }
 
-</script>
-{% endblock content %}
+{% block head %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="{% static 'Janitor/moderation.css' %}">
+<title>{% block moderation_title %}Moderation{% endblock %} | Chesapeake Community Connect</title>
+{% endblock %}
+
+{% block content %}
+<main class="moderation">
+  <nav class="moderation-nav" aria-label="Moderation">
+    {% with current=request.resolver_match.url_name %}
+    <a href="{% url 'Janitor:default' %}"{% if current == 'default' %} aria-current="page"{% endif %}>Overview</a>
+    <a href="{% url 'Janitor:pending_posts' %}"{% if current == 'pending_posts' %} aria-current="page"{% endif %}>Pending posts</a>
+    <a href="{% url 'Janitor:reportList' %}"{% if current == 'reportList' %} aria-current="page"{% endif %}>Reports</a>
+    {% if rank == 98 or rank == 99 %}
+      <a href="{% url 'Janitor:comment_list' %}"{% if current == 'comment_list' %} aria-current="page"{% endif %}>Manage comments</a>
+    {% endif %}
+    <a href="{% url 'Janitor:messageList' %}"{% if current == 'messageList' %} aria-current="page"{% endif %}>Contact requests</a>
+    <a href="{% url 'Janitor:tagList' %}"{% if current == 'tagList' %} aria-current="page"{% endif %}>Manage tags</a>
+    {% if request.moderation_rank == 99 %}
+      <a href="{% url 'Janitor:memberList' %}"{% if current == 'memberList' %} aria-current="page"{% endif %}>Manage users</a>
+    {% endif %}
+    {% endwith %}
+  </nav>
+  {% block adminFunc %}{% endblock %}
+</main>
+{% endblock %}

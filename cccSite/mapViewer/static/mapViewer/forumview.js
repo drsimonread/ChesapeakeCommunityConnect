@@ -26,6 +26,7 @@ function showSlides(n) {
 }
 
 async function initMap(){
+    document.getElementById("map").hidden = false;
     const address = locCode.formatted_address;
     const position = { lat: locCode.geometry.location.lat, lng: locCode.geometry.location.lng };
     map = new google.maps.Map(document.getElementById("map"), {
