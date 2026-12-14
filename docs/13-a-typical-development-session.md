@@ -159,7 +159,7 @@ Do not close the browser tab until the icon has changed; a VM left half-way thro
 
 ## What to do next
 
-Come back to this guide at the start of every session until the routine is second nature, and then keep "The short version" handy. For tutorials on the languages and tools themselves, see [14 Training resources](14-training-resources.md). To return to the list of guides, see [00 Start here](00-start-here.md).
+Come back to this guide at the start of every session until the routine is second nature, and then keep "The short version" handy. At the end of each iteration, check the record of your work with [16 Check your progress](16-check-your-progress.md). For tutorials on the languages and tools themselves, see [14 Training resources](14-training-resources.md). To return to the list of guides, see [00 Start here](00-start-here.md).
 
 ## Sources
 
