@@ -42,6 +42,15 @@ logger = logging.getLogger(__name__)
 # YOUR SPECIFIC CLIENT ID
 GOOGLE_CLIENT_ID = getattr(settings, "GOOGLE_CLIENT_ID", "")
 
+# signs a member in (issue #115). cycle_key() gives the visitor a new session id first, so an id someone
+# else planted or saw before sign-in (session fixation) is useless afterwards; the session's data is kept
+def start_member_session(request, member):
+    request.session.cycle_key()
+    request.session["rank"] = member.ranking
+    request.session["user"] = member.pk
+    request.session["name"] = member.name
+
+
 def google_signin(request):
     if request.method != "POST":
         return JsonResponse({"success": False}, status=405)
@@ -157,9 +166,7 @@ def google_signin(request):
                 )
             member = google_login.referTo
 
-    request.session["rank"] = member.ranking
-    request.session["user"] = member.pk
-    request.session["name"] = member.name
+    start_member_session(request, member)
     if session_member is None:
         request.session.pop("password_authenticated_at", None)
     return JsonResponse({"success": True})
@@ -169,6 +176,8 @@ from urllib.parse import urlencode
 from string import ascii_uppercase
 
 
+# where to go after signing in: ?next= is followed only if it stays on this site (issue #115), so a link
+# like /account/signin-form/?next=https://evil.example can't send someone to a look-alike site
 def safe_next_url(request, candidate):
     if candidate and url_has_allowed_host_and_scheme(
         candidate,
@@ -234,9 +243,7 @@ def signin_form(request):
                     "error": "This account is not ready to sign in. Contact an administrator for help.",
                     "next_url": next_url,
                 })
-            request.session["rank"] = member.ranking
-            request.session["user"] = member.pk
-            request.session["name"] = member.name
+            start_member_session(request, member)
             request.session["password_authenticated_at"] = time.time()
             spam_protection.clear("signin-user", username)
             return redirect(next_url)

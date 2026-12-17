@@ -67,6 +67,11 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# sessions (issue #115): signed-in visitors are signed out after this long without opening a page.
+# SESSION_SAVE_EVERY_REQUEST restarts the clock on every page, which makes it an idle time-out
+SESSION_COOKIE_AGE = 2 * 60 * 60  # two hours
+SESSION_SAVE_EVERY_REQUEST = True
+
 ROOT_URLCONF = 'cccSite.urls'
 
 TEMPLATES = [
