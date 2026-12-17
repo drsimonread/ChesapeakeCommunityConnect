@@ -11,6 +11,7 @@ from .forms import *
 from math import asin, cos, isfinite, radians, sin, sqrt
 from datetime import datetime
 from Janitor.forms import CommentRepForm, PostRepForm
+from cccSite import spam_protection
 import googlemaps
 from googlemaps.exceptions import ApiError, Timeout, TransportError
 import logging
@@ -374,9 +375,13 @@ def post_detail(request, want):
         reporter = PostRepForm(initial={"post": lookAt})
         comment_form = PostCommentForm()
 
+        # reports and comments are checked for bots and limited in how often they can be sent (issue #116)
         if request.method == "POST" and request.POST.get("action") == "report":
             reporter = PostRepForm(request.POST)
-            hasReported = reporter.is_valid()
+            spam_error = spam_protection.check_form(request, "report")
+            if spam_error:
+                reporter.add_error(None, spam_error)
+            hasReported = not spam_error and reporter.is_valid()
 
             if hasReported:
                 reporter.save()
@@ -390,7 +395,11 @@ def post_detail(request, want):
                 post=lookAt,
             ).first()
 
-            if reported_comment is None:
+            spam_error = spam_protection.check_form(request, "report")
+            if spam_error:
+                comment_report_form.add_error(None, spam_error)
+
+            elif reported_comment is None:
                 comment_report_form.add_error(
                     "comment",
                     "That comment is no longer available.",
@@ -460,8 +469,12 @@ def post_detail(request, want):
                 )
 
             comment_form = PostCommentForm(request.POST)
+            spam_error = spam_protection.check_form(request, "comment")
 
-            if lookAt.visibility != 1 or not lookAt.comments_enabled:
+            if spam_error:
+                comment_form.add_error(None, spam_error)
+
+            elif lookAt.visibility != 1 or not lookAt.comments_enabled:
                 comment_form.add_error(
                     None,
                     "Comments are disabled for this post.",

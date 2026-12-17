@@ -25,6 +25,7 @@ from django.utils.encoding import force_bytes, force_str
 from django.core.paginator import Paginator
 import logging
 import json
+from cccSite import spam_protection
 import smtplib
 import time
 from django.db import IntegrityError, transaction
@@ -190,6 +191,9 @@ def signin(request):
     })
 
 
+SIGNIN_LIMIT_PERIOD = spam_protection.SIGNIN_FAILURES_PER_USERNAME[1]
+
+
 def signin_form(request):
     next_url = safe_next_url(
         request,
@@ -201,6 +205,17 @@ def signin_form(request):
     if request.method == "POST":
         username = request.POST.get("username", "").strip()
         password = request.POST.get("password", "")
+        ip = spam_protection.client_ip(request)
+
+        # slow down password guessing (issue #116): after 5 wrong passwords for a username within a minute,
+        # or 20 from one address, further attempts are refused until the minute has passed
+        if (spam_protection.too_many("signin-user", username, *spam_protection.SIGNIN_FAILURES_PER_USERNAME)
+                or spam_protection.too_many("signin-ip", ip, *spam_protection.SIGNIN_FAILURES_PER_IP)):
+            return render(request, "account/signin_form.html", {
+                "error": "Too many sign-in attempts. Please wait a minute and try again.",
+                "next_url": next_url,
+            }, status=429)
+
         account = AccountCreation.objects.filter(
             username__iexact=username,
             status="accepted",
@@ -223,8 +238,11 @@ def signin_form(request):
             request.session["user"] = member.pk
             request.session["name"] = member.name
             request.session["password_authenticated_at"] = time.time()
+            spam_protection.clear("signin-user", username)
             return redirect(next_url)
 
+        spam_protection.record("signin-user", username, SIGNIN_LIMIT_PERIOD)
+        spam_protection.record("signin-ip", ip, SIGNIN_LIMIT_PERIOD)
         return render(request, "account/signin_form.html", {
             "error": "The username or password is incorrect.",
             "next_url": next_url,
@@ -237,6 +255,9 @@ def signin_form(request):
 
 def signup(request):
     if request.method == "POST":
+        spam_error = spam_protection.check_form(request, "signup")
+        if spam_error:
+            return render(request, "account/signup.html", {"error": spam_error}, status=429)
         email = request.POST.get("email", "").strip().lower()
         username = request.POST.get("username", "").strip()
         displayname = request.POST.get("displayname", "").strip()
@@ -539,6 +560,9 @@ def report_user(request):
         raise Http404("Reported member not found.")
 
     profile = get_object_or_404(Member, pk=reported_user_id)
+    spam_error = spam_protection.check_form(request, "report")
+    if spam_error:
+        return HttpResponse(spam_error, status=429)
     reason = request.POST.get("reason", "").strip()
     if not reason:
         return HttpResponseBadRequest("A report reason is required.")

@@ -1,0 +1,7 @@
+{% comment %}
+A hidden "honeypot" field (issue #116). People never see it; bots that fill in every field do, and
+cccSite/spam_protection.py refuses those submissions. Hidden with CSS (not type="hidden") because bots skip those.
+{% endcomment %}
+<div class="honeypot-field" aria-hidden="true">
+    <label>Leave this field empty <input type="text" name="website" value="" tabindex="-1" autocomplete="off"></label>
+</div>

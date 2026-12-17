@@ -24,6 +24,7 @@
 
         {% csrf_token %}
         {% include "privacy_notice_links.html" %}
+        {% include "honeypot_field.html" %}
 
         <div class="form-field">
             <label for="email">Email:</label>

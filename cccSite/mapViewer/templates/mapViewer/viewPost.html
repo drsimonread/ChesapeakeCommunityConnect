@@ -45,6 +45,7 @@
             <form class="comment-form" action="{{ request.path }}#comments" method="post">
                 {% csrf_token %}
                 {% include "privacy_notice_links.html" %}
+                {% include "honeypot_field.html" %}
                 <input type="hidden" name="action" value="comment">
                 {{ comment_form.as_p }}
                 <button type="submit" class="post-action-button">Post comment</button>
@@ -70,6 +71,7 @@
             <form action="{{ request.build_absolute_uri }}" method="post">
                 {% csrf_token %}
                 {% include "privacy_notice_links.html" %}
+                {% include "honeypot_field.html" %}
                 <input type="hidden" name="action" value="report">
                 {{ form.as_p }}
                 <input type="submit" value="Send Report" id="input-submit">
