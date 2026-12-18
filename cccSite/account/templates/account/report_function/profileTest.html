@@ -58,26 +58,24 @@
     <button id="reportUserButton" class="post-action-button">Report User</button>
   </section>
 
-  <!-- Report User Modal -->
-  <div id="reportUserModal" class="modal">
-    <div class="modal-content">
-      <span class="close">&times;</span>
-      <h2 class="modal-title">Report User</h2>
-      <form id="reportUserForm" method="POST" action="{% url 'account:report_user' %}">
-        {% csrf_token %}
-        {% include "honeypot_field.html" %}
-        <div class="form-group">
-          <label for="reason" class="form-label">Reason for Report:</label>
-          <textarea id="reason" name="reason" rows="4" class="form-control" placeholder="Describe the issue..." required></textarea>
-        </div>
-        <input type="hidden" name="reported_user_id" value="{{ profile.id }}">
-        <div class="modal-actions">
-          <button type="button" class="btn btn-secondary" id="cancelReport">Cancel</button>
-          <button type="submit" class="btn btn-danger">Submit Report</button>
-        </div>
-      </form>
-    </div>
+<!-- Updated Report User Modal -->
+<div id="reportUserModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2 class="modal-title">Report User</h2>
+    <form id="reportUserForm" method="POST" action="{% url 'account:report_user' profile.id %}">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="reason" class="form-label">Reason for Report:</label>
+        <textarea id="reason" name="reason" rows="4" class="form-control" placeholder="Describe the issue..." required></textarea>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="cancelReport">Cancel</button>
+        <button type="submit" class="btn btn-danger">Submit Report</button>
+      </div>
+    </form>
   </div>
+</div>
 
   <section class="account-posts" aria-labelledby="account-posts-title">
     <div class="account-posts__header">
