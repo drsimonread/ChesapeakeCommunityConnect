@@ -1,0 +1,248 @@
+{% extends "account/accountBase.html" %}
+{% load static %}
+
+{% block accHead %}
+<title>{{ profile.name }} — Chesapeake Community Connect</title>
+{% endblock accHead %}
+
+{% block accountFunc %}
+<div class="contrib-page contrib-page--account" role="main" aria-labelledby="profile-page-title">
+  <header class="contrib-hero">
+    <div class="contrib-hero__inner">
+      <div class="contrib-hero__mark" aria-hidden="true"><i class="bx bx-user"></i></div>
+      <div class="contrib-hero__text">
+        <span class="contrib-hero__kicker">Community contributor</span>
+        <h1 id="profile-page-title" class="contrib-hero__title">{{ profile.name }}</h1>
+        <p class="contrib-hero__lede">Contributor profile</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="account-profile__card" aria-labelledby="profile-details-title">
+    <div class="account-profile__header">
+      <div class="account-profile__header-icon" aria-hidden="true"><i class="bx bx-id-card"></i></div>
+      <div class="account-profile__header-text">
+        <h2 id="profile-details-title" class="account-profile__card-title">Profile details</h2>
+      </div>
+    </div>
+
+    <div class="account-profile__body">
+      <div class="account-profile__avatar-wrap">
+        <div class="account-profile__avatar-ring">
+          <img class="account-profile__avatar" src="{{ profile.pic.url }}" alt="Profile image for {{ profile.name }}">
+        </div>
+      </div>
+
+      <div class="account-profile__details">
+        <dl class="account-profile__dl">
+          <div class="account-profile__dl-row">
+            <dt>Name</dt>
+            <dd>{{ profile.name }}</dd>
+          </div>
+          <div class="account-profile__dl-row">
+            <dt>Email</dt>
+            <dd>{{ profile.email }}</dd>
+          </div>
+        {% if profile.about %}
+        <h3 class="account-profile__about-title">About</h3>
+        <p class="account-profile__about-body">{{ profile.about }}</p>
+        {% else %}
+        <p class="account-profile__about-body account-profile__about--empty">No about information has been added yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Report User Section -->
+  <section class="report-user-section">
+    <button id="reportUserButton" class="post-action-button">Report User</button>
+  </section>
+
+  <!-- Report User Modal -->
+  <div id="reportUserModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 class="modal-title">Report User</h2>
+      <form id="reportUserForm" method="POST" action="{% url 'account:report_user' %}">
+        {% csrf_token %}
+        {% include "honeypot_field.html" %}
+        <div class="form-group">
+          <label for="reason" class="form-label">Reason for Report:</label>
+          <textarea id="reason" name="reason" rows="4" class="form-control" placeholder="Describe the issue..." required></textarea>
+        </div>
+        <input type="hidden" name="reported_user_id" value="{{ profile.id }}">
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelReport">Cancel</button>
+          <button type="submit" class="btn btn-danger">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <section class="account-posts" aria-labelledby="account-posts-title">
+    <div class="account-posts__header">
+      <div>
+        <span class="account-posts__kicker">Community activity</span>
+        <h2 id="account-posts-title" class="account-posts__title">Visible forums</h2>
+      </div>
+    </div>
+    {% include "account/_visible_forum_filters.html" %}
+    {% if visible_posts %}
+    <ul class="account-posts__list">
+      {% for post in visible_posts %}
+      <li class="account-posts__item">
+        <div class="account-posts__body">
+          <h3 class="account-posts__post-title">{{ post.title }}</h3>
+          <p class="account-posts__description">{{ post.description }}</p>
+          <small class="account-posts__date">Posted {{ post.created|date:"F j, Y" }}</small>
+        </div>
+        <a class="account-posts__open" href="{{ post.get_absolute_url }}">Open forum <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      {% if has_forum_filters %}
+      <p class="account-posts__empty">No visible forums match these filters.</p>
+      {% else %}
+      <p class="account-posts__empty">Your visible forums will appear here.</p>
+      {% endif %}
+    {% endif %}
+  </section>
+</div>
+
+<style>
+  /* Modal Styling */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    width: 40%;
+    max-width: 500px;
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .modal-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: #333;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+    color: #555;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    resize: vertical;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .btn-secondary {
+    background-color: #ccc;
+    color: #333;
+  }
+
+  .btn-secondary:hover {
+    background-color: #bbb;
+  }
+
+  .btn-danger {
+    background-color: #d9534f;
+    color: #fff;
+  }
+
+  .btn-danger:hover {
+    background-color: #c9302c;
+  }
+
+  .close {
+    color: #aaa;
+    float: right;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  .close:hover,
+  .close:focus {
+    color: #000;
+    text-decoration: none;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+</style>
+
+<script>
+  const modal = document.getElementById("reportUserModal");
+  const btn = document.getElementById("reportUserButton");
+  const span = document.getElementsByClassName("close")[0];
+  const cancelBtn = document.getElementById("cancelReport");
+
+  btn.onclick = function () {
+    modal.style.display = "block";
+  };
+
+  span.onclick = function () {
+    modal.style.display = "none";
+  };
+
+  cancelBtn.onclick = function () {
+    modal.style.display = "none";
+  };
+
+  window.onclick = function (event) {
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  };
+</script>
+{% endblock accountFunc %}
