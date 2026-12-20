@@ -85,7 +85,19 @@ class Repository:
         return completed.stdout
 
     def fetch(self):
-        self.git("fetch", "--all", "--prune", "--quiet")
+        """Fetch every branch on GitHub, not just the ones this clone tracks.
+
+        A clone made with --single-branch (or by some tools) fetches only one
+        branch, so work on branches not yet merged into development would be
+        missed. Naming every branch explicitly fetches them all."""
+        self.git("fetch", "origin", "--prune", "--quiet", "+refs/heads/*:refs/remotes/origin/*")
+
+    def tracks_every_branch(self):
+        try:
+            refspecs = self.git("config", "--get-all", "remote.origin.fetch").split()
+        except RuntimeError:
+            return False
+        return "+refs/heads/*:refs/remotes/origin/*" in refspecs
 
     def default_author(self):
         try:
@@ -165,7 +177,7 @@ class Repository:
             return
         branch_output = self.git("branch", "-r", "--contains", commit.sha, "--format=%(refname:short)")
         commit.branches = sorted(name.replace("origin/", "", 1) for name in branch_output.split()
-                                 if not name.endswith("/HEAD"))
+                                 if name.startswith("origin/") and not name.endswith("/HEAD"))
 
 
 class GitHub:
@@ -233,6 +245,9 @@ class ProgressReport:
                 self.repository.fetch()
             except RuntimeError as problem:
                 self.notes.append("Could not fetch from GitHub, so this shows your clone as it was: " + str(problem))
+        elif not self.repository.tracks_every_branch():
+            self.notes.append("This clone does not fetch every branch, and --no-fetch was given, so work on "
+                              "branches not yet merged may be missing. Run again without --no-fetch.")
         development_exists = self.repository.has_branch(INTEGRATION_BRANCH)
         if not development_exists:
             self.notes.append("There is no `development` branch on GitHub, so merged work could not be checked.")
