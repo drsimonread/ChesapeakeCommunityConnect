@@ -123,10 +123,10 @@ class Repository:
         except RuntimeError:
             return False
 
-    def commits_by(self, author, since, until):
-        """Commits on every branch by this author, with author dates from since to until inclusive."""
+    def commits_by(self, authors, since, until):
+        """Commits on every branch by any of these authors, with author dates from since to until inclusive."""
         separator = "\x1e"
-        output = self.git("log", "--all", "--author=" + author, "--numstat", "--date=short",
+        output = self.git("log", "--all", *["--author=" + author for author in authors], "--numstat", "--date=short",
                           "--format=" + separator + "%H%x09%ad%x09%P%x09%s")
         commits = []
         for record in output.split(separator):
@@ -151,7 +151,7 @@ class Repository:
         commits.sort(key=lambda each: (each.author_date, each.sha))
         return commits
 
-    def describe(self, commit, development_exists, author):
+    def describe(self, commit, development_exists, authors):
         """Find whether the commit has reached development, and the branch it was made on.
 
         Once a commit is in development, every branch that later merges development
@@ -168,7 +168,7 @@ class Repository:
                 commit.in_development = False
         if commit.in_development:
             subjects = self.git("log", "--merges", "--reverse", "--topo-order", "--format=%s",
-                                "--author=" + author, "--ancestry-path", commit.sha + ".." + INTEGRATION_BRANCH).splitlines()
+                                *["--author=" + author for author in authors], "--ancestry-path", commit.sha + ".." + INTEGRATION_BRANCH).splitlines()
             for subject in subjects:
                 branch = working_branch_named_in(subject)
                 if branch:
@@ -208,6 +208,23 @@ class GitHub:
             if len(results) >= reply.get("total_count", 0) or not reply.get("items"):
                 return results
             page += 1
+
+    def commit_emails(self, login):
+        """The author emails of this GitHub user's commits on development and main."""
+        emails = set()
+        for branch in ("development", "main"):
+            try:
+                commits = self.get("/repos/" + self.repository_name + "/commits",
+                                   {"author": login, "sha": branch, "per_page": 100})
+            except urllib.error.HTTPError as problem:
+                if problem.code in (404, 409, 422):
+                    continue
+                raise
+            for commit in commits:
+                email = commit["commit"]["author"].get("email", "")
+                if email and email != "noreply@github.com":
+                    emails.add(email)
+        return sorted(emails)
 
     def closed_by(self, number):
         issue = self.get("/repos/" + self.repository_name + "/issues/" + str(number))
@@ -251,9 +268,9 @@ class ProgressReport:
         development_exists = self.repository.has_branch(INTEGRATION_BRANCH)
         if not development_exists:
             self.notes.append("There is no `development` branch on GitHub, so merged work could not be checked.")
-        self.commits = self.repository.commits_by(self.options.author, self.options.since, self.options.until)
+        self.commits = self.repository.commits_by(self.options.authors, self.options.since, self.options.until)
         for commit in self.commits:
-            self.repository.describe(commit, development_exists, self.options.author)
+            self.repository.describe(commit, development_exists, self.options.authors)
         self.print_heading()
         self.print_commits()
         self.print_branches()
@@ -261,11 +278,11 @@ class ProgressReport:
         self.print_things_to_check()
 
     def print_heading(self):
-        print("# Progress for " + (self.options.login or self.options.author))
+        print("# Progress for " + (self.options.login or ", ".join(self.options.authors)))
         print()
         print("Repository: " + (self.repository.github_name() or self.repository.top))
         print("Dates: " + self.options.since + " to " + self.options.until + " (inclusive, by the date each commit was written)")
-        print("Commits matched by author: " + self.options.author)
+        print("Commits matched by author: " + ", ".join(self.options.authors) + self.options.author_source)
         print()
 
     def print_commits(self):
@@ -396,8 +413,8 @@ def main():
     today = datetime.date.today()
     parser = argparse.ArgumentParser(description="Show your own contribution to this team repository over a range of dates.")
     parser.add_argument("--login", default="", help="your GitHub username, to include your issues and comments")
-    parser.add_argument("--author", default="", help="the email (or name) your commits are made under; "
-                                                     "by default, git's user.email")
+    parser.add_argument("--author", default="", help="the email (or name) your commits are made under; by default, "
+                                                     "the emails GitHub links to --login, or else git's user.email")
     parser.add_argument("--since", type=valid_date, default=(today - datetime.timedelta(days=13)).isoformat(),
                         help="first date, YYYY-MM-DD (default: 13 days ago, so 14 days in all)")
     parser.add_argument("--until", type=valid_date, default=today.isoformat(),
@@ -408,10 +425,20 @@ def main():
         parser.error("--since must not be after --until")
     try:
         report = ProgressReport(options)
-        if not options.author:
-            options.author = report.repository.default_author()
-        if not options.author:
-            parser.error("git does not know your email; give --author, or set it as in guide 08")
+        options.authors = [options.author] if options.author else []
+        options.author_source = ""
+        if not options.authors and options.login and report.repository.github_name():
+            try:
+                options.authors = GitHub(report.repository.github_name()).commit_emails(options.login)
+                options.author_source = " (the emails of " + options.login + "'s commits on GitHub)"
+            except (urllib.error.URLError, OSError):
+                options.authors = []
+        if not options.authors:
+            default = report.repository.default_author()
+            if not default:
+                parser.error("git does not know your email; give --author, or set it as in guide 07")
+            options.authors = [default]
+            options.author_source = " (git's user.email on this machine)"
         report.run()
     except RuntimeError as problem:
         print(str(problem), file=sys.stderr)
