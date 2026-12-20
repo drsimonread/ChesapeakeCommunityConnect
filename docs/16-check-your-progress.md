@@ -27,7 +27,7 @@ python3 docs/check-my-progress.py --login sread
 
 2. Wait while it fetches every branch from GitHub and reads the issues; it takes a few seconds.
 
-It shows the last 14 days, ending today. Your commits are found by the email address git uses for you (the one you set in guide 07), so you do not need to give it.
+It shows the last 14 days, ending today. Your commits are found by the email addresses GitHub has recorded on your commits under that username, so you do not need to give one. (Without `--login`, it uses the email git has for whoever runs it, the one set in guide 07.)
 
 ## Step 3: Choose the dates of an iteration
 
