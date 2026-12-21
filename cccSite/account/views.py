@@ -757,6 +757,8 @@ def make_forum(request):
 
             forum = MapPost.objects.create(
                 title=content_form.cleaned_data["title"],
+                project_type="organization" if content_form.cleaned_data["associated"] == "yes" else "individual",
+                project_status=content_form.cleaned_data["project_status"],
                 content=content,
                 author=author,
                 description=description,

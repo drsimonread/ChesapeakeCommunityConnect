@@ -287,14 +287,21 @@ async function initGuestAddressAutocomplete() {
 function currentFilters() {
     const query = (document.getElementById("id_q")?.value || "").trim().toLowerCase();
     const tags = [...document.querySelectorAll("#id_t input[type=checkbox]:checked")].map((box) => box.value);
-    return { query, tags };
+    const projectType = document.getElementById("filter-project-type")?.value || "";
+    const projectStatus = document.getElementById("filter-project-status")?.value || "";
+
+    return { query, tags, projectType, projectStatus };
 }
 
-function postMatches(item, { query, tags }) {
+function postMatches(item, { query, tags, projectType, projectStatus }) {
     const fields = item.fields;
     const text = `${fields.title || ""} ${fields.content || ""}`.toLowerCase();
     const postTags = (fields.tags || []).map(String);
-    return (!query || text.includes(query)) && tags.every((tag) => postTags.includes(tag));
+
+    return (!query || text.includes(query))
+        && tags.every((tag) => postTags.includes(tag))
+        && (!projectType || fields.project_type === projectType)
+        && (!projectStatus || fields.project_status === projectStatus);
 }
 
 function matchingPosts(filters) {
@@ -306,42 +313,64 @@ function applyFilters() {
     const matches = matchingPosts(filters);
     const matchingIds = new Set(matches.map((item) => String(item.pk)));
 
-    if (map && AdvancedMarkerElementClass) { // the map may still be loading; initMap filters it when ready
+    if (map && AdvancedMarkerElementClass) {
         buildLocationGroups(matches);
         renderMarkers();
     }
+
     for (const article of document.querySelectorAll(".upload-description[data-post-id]")) {
         article.hidden = !matchingIds.has(article.dataset.postId);
     }
 
-    const filtered = Boolean(filters.query || filters.tags.length);
+    const filtered = Boolean(
+        filters.query || filters.tags.length ||
+        filters.projectType || filters.projectStatus
+    );
+
     const uploadsEmpty = document.getElementById("uploads-empty");
     if (uploadsEmpty) uploadsEmpty.hidden = matches.length > 0;
+
     const clear = document.getElementById("clear-filters");
     if (clear) clear.hidden = !filtered;
+
     const count = document.getElementById("filter-count");
     if (count) {
         count.textContent = filtered ? `Showing ${matches.length} of ${forums.length} posts.` : "";
     }
 
     const url = new URL(window.location.href);
+
     url.searchParams.delete("q");
     url.searchParams.delete("t");
-    if (filters.query) url.searchParams.set("q", document.getElementById("id_q").value.trim());
-    for (const tag of filters.tags) url.searchParams.append("t", tag);
+    url.searchParams.delete("project_type");
+    url.searchParams.delete("project_status");
+
+    if (filters.query)
+        url.searchParams.set("q", document.getElementById("id_q").value.trim());
+
+    for (const tag of filters.tags)
+        url.searchParams.append("t", tag);
+
+    if (filters.projectType)
+        url.searchParams.set("project_type", filters.projectType);
+
+    if (filters.projectStatus)
+        url.searchParams.set("project_status", filters.projectStatus);
+
     window.history.replaceState(null, "", url);
 }
 
-// narrows the topic checkboxes to the ones whose name contains what was typed; ticked ones always stay
 function filterTopicList() {
     const term = (document.getElementById("topic-search")?.value || "").trim().toLowerCase();
     let shown = 0;
+
     for (const row of document.querySelectorAll("#id_t .map-tag-row")) {
         const checked = row.querySelector("input[type=checkbox]")?.checked;
         const show = !term || checked || row.textContent.toLowerCase().includes(term);
         row.hidden = !show;
         if (show) shown += 1;
     }
+
     const empty = document.getElementById("topic-search-empty");
     if (empty) empty.hidden = shown > 0;
 }
@@ -349,38 +378,54 @@ function filterTopicList() {
 function setUpMapFilter() {
     const form = document.querySelector(".map-search-form");
     if (!form) return;
+
     let typingTimer;
 
-    // pressing Enter (or Apply filters) filters in place instead of reloading the page
     form.addEventListener("submit", (event) => {
         event.preventDefault();
         clearTimeout(typingTimer);
         applyFilters();
     });
+
     document.getElementById("id_q")?.addEventListener("input", () => {
         clearTimeout(typingTimer);
         typingTimer = setTimeout(applyFilters, 200);
     });
+
     document.getElementById("id_t")?.addEventListener("change", () => {
         applyFilters();
         filterTopicList();
     });
+
+    document.getElementById("filter-project-type")?.addEventListener("change", applyFilters);
+
+    document.getElementById("filter-project-status")?.addEventListener("change", applyFilters);
+
     document.getElementById("topic-search")?.addEventListener("input", filterTopicList);
-    // Escape clears the topic search and brings back the full topic list
+
     document.getElementById("topic-search")?.addEventListener("keydown", (event) => {
         if (event.key !== "Escape" || !event.target.value) return;
         event.preventDefault();
         event.target.value = "";
         filterTopicList();
     });
+
     document.getElementById("clear-filters")?.addEventListener("click", (event) => {
         event.preventDefault();
+
         document.getElementById("id_q").value = "";
-        for (const box of document.querySelectorAll("#id_t input[type=checkbox]")) box.checked = false;
+        document.getElementById("filter-project-type").value = "";
+        document.getElementById("filter-project-status").value = "";
+
+        for (const box of document.querySelectorAll("#id_t input[type=checkbox]"))
+            box.checked = false;
+
         document.getElementById("topic-search").value = "";
+
         filterTopicList();
         applyFilters();
     });
+
     applyFilters();
 }
 

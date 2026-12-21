@@ -67,7 +67,7 @@
             <div class="map-search-panel__head">
               <h2 class="map-search-panel__title">Filter the map</h2>
               <p class="map-search-panel__intro">
-                Narrow pins by text or topic.
+              Narrow pins by text, project type, project status, or topic.
               </p>
             </div>
 
@@ -81,7 +81,19 @@
                 </label>
                 {{ searchForm.q }}
               </div>
+          <div class="map-search-block">
+            <label class="map-search-label" for="filter-project-type">
+              Project type
+            </label>
+            {{ searchForm.project_type }}
+          </div>
 
+          <div class="map-search-block">
+            <label class="map-search-label" for="filter-project-status">
+              Project status
+            </label>
+            {{ searchForm.project_status }}
+          </div>
               <div class="map-search-block map-search-block--tags">
 
                 <label class="map-search-label" for="topic-search">Topics</label>
@@ -113,7 +125,7 @@
                 </button>
 
                 <a class="map-filter-clear" id="clear-filters"
-                   href="{% url 'mapViewer:default' %}"{% if not request.GET.q and not request.GET.t %} hidden{% endif %}>
+                   href="{% url 'mapViewer:default' %}"{% if not request.GET.q and not request.GET.t and not request.GET.project_type and not request.GET.project_status %} hidden{% endif %}>
                   Clear filters
                 </a>
               </div>
@@ -188,6 +200,13 @@
                   <label class="map-search-label" for="{{ guest_post_form.title.id_for_label }}">Title</label>
                   {{ guest_post_form.title }}
                   {{ guest_post_form.title.errors }}
+                  <label class="map-search-label" for="{{ guest_post_form.project_type.id_for_label }}">Project type</label>
+{{ guest_post_form.project_type }}
+{{ guest_post_form.project_type.errors }}
+
+<label class="map-search-label" for="{{ guest_post_form.project_status.id_for_label }}">Project status</label>
+{{ guest_post_form.project_status }}
+{{ guest_post_form.project_status.errors }}
                 </div>
 
                 <div class="map-search-block">

@@ -165,6 +165,8 @@ def viewMap(request):
                             content=cleaned_data["description"],
                             author=None,
                             guest_email=cleaned_data["email"],
+                            project_type=cleaned_data["project_type"],
+                            project_status=cleaned_data["project_status"],
                             description=cleaned_data["description"],
                             geoCode=geocode_results[0],
                             visibility=0,
@@ -193,6 +195,8 @@ def viewMap(request):
 
             postInz = MapPost.objects.create(
                 title=postingForm.cleaned_data["title"],
+                project_type=postingForm.cleaned_data["project_type"],
+                project_status=postingForm.cleaned_data["project_status"],
                 content=postingForm.cleaned_data["content"],
                 author=userInz,
                 description=postingForm.cleaned_data["description"],
@@ -213,6 +217,15 @@ def viewMap(request):
     tagQuery = request.GET.getlist("t")
     searchForm = SearchPostsForm(request.GET)
 
+    if searchForm.is_valid():
+        project_type = searchForm.cleaned_data["project_type"]
+        project_status = searchForm.cleaned_data["project_status"]
+
+        if project_type:
+            posts = posts.filter(project_type=project_type)
+
+        if project_status:
+            posts = posts.filter(project_status=project_status)
     if contQuery:
         posts = posts.filter(
             Q(title__icontains=contQuery)
@@ -228,7 +241,7 @@ def viewMap(request):
     widgets = serializers.serialize(
         "json",
         all_posts,
-        fields=("title", "description", "content", "geoCode", "tags"),
+            fields=("title", "description", "content", "geoCode", "tags", "project_type", "project_status"),
     )
 
     return render(
@@ -294,6 +307,8 @@ def edit_post(request, want):
 
         if form.is_valid():
             post.title = form.cleaned_data["title"]
+            post.project_type = form.cleaned_data["project_type"]
+            post.project_status = form.cleaned_data["project_status"]
             post.description = form.cleaned_data["description"]
             post.content = form.cleaned_data["content"]
 
@@ -304,15 +319,17 @@ def edit_post(request, want):
                 reverse("mapViewer:post_detail", args=[post.pk])
             )
 
-    else:
-        form = EditPostForm(
-            initial={
-                "title": post.title,
-                "description": post.description,
-                "content": post.content,
-                "tags": post.tags.all(),
-            }
-        )
+        else:
+            form = EditPostForm(
+                initial={
+                    "title": post.title,
+                    "description": post.description,
+                    "content": post.content,
+                    "tags": post.tags.all(),
+                    "project_type": post.project_type,
+                    "project_status": post.project_status,
+                }
+            ) 
 
     return render(
         request,

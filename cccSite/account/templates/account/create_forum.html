@@ -121,6 +121,9 @@
           {% if form.title.help_text %}<p class="cf-field__help">{{ form.title.help_text }}</p>{% endif %}
           {{ form.title }}
           {{ form.title.errors }}
+          {{ form.project_status.label_tag }}
+          {{ form.project_status }}
+          {{ form.project_status.errors }}
         </div>
         <div class="cf-field cf-field--halfgrid cf-gf-q">
           <div class="cf-field__cell">

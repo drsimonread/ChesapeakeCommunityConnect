@@ -28,6 +28,30 @@ class MapPost(models.Model):
     )
     visibility = models.SmallIntegerField(default=0, choices=visible_options)
     comments_enabled = models.BooleanField(default=True)
+    PROJECT_TYPES = (
+        ("individual", "Individual"),
+        ("organization", "Organization"),
+    )
+
+    PROJECT_STATUSES = (
+        ("active", "Active"),
+        ("inactive", "Inactive"),
+        ("finished", "Finished"),
+    )
+
+    project_type = models.CharField(
+        max_length=20,
+        choices=PROJECT_TYPES,
+        blank=True,
+        default="",
+    )
+
+    project_status = models.CharField(
+        max_length=20,
+        choices=PROJECT_STATUSES,
+        blank=True,
+        default="",
+    )
     # who to show as the author: the member, "Former member" if they deleted their account, or a guest
     @property
     def author_label(self):
