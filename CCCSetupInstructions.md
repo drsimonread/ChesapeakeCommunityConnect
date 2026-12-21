@@ -29,7 +29,7 @@ Open [CCC on port 8080](http://127.0.0.1:8080/). The launcher uses
 `development`, uses SQLite with Django debug mode enabled.
 
 ## CCC Installation
--	**Configuring your Virtual Machine for git, python, and other dependencies**W
+-	**Configuring your Virtual Machine for Git, Python, and other Dependencies**
 	-	sudo apt update
 	-	sudo apt upgrade -y
 	-	sudo apt install git
@@ -57,12 +57,14 @@ Open [CCC on port 8080](http://127.0.0.1:8080/). The launcher uses
 	-	Make sure you are still in your cccSite directory.
 	-	Make sure your virtual environment is active before running these commands. Do not use `sudo` with pip.
 	-	python -m pip install -r requirements.txt
+
 -	**Running the CCC Website**
 	-	If you have changed Django models and need new migrations, run `python manage.py makemigrations` from `cccSite` before starting the server.
 	-	From the repository root, run `bash runserver.sh`. The launcher applies pending migrations before starting Django.
 		-	If you’re using Visual Studio Code, this should give you a prompt that says “Your application running on port 8080 is available”. Click on “Open in Browser”
 		-	Alternatively, enter “http://127.0.0.1:8080/” in your browser
 	-	Press **Ctrl+C** to stop the server. Run `deactivate` when you are finished using the virtual environment.
+	
 ## Setup for Keys
 - API KEY
 	- Go to your Google Cloud, and click the 3 lines on the upper left corner
