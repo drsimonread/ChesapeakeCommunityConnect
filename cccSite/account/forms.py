@@ -4,12 +4,17 @@ from django.contrib.auth.models import User
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from .models import Member  # make sure this import is here
-from mapViewer.models import MapTag
+from mapViewer.models import MapTag, MapPost
 import googlemaps
 
 
 
 class CreateForumForm(forms.Form):
+    project_status = forms.ChoiceField(
+        choices=[("", "Select project status")] + list(MapPost.PROJECT_STATUSES),
+        required=False,
+        label="Project status",
+    )
     title = forms.CharField(max_length=100, label="Title")
     firstName = forms.CharField(max_length=75, label="First name")
     lastName = forms.CharField(max_length=75, label="Last name")

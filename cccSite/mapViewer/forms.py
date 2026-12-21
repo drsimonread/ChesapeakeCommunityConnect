@@ -1,7 +1,7 @@
 #https://medium.com/swlh/django-forms-for-many-to-many-fields-d977dec4b024
 from django import forms
 from django.conf import settings
-from .models import MapTag
+from .models import MapTag, MapPost
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 import googlemaps
@@ -34,6 +34,17 @@ class SearchForumsForm(forms.Form):
 
 #forum creation form
 class MakeForumForm(forms.Form):
+    project_type = forms.ChoiceField(
+        choices=[("", "Select project type")] + list(MapPost.PROJECT_TYPES),
+        required=False,
+        label="Project type",
+    )
+
+    project_status = forms.ChoiceField(
+        choices=[("", "Select project status")] + list(MapPost.PROJECT_STATUSES),
+        required=False,
+        label="Project status",
+    )
     def get_upload_attrs():#function that converts the list of accepted file types to a string for use in restricting what is selectable in the upload interface
         val = '' #start blank
         valid_types = getattr(settings, "VALID_UPLOAD_TYPES", ())
@@ -120,6 +131,19 @@ class MakeForumForm(forms.Form):
 
 
 class SearchPostsForm(forms.Form):
+    project_type = forms.ChoiceField(
+        choices=[("", "All project types")] + list(MapPost.PROJECT_TYPES),
+        required=False,
+        label="Project type",
+        widget=forms.Select(attrs={"id": "filter-project-type"}),
+    )
+
+    project_status = forms.ChoiceField(
+        choices=[("", "All project statuses")] + list(MapPost.PROJECT_STATUSES),
+        required=False,
+        label="Project status",
+        widget=forms.Select(attrs={"id": "filter-project-status"}),
+    )
     q = forms.CharField(max_length=100, required=False, widget=forms.TextInput({"Placeholder": "Search..."}))
     t = forms.ModelMultipleChoiceField(queryset=MapTag.objects.all(), widget=forms.CheckboxSelectMultiple, required=False)
     class Meta:
@@ -130,6 +154,17 @@ class SearchPostsForm(forms.Form):
 
 
 class GuestPostForm(forms.Form):
+    project_type = forms.ChoiceField(
+        choices=[("", "Select project type")] + list(MapPost.PROJECT_TYPES),
+        required=False,
+        label="Project type",
+    )
+
+    project_status = forms.ChoiceField(
+        choices=[("", "Select project status")] + list(MapPost.PROJECT_STATUSES),
+        required=False,
+        label="Project status",
+    )
     email = forms.EmailField(
             max_length=254,
             label="Email",
@@ -197,6 +232,17 @@ class MakePostForm(forms.Form):
 
 
 class EditPostForm(forms.Form):
+    project_type = forms.ChoiceField(
+        choices=[("", "Select project type")] + list(MapPost.PROJECT_TYPES),
+        required=False,
+        label="Project type",
+    )
+
+    project_status = forms.ChoiceField(
+        choices=[("", "Select project status")] + list(MapPost.PROJECT_STATUSES),
+        required=False,
+        label="Project status",
+    )
     title = forms.CharField(max_length=100, label="Title")
     description = forms.CharField(
         label="Description",
