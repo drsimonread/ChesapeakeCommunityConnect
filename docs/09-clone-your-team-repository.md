@@ -118,7 +118,7 @@ Get into the habit of typing `git status` whenever you are not sure what state t
 
 ## What to do next
 
-Make a change and send it to GitHub: [10 Commit and push your changes](10-commit-and-push-your-changes.md).
+Give the project the keys and passwords it needs to run: [09a Set up your `.env` file](09a-set-up-your-env-file.md). Then make a change and send it to GitHub: [10 Commit and push your changes](10-commit-and-push-your-changes.md).
 
 ## Sources
 
