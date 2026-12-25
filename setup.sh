@@ -45,6 +45,9 @@ fi
 if [[ ! -e "$SITE_DIR/.env" && ! -L "$SITE_DIR/.env" ]]; then
     printf 'Creating %s from .env.example...\n' "$SITE_DIR/.env"
     (umask 077; cp -- "$SITE_DIR/.env.example" "$SITE_DIR/.env")
+    # Give the new .env a Django secret key of its own, so that none is ever written in the code.
+    NEW_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(50))')"
+    sed -i "s|^DJANGO_SECRET_KEY=.*|DJANGO_SECRET_KEY=${NEW_SECRET_KEY}|" "$SITE_DIR/.env"
 fi
 
 SUDO=()

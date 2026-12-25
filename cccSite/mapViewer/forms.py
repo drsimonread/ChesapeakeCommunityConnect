@@ -93,9 +93,11 @@ class MakeForumForm(forms.Form):
     #because if the provided address doesn't result in a valid geocode, we can't try to access said geocode. this stores a valid geocode
     #in the geoResult field of the form, and  also builds in an error message to the address code if there is no geocode
     def clean(self): 
-        gmaps = googlemaps.Client(key='AIzaSyAH_5F4XRcZh8_OZib8cUD-DoE7ust60lc') #initialize maps
         cleaned_data = super().clean() #verify that all the other fields are ok
         if not cleaned_data['geoResult']: #if we don't have a geocode (first try or last try was invalid)
+            if not settings.GOOGLE_API_KEY: #the key comes from cccSite/.env (see docs/09a), never from this file
+                raise ValidationError(_("Address lookup is unavailable."), code="adderr")
+            gmaps = googlemaps.Client(key=settings.GOOGLE_API_KEY) #initialize maps
             geoResult=gmaps.geocode(address=self.cleaned_data['location']) #fetch geocode for provided address (API call)
             if not geoResult: #if still none, then the address is invalid
                 raise ValidationError(_("Invalid Address"), code="adderr")

@@ -43,12 +43,13 @@ If you are not sure which team you are on, ask your instructor before guide 09.
 | [07 Install git on your VM](07-install-git-on-your-vm.md) | Installs and configures git | Your VM |
 | [08 Connect git to GitHub](08-connect-git-to-github.md) | Lets your VM push to GitHub | Your VM and a web browser |
 | [09 Clone your team repository](09-clone-your-team-repository.md) | Copies your team's project to the VM and makes your branch for an issue | Your VM |
+| [09a Set up your `.env` file](09a-set-up-your-env-file.md) | Gives the project the keys and passwords it needs to run, kept out of git: your own Django key, a Google Maps key (your own or your team's), and how password reset email works | Your VM and a web browser |
 | [10 Commit and push your changes](10-commit-and-push-your-changes.md) | Records a change and sends it to GitHub | Your VM |
 | [11 Practise a merge conflict](11-practise-a-merge-conflict.md) | Creates and resolves a conflict in a throwaway repository | Your VM and a web browser |
 | [12 Merge your branch into development](12-merge-your-branch-into-development.md) | Shares your work with the team, and keeps your branch up to date | Your VM |
 | [13 A typical development session](13-a-typical-development-session.md) | The routine for every session, from starting the VM to stopping it | Everywhere |
 | [14 Training resources](14-training-resources.md) | Tutorials for HTML, CSS, JavaScript, Python, Django and git | Web browser, and your VM |
-| [15 Keep secrets out of git](15-keep-secrets-out-of-git.md) | Keeps passwords and API keys out of the repository with a `.env` file; GitHub Secrets and their drawbacks; what to do after committing a secret | Your VM |
+| [15 Keep secrets out of git](15-keep-secrets-out-of-git.md) | How the `.env` arrangement from guide 09a works and how to add a new secret to it; GitHub Secrets and their drawbacks; what to do after committing a secret | Your VM |
 | [16 Check your progress](16-check-your-progress.md) | Runs `check-my-progress.py` to see the record your instructor assesses: your commits, branches and issues over any range of dates | Your VM |
 
 Start guide 01 first, even though nothing else depends on it yet: GitHub's student verification can take several days, and you can carry on with the other guides while you wait.
@@ -63,6 +64,7 @@ A few ground rules shape the git guides, and it helps to know them before you st
 - **Branches are named `issue_number-username`.** For each issue you work on, you make a branch from `development` named with the issue's number, a dash and your GitHub username: if `sread` works on issue #101, the branch is `101-sread`. That way anyone can tell from a branch's name what it is for and whose it is. The examples in these guides use `101-sread`; use your own.
 - **Nobody merges through pull requests.** On GitHub, a "pull request" asks someone else to review and approve a merge, and there is nobody available to do that. Instead, you merge your own branch into `development` yourself, from the terminal (guide 12).
 - **You break it, you fix it.** If your merge breaks `development`, fixing it is your job. That is why guide 11 has you practise a merge conflict on a throwaway repository before you go near the real one.
+- **Keys and passwords never go into git.** Both repositories are public. Each of you keeps the project's secrets in a `.env` file on your own VM, which git ignores (guide 09a).
 - **Commit and push at the end of every session.** Work that exists only on your VM is invisible to your team and your instructor, and is lost if the VM is. Guide 13 ends every session with a push.
 - **Type git commands in the terminal.** Use VS Code's terminal, connected to your VM, rather than VS Code's **Source Control** view. Typed commands show you exactly what git says, and they work the same everywhere, including on a machine with no VS Code at all. The one exception is merge conflicts, which you resolve in the VS Code editor because it shows both versions side by side (guide 11).
 

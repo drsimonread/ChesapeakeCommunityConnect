@@ -33,7 +33,13 @@ SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.getenv("DJANGO_SECRET_KEY") or "django-insecure-development-only-key"
+# the key lives in cccSite/.env, which git ignores, and never in this file: see docs/09a-set-up-your-env-file.md
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "").strip()
+if not SECRET_KEY or SECRET_KEY == "your_django_secret_key_here":
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY is not set. Copy cccSite/.env.example to cccSite/.env and put a key of your own in it; "
+        "docs/09a-set-up-your-env-file.md shows how."
+    )
 
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID") or "316865720473-94ccs1oka6ev4kmlv5ii261dirvjkja0.apps.googleusercontent.com"
 DEBUG = CCCSITE_MODE == 'development'
@@ -91,7 +97,10 @@ TEMPLATES = [
     },
 ]
 
-GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
+# the Google Maps key also comes from cccSite/.env; with none, the site runs but shows no maps
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "").strip()
+if GOOGLE_API_KEY == "your_google_api_key_here":
+    GOOGLE_API_KEY = ""
 
 # email, used for password reset links (issue #71).
 # by default emails are printed in the runserver terminal instead of being sent, so this works with no setup.
