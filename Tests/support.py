@@ -181,6 +181,23 @@ def manual(check):
     return mark
 
 
+def in_browser(test_file):
+    """Mark an acceptance criterion that is checked in a real browser.
+
+    ``test_file`` is the name of the file in Tests/Browser that checks it,
+    for example "test_browser_layout". The test here is reported as
+    skipped, with that name, so that the requirement's own file still
+    lists every criterion. Tests/readme.md says how to run the browser
+    tests.
+    """
+    def mark(test):
+        @functools.wraps(test)
+        def skipped(self, *args, **kwargs):
+            self.skipTest("Checked in a browser: see Tests/Browser/%s.py" % test_file)
+        return skipped
+    return mark
+
+
 def open_question(question):
     """Mark an acceptance criterion that waits for the client's answer.
 

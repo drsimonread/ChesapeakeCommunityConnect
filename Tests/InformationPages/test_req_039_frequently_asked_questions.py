@@ -26,9 +26,9 @@ class Req039FrequentlyAskedQuestions(support.RequirementTest):
 
         self.assertGreaterEqual(len(questions), 3, "found only: %s" % questions)
 
-    @support.manual("M-039-1")
+    @support.in_browser("test_browser_help_page")
     def test_ac1_choosing_a_question_opens_its_answer(self):
-        """AC 1: a person checks that each answer opens and closes."""
+        """AC 1: checked in a real browser."""
 
     @support.manual("M-039-2")
     def test_ac2_questions_and_answers_are_agreed_with_the_client(self):

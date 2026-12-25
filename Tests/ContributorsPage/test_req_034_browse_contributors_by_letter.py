@@ -41,6 +41,6 @@ class Req034BrowseContributorsByLetter(support.RequirementTest):
 
         self.assertEqual(names, ["Gordon Moore", "Grace Hopper"])
 
-    @support.manual("M-034-3")
+    @support.in_browser("test_browser_layout")
     def test_ac3_letters_are_not_styled_as_links(self):
-        """AC 3: a person checks how the letters look."""
+        """AC 3: checked in a real browser."""

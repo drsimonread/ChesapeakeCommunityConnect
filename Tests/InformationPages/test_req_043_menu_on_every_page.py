@@ -65,6 +65,6 @@ class Req043MenuOnEveryPage(support.RequirementTest):
                 with self.subTest(page=page, entry=entry):
                     self.assertIn('href="%s"' % address, menu)
 
-    @support.manual("M-043-2")
+    @support.in_browser("test_browser_layout")
     def test_ac2_menu_is_in_the_same_place_on_every_page(self):
-        """AC 2: a person checks where the menu sits."""
+        """AC 2: checked in a real browser."""

@@ -34,9 +34,9 @@ class Req048WorksOnPhonesAndComputers(support.RequirementTest):
             with self.subTest(page=page):
                 self.assertPageMatches(self.client.get(page), r'(?i)<meta[^>]*name="viewport"')
 
-    @support.manual("M-048-1")
+    @support.in_browser("test_browser_layout")
     def test_ac1_every_page_fits_a_width_of_360_pixels(self):
-        """AC 1: a person checks each page at 360 pixels wide."""
+        """AC 1: checked in a real browser."""
 
     @support.manual("M-048-2")
     def test_ac2_every_function_works_by_touch_and_by_keyboard(self):

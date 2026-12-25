@@ -4,6 +4,8 @@ Some acceptance criteria describe what a person sees or does in a browser: a pin
 
 Each check has a number such as M-005-2: "M" for manual, then the requirement's number, then the number of the check. A test that needs a manual check is reported as "skipped", with that number, when you run the tests.
 
+Notice that some things a person could check are not in this list, because a program checks them by driving a real browser: whether a page fits a phone, whether a graph or a folded answer responds to a click. Those are the tests in `Tests/Browser`; `readme.md` says how to run them.
+
 ## How to do a check
 
 1. Start the site (see `RUN_DEV_SERVER.md`), or open the live site.
@@ -156,14 +158,6 @@ Expect: the site asks before banning; after "Cancel" the member is unchanged, an
 
 ## The contributors page
 
-### M-034-3: The letters are not styled as links (REQ-034)
-
-1. Open the contributors page.
-2. Look at the alphabet across the top.
-3. Move the pointer over a letter.
-
-Expect: the letters are not blue and not underlined, and a letter turns a lighter colour while the pointer is over it.
-
 ### M-037-1: The text is the client's (REQ-037)
 
 1. Open the contributors page.
@@ -192,15 +186,6 @@ Expect: it says why the site was made and how it will contribute to the communit
 
 Expect: it describes the site's values and says whom the site serves.
 
-### M-039-1: Each answer opens and closes (REQ-039)
-
-1. Open the help page.
-2. Choose the first question.
-3. Choose it again.
-4. Do the same for every other question, using the keyboard for at least one (Tab to reach it, Enter to choose it).
-
-Expect: choosing a question shows its answer, and choosing it again hides the answer.
-
 ### M-039-2: Questions and answers are agreed with the client (REQ-039)
 
 1. Compare the questions and answers on the help page with the list the client agreed.
@@ -214,25 +199,11 @@ Expect: the same questions and answers.
 
 Expect: it shows the basic steps of adding something to the map, and the narration is the client's.
 
-### M-043-2: The menu is in the same place on every page (REQ-043)
-
-1. Open the home page and note where the menu is.
-2. Open the About, contributors and help pages, a forum's page and the sign-in page in turn.
-
-Expect: the menu is in the same place, with the same entries in the same order, on each.
-
 ### M-044-1: The site's logo is at the top left (REQ-044)
 
 1. Open the home, help and About pages in turn.
 
 Expect: the site's logo is at the top left of each.
-
-### M-044-2: The College's logo is at the bottom right (REQ-044)
-
-1. Open any five pages.
-2. Scroll to the foot of each.
-
-Expect: the College's logo is at the bottom right of each.
 
 ## Non-functional requirements
 
@@ -248,16 +219,6 @@ Expect: no skeletons, hazard signs or other imagery of harm.
 1. Read the site's own text (not the contributors') on the home, About, contributors and help pages.
 
 Expect: it speaks of solutions, community and innovation, not of blame or disaster.
-
-### M-048-1: Every page fits a width of 360 pixels (REQ-048)
-
-1. Open the site in Google Chrome.
-2. Press F12 to open the developer tools.
-3. Choose the "Toggle device toolbar" button (a phone and tablet icon).
-4. Set the width to 360.
-5. Open each page in turn: home, a forum's page, About, contributors, a profile, help, sign in, sign up, and the form for creating a forum.
-
-Expect: no page needs scrolling sideways, and no text or button is cut off.
 
 ### M-048-2: Every function works by touch and by keyboard (REQ-048)
 
@@ -277,7 +238,7 @@ Expect: each step works on each system. Record the system and its version with t
 
 ### M-049-1: Every page works in Google Chrome (REQ-049)
 
-1. In the current version of Chrome on a computer, open every page listed in M-048-1.
+1. In the current version of Chrome on a computer, open each page in turn: home, a forum's page, About, contributors, a profile, help, sign in, sign up, and the form for creating a forum.
 2. Do the same in Chrome on a phone.
 
 Expect: every page is drawn correctly and every control works. Record Chrome's version number with the result.

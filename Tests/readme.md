@@ -30,6 +30,53 @@ Notice that the tests never touch the site's real data: Django makes a separate,
 
 Before the first run, the site needs its `.env` file (see `docs/09a-set-up-your-env-file.md`); without one, Django stops with a message about `DJANGO_SECRET_KEY`. The tests need no Google Maps key: where the site would ask Google to find an address, the tests stand in for Google and answer themselves, so no test uses the network.
 
+## Running the browser tests
+
+The tests in `Tests/Browser` are of a different kind. The tests in the other directories ask the site for a page and read the HTML that comes back; they never run a page's scripts or apply its styles. The browser tests start the site on a spare port, open a real browser with no window, and click, type and look, as a visitor would. They find what the others cannot: a button that does nothing when pressed, a page too wide for a phone, a script that stops with an error.
+
+The browser is driven by a library called "Selenium". These tests are slower than the others and need more installed, so they have a script of their own and are left out of `run-tests.sh`.
+
+### Installing what they need (once)
+
+1. Open a terminal on your VM, in the repository's top directory.
+2. Activate the project's virtual environment.
+3. Type `pip install -r Tests/requirements-browser.txt` and press Enter. This installs Selenium.
+4. Type `wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb` and press Enter. This downloads Google Chrome.
+5. Type `sudo apt install ./google-chrome-stable_current_amd64.deb` and press Enter. This installs Chrome and the system libraries it needs.
+6. Type `google-chrome --version` and press Enter. You should see a version number.
+7. Type `rm google-chrome-stable_current_amd64.deb` and press Enter, to remove the download.
+
+Notice that you never see Chrome's window: the tests run it "headless", which is what lets it work on a VM that has no screen. Selenium fetches the small "driver" program that matches your version of Chrome the first time you run the tests, so the first run needs a network connection and is slower.
+
+### Running them
+
+1. Type `bash Tests/run-browser-tests.sh` and press Enter.
+
+| To run | Type |
+| --- | --- |
+| The tests in one file | `bash Tests/run-browser-tests.sh -k Layout` |
+| The tests for one requirement | `bash Tests/run-browser-tests.sh -k req048` |
+| Every test in Firefox or Edge (the browser must be installed) | `BROWSER=firefox bash Tests/run-browser-tests.sh` |
+
+Where Selenium or Chrome is missing, every browser test is reported as `skipped`, with the reason.
+
+These tests need no network once the driver has been fetched. The map itself is not tested here: it is drawn by Google Maps, which needs a real key and Google's servers, so the checks on pins stay in `manual-checks.md`.
+
+### What they cover
+
+| File | What it is about | Requirements | Tests |
+| --- | --- | --- | --- |
+| [`test_browser_help_page.py`](Browser/test_browser_help_page.py) | The help page: questions that open and close, and the contact form | REQ-039, REQ-042 | 5 |
+| [`test_browser_journeys.py`](Browser/test_browser_journeys.py) | Journeys: several pages in a row, using the site's own buttons | REQ-012, REQ-017, REQ-018, REQ-022, REQ-027 | 5 |
+| [`test_browser_layout.py`](Browser/test_browser_layout.py) | Layout: what a page looks like once the browser has applied its styles | REQ-034, REQ-043, REQ-044, REQ-048 | 5 |
+| [`test_browser_script_errors.py`](Browser/test_browser_script_errors.py) | Faults in the pages' own scripts | REQ-049 | 3 |
+
+Each browser test names its requirement in its own name (`test_req048_ac1_...`), because one file here covers criteria from several requirements. In a requirement's own file, a criterion that is checked in a browser has an empty test marked `@support.in_browser(...)`, which is reported as skipped and names the file to look in.
+
+`browser.py` holds the helpers these tests share (`open`, `find`, `wait_until`, `sign_in`, `use_phone_screen`). Read it before you write one.
+
+BEWARE: a page changes while you look at it. A script may fill a table half a second after the page arrives, so a test that looks at once finds nothing. Never use `time.sleep` to wait; say what you are waiting for with `self.wait_until(...)`, which looks again and again until it is true and fails with your message if it never is.
+
 ## Reading the results
 
 Each test ends in one of five ways.
@@ -40,7 +87,7 @@ Each test ends in one of five ways.
 | `FAIL` or `ERROR` | The site met this criterion before and does not now. | Somebody broke it; find out who (it may be you) and fix it before merging. |
 | `expected failure` | The site does not meet this criterion yet. The test carries the mark `@support.not_yet_built`. | Nothing, until you build the feature. |
 | `unexpected success` | A test marked "not yet built" now passes, so the feature has been built. The run fails to make sure you notice. | Delete the `@support.not_yet_built` line above the test, and bring the requirement's status up to date. |
-| `skipped` | A program cannot check this criterion. Either a person must (the reason gives the number of a check in [`manual-checks.md`](manual-checks.md)), or the criterion is a question the client has not answered. | Do the manual check, or put the question to the client. |
+| `skipped` | A program cannot check this criterion. A person must (the reason gives the number of a check in [`manual-checks.md`](manual-checks.md)), or a browser test does (the reason names its file), or the criterion is a question the client has not answered. | Do the manual check, run the browser tests, or put the question to the client. |
 
 To see why a "not yet built" test fails, switch the mark off for one run:
 
@@ -64,11 +111,15 @@ BEWARE: a run that ends in `OK` does not mean the site meets the specification. 
 | `NonFunctional/` | 5, Non-functional requirements | REQ-046 to REQ-049 |
 | `Withdrawn/` | 7, Withdrawn requirements | REQ-050 |
 
-Three more files sit beside the directories:
+`Browser/` holds the tests that drive a real browser; they are arranged by what they do, not by section.
 
-- `support.py` holds the helpers every test uses (making users and test data, signing in, the three marks). Read it before you write a test.
+These files sit beside the directories:
+
+- `support.py` holds the helpers every test uses (making users and test data, signing in, the marks). Read it before you write a test.
+- `browser.py` holds the helpers for the browser tests.
 - `manual-checks.md` holds the checks a person does by hand.
-- `run-tests.sh` runs the tests.
+- `run-tests.sh` runs the tests, and `run-browser-tests.sh` runs the browser tests.
+- `requirements-browser.txt` lists what the browser tests need installed.
 
 Test files are named `test_req_` followed by the requirement's number and a few words of its title. Python cannot import a file with hyphens in its name, which is why these files use underscores where the rest of the repository uses hyphens.
 
@@ -129,9 +180,9 @@ Test files are named `test_req_` followed by the requirement's number and a few 
 
 ## What these tests do not check
 
-- Anything that happens only in the browser (drawing, dragging, colours, layout). Those are manual checks.
+- Anything a person has to judge: whether the text is the client's, whether a picture is suitable, how a page looks on a real phone. Those are manual checks.
 - Speed, and behaviour under many users at once.
-- Other browsers and devices.
+- Other operating systems and real devices. The browser tests use Chrome unless you ask for another browser.
 - The live site's own set-up (its keys, its web server, its real database).
 
 ## Acknowledgement
