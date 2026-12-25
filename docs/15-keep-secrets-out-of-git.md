@@ -8,7 +8,7 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 You need:
 
-- Your team repository cloned on your VM, with your own branch checked out ([09 Clone your team repository](09-clone-your-team-repository.md)).
+- Your team repository cloned on your VM, with your own branch checked out ([09 Clone your team repository](09-clone-your-team-repository.md)), and your `.env` file set up ([09a Set up your `.env` file](09a-set-up-your-env-file.md)).
 - The project's virtual environment activated in the VS Code terminal (the prompt begins with `(.venv)`; see [06 Get started with Django](06-get-started-with-django.md), Step 2).
 - The routine for committing and pushing ([10 Commit and push your changes](10-commit-and-push-your-changes.md)).
 
@@ -27,6 +27,8 @@ The rule is simple: the code says *which* secret it needs, by name; the value li
 
 ## Part 2: Keep your secrets in a `.env` file
 
+Both team repositories are already set up this way, and [09a Set up your `.env` file](09a-set-up-your-env-file.md) is where you created your own `.env`. This part shows how the arrangement is built, step by step. Follow it when you add a new secret to your team's project (Steps 3, 6 and 7 are the ones you need), or when you start a project of your own.
+
 ### Step 1: Install python-dotenv
 
 `python-dotenv` is a small Python package that reads a file of settings and turns each line into an "environment variable": a named value that any program can look up while it runs.
@@ -40,7 +42,7 @@ The rule is simple: the code says *which* secret it needs, by name; the value li
 
 We do this before creating the file, so that there is never a moment when git could pick it up.
 
-1. In the Explorer, open the file `.gitignore` at the top of your repository. (If there is none, create it with the **New File** icon.)
+1. In the Explorer, open the file `.gitignore` at the top of your repository. (If there is none, create it with the **New File** icon.) A line saying `.env` there covers a `.env` file in any folder below it.
 2. On a new line at the end, type `.env`.
 3. Save the file.
 4. In the terminal, type `git check-ignore -v .env` and press **Enter** or **Return**.
@@ -48,13 +50,13 @@ We do this before creating the file, so that there is never a moment when git co
 
 ### Step 3: Create the `.env` file
 
-1. In the Explorer, click the top folder of your repository (where `.gitignore` is: in both team projects, the folder above the one holding `manage.py`), then click the **New File** icon.
+1. In the Explorer, click the folder that holds `manage.py` (in the team projects, `cccSite` or `cd_spec_viewer_web`), then click the **New File** icon. (In the team projects the file is already there, from guide 09a; open it instead.)
 2. Type `.env` and press **Enter** or **Return**.
 3. Type one secret per line, as a name, an equals sign and the value, with no spaces around the equals sign and no quotation marks:
 
    ```
    DJANGO_SECRET_KEY=replace-this-with-a-long-random-string
-   GOOGLE_MAPS_API_KEY=your-key-here
+   GOOGLE_API_KEY=your-key-here
    ```
 
 4. Save the file.
@@ -94,10 +96,10 @@ BEWARE: if `.env` appears under `Untracked files`, stop. Go back to Step 2 and c
 3. After the line that sets `BASE_DIR`, add:
 
    ```python
-   load_dotenv(BASE_DIR.parent / ".env")
+   load_dotenv(BASE_DIR / ".env")
    ```
 
-   `BASE_DIR` is the folder holding `manage.py`; if your `.env` is in that same folder rather than the one above it, use `load_dotenv(BASE_DIR / ".env")` instead.
+   `BASE_DIR` is the folder holding `manage.py`, which is where we put `.env`.
 
 4. Find the line beginning `SECRET_KEY =` and replace the whole line with:
 
@@ -119,7 +121,7 @@ Your teammates need to know which secrets the project expects, without seeing yo
 
    ```
    DJANGO_SECRET_KEY=make-your-own-with-get_random_secret_key
-   GOOGLE_MAPS_API_KEY=ask-your-team-lead
+   GOOGLE_API_KEY=ask-your-team-lead
    ```
 
 3. Save it.
@@ -132,7 +134,7 @@ Notice the asymmetry: `.env.example` goes into git, `.env` never does. Anyone cl
 
 A shared secret, such as a team's Google Maps key, has to reach your teammates somehow. Choose a private route that does not leave a permanent public copy.
 
-- **Do** pass it in person, or by a direct message to the one person who needs it.
+- **Do** pass it in person, or by a direct message to the one person who needs it. Guide 09a, Part 2 has the steps for asking for your team's Google Maps key, and for looking after it.
 - **Do not** put it in a GitHub issue, a commit message, a pull request, a README or a group chat with people outside the team. Issues on a public repository are as public as the code.
 
 Where a service allows it, it is better still for each student to have their own key, so that a leak affects only one key and can be revoked without disrupting everyone.
@@ -199,7 +201,7 @@ Aside: GitHub's "push protection" is switched on by default for public repositor
 
 **GitHub refuses my push, mentioning "push protection" or a secret.** Push protection found a secret in one of your commits. Do not bypass it. Treat it as Part 5: revoke the secret, then ask your instructor how to remove it from the unpushed commit.
 
-**The Google map shows "For development purposes only", or no map at all.** The Maps key is missing, wrong, or restricted to other addresses. Check `GOOGLE_MAPS_API_KEY` in `.env`, and ask whoever manages the key whether it allows your site's address.
+**The Google map shows "For development purposes only", or no map at all.** The Maps key is missing, wrong, or restricted to other addresses. Check `GOOGLE_API_KEY` in `.env`, and ask whoever manages the key whether it allows your site's address.
 
 **A teammate's site works but mine does not, with the same code.** Their `.env` has a setting yours lacks. Compare your `.env` with `.env.example`; if `.env.example` is missing the setting, add it there and commit, so that the next person does not hit the same problem.
 
