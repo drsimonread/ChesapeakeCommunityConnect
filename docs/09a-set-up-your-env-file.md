@@ -1,6 +1,6 @@
 # Setting Up Your `.env` File: Keys and Passwords for Your Project
 
-Your team's web application needs a few "secrets" before it will run: the key Django signs its cookies with, a database password, a Google Maps key, the password of the email account that sends password reset messages. None of them is written in the code, because both team repositories are public. Instead, each of you keeps them in a file called `.env` on your own VM, which git ignores, and Django reads them from there when it starts. In this guide we create your `.env`, make your own Django key, get a Google Maps key (your own, or your team's shared one) and see how password reset email works. No prior technical experience is needed.
+Your team's web application needs a few "secrets" before it will run: the key Django signs its cookies with, a database password, a Google Maps key. None of them is written in the code, because both team repositories are public. Instead, each of you keeps them in a file called `.env` on your own VM, which git ignores, and Django reads them from there when it starts. In this guide we create your `.env`, make your own Django key, get a Google Maps key (your own, or your team's shared one) and see how password reset email works without any password at all. No prior technical experience is needed.
 
 Think of a hotel. The building's plans (the code) say that room 12 has a lock; the key to room 12 is handed to you at the desk and never drawn on the plans. `.env.example`, which is in the repository, is the list of locks; `.env`, which is not, is your key ring.
 
@@ -19,7 +19,7 @@ Which parts you need:
 |---|---|---|
 | 1: Create your `.env` | Yes | Yes |
 | 2: Get a Google Maps key | Yes | No (the project has no maps) |
-| 3: Email for password reset messages | Read it; nothing to do on your VM | Read it; nothing to do on your VM |
+| 3: Email for password reset messages | Read it; nothing to set up | Read it; nothing to set up |
 | 4: The rules | Yes | Yes |
 
 ## Part 1: Create your `.env`
@@ -157,7 +157,7 @@ BEWARE: never ask for, or send, a key in a GitHub issue, a commit message, a REA
 
 ## Part 3: Email for password reset messages
 
-Both sites send email: a link when someone has forgotten their password, and (on CDSpecCollab) a message to confirm a new account's address. Sending real email needs an email account and its password, which are secrets like any other.
+Both sites send email: a link when someone has forgotten their password, and (on CDSpecCollab) a message to confirm a new account's address.
 
 ### On your VM: nothing to set up
 
@@ -170,21 +170,15 @@ To follow a password reset link while developing:
 3. Find the line in it that begins `http` and copy it.
 4. Paste it into your browser's address bar and press **Enter** or **Return**.
 
-### On the live site, or for a demonstration: the team's sending account
+### Why there is no email password to ask for
 
-Real messages are sent from an email account kept for the project. Your instructor holds its address and password; they are never in the repository.
+Neither project has an email account that a program can sign in to. CDSpecCollab's account is a "federated" Google account: you sign in to it through the College's own sign-in page, and Google holds no password for it. That is good for security, but it means a program cannot sign in to it with a user name and a password, so there is nothing to put in `.env`, and nothing for anyone to give you.
 
-If your work needs real email (for example, to show the client a password reset arriving):
+Obviously, then, real email cannot be sent from your VM. Sending real messages from the live site is arranged by your instructor with the Office of Information Technology; it is not something you set up, and you do not need it to develop or test.
 
-1. Ask your instructor, in person, for the sending account's details. Say what you need them for and for how long.
-2. In `.env`, remove the `#` from the start of each line beginning `# EMAIL_` and of the line beginning `# DEFAULT_FROM_EMAIL`.
-3. After `EMAIL_BACKEND=`, check that the value is `django.core.mail.backends.smtp.EmailBackend`.
-4. After `EMAIL_HOST_USER=`, type the account's address.
-5. After `EMAIL_HOST_PASSWORD=`, type the "app password" your instructor gave you.
-6. Save the file and restart the development server.
-7. When you have finished, put the `#` back at the start of those lines, save, and tell your instructor, who will cancel that app password.
+BEWARE: if you find an email address with a password, or a "token", written in an old document, an old branch or a teammate's notes, do not use it and do not copy it anywhere. Tell your instructor where you found it.
 
-Notice that an "app password" is not the account's real password. It is a separate 16-letter password that Google makes for one program to use; it can be cancelled on its own without touching the account, which is exactly what we want for something handed out. The account's real password is never put in `.env`, and never leaves your instructor.
+Notice that the lines beginning `# EMAIL_` in `.env.example` stay commented out (each starts with `#`). They are there for the day the site is given a mail service that does take a user name and password; leave them alone on your VM.
 
 ## Part 4: The rules
 
@@ -207,9 +201,9 @@ Notice that an "app password" is not the account's real password. It is a separa
 
 **The map shows "This page can't load Google Maps correctly", or "For development purposes only".** Google refused the key. In the Google Cloud console, check that all three services are enabled (Step 7), that the key's **API restrictions** list them (Step 9), and that the project is linked to your educational credits (guide 04, Step 6). A change can take a few minutes to take effect.
 
-**No password reset message appears in the terminal.** Check that the lines beginning `EMAIL_` in `.env` still start with `#`; without them Django prints messages instead of sending them. Check too that the address you typed belongs to an account on your copy of the site: Django sends nothing for an address it does not know.
+**No password reset message appears in the terminal.** Check that the lines beginning `EMAIL_` in `.env` still start with `#`; while they do, Django prints messages instead of sending them. Check too that the address you typed belongs to an account on your copy of the site: Django sends nothing for an address it does not know.
 
-**`SMTPAuthenticationError` when sending real email.** The address or app password in `.env` is wrong, or the app password has been cancelled. Ask your instructor for a new one.
+**`SMTPAuthenticationError`, or another error mentioning `smtp`.** Your `.env` has email settings switched on. Put a `#` at the start of every line beginning `EMAIL_`, save, and restart the server; messages are then printed in the terminal again.
 
 **GitHub refuses my push, mentioning "push protection" or a secret.** A key is in one of your commits. Do not bypass the warning. Tell your instructor, and follow guide 15, Part 5.
 
@@ -224,7 +218,6 @@ Make a change and send it to GitHub: [10 Commit and push your changes](10-commit
 - [python-dotenv (Python Package Index)](https://pypi.org/project/python-dotenv/)
 - [Set up the Maps JavaScript API: API keys (Google Maps Platform documentation)](https://developers.google.com/maps/documentation/javascript/get-api-key)
 - [API security best practices (Google Maps Platform documentation)](https://developers.google.com/maps/api-security-best-practices)
-- [Sign in with app passwords (Google Account Help)](https://support.google.com/accounts/answer/185833)
 
 ---
 

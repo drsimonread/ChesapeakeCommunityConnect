@@ -43,7 +43,7 @@ If you are not sure which team you are on, ask your instructor before guide 09.
 | [07 Install git on your VM](07-install-git-on-your-vm.md) | Installs and configures git | Your VM |
 | [08 Connect git to GitHub](08-connect-git-to-github.md) | Lets your VM push to GitHub | Your VM and a web browser |
 | [09 Clone your team repository](09-clone-your-team-repository.md) | Copies your team's project to the VM and makes your branch for an issue | Your VM |
-| [09a Set up your `.env` file](09a-set-up-your-env-file.md) | Gives the project the keys and passwords it needs to run, kept out of git: your own Django key, a Google Maps key (your own or your team's), and how password reset email works | Your VM and a web browser |
+| [09a Set up your `.env` file](09a-set-up-your-env-file.md) | Gives the project the keys and passwords it needs to run, kept out of git: your own Django key, a Google Maps key (your own or your team's), and how password reset email works with no password | Your VM and a web browser |
 | [10 Commit and push your changes](10-commit-and-push-your-changes.md) | Records a change and sends it to GitHub | Your VM |
 | [11 Practise a merge conflict](11-practise-a-merge-conflict.md) | Creates and resolves a conflict in a throwaway repository | Your VM and a web browser |
 | [12 Merge your branch into development](12-merge-your-branch-into-development.md) | Shares your work with the team, and keeps your branch up to date | Your VM |
