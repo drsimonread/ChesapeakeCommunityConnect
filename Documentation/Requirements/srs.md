@@ -45,13 +45,13 @@ The software will not:
 
 ### 1.4 References
 
-- [SRS, Fall 2026](../Documentation/Core%20Documents%20by%20Semester/2026FA%20Documentation/FA26_SRS.md)
-- [SRS, Spring 2025](../Documentation/Core%20Documents%20by%20Semester/2025SP%20Documentation/CCC_SRS.md)
-- [SRS, Spring 2024](../Documentation/Core%20Documents%20by%20Semester/2024SP%20Documentation/SP24_SRS.md)
-- [Requirement checklist, Spring 2025](../Documentation/Core%20Documents%20by%20Semester/2025SP%20Documentation/CCC_Reqirement%20Checklist-Requirement_Progress.md)
-- [Traceability matrix, Fall 2026](../Documentation/Core%20Documents%20by%20Semester/2026FA%20Documentation/CCC_Traceability_Matrix.md), which uses the old SRS's numbering
-- The notes in [Meetings with Client](../Documentation/Meetings%20with%20Client), listed in section 8.2
-- The privacy documents in [Documentation/Privacy](../Documentation/Privacy), which were not used as sources here (section 8.3)
+- [SRS, Fall 2026](../Core%20Documents%20by%20Semester/2026FA%20Documentation/FA26_SRS.md)
+- [SRS, Spring 2025](../Core%20Documents%20by%20Semester/2025SP%20Documentation/CCC_SRS.md)
+- [SRS, Spring 2024](../Core%20Documents%20by%20Semester/2024SP%20Documentation/SP24_SRS.md)
+- [Requirement checklist, Spring 2025](../Core%20Documents%20by%20Semester/2025SP%20Documentation/CCC_Reqirement%20Checklist-Requirement_Progress.md)
+- [Traceability matrix, Fall 2026](../Core%20Documents%20by%20Semester/2026FA%20Documentation/CCC_Traceability_Matrix.md), which uses the old SRS's numbering
+- The notes in [Meetings with Client](../Meetings%20with%20Client), listed in section 8.2
+- The privacy documents in [Documentation/Privacy](../Privacy), which were not used as sources here (section 8.3)
 
 ## 2. Overall Description
 
@@ -169,7 +169,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Map/test_req_001_map_on_home_page.py`; manual check M-001-3 in `Tests/manual-checks.md`.
 
 #### REQ-002: Pins for approved forums
 
@@ -189,7 +189,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Map/test_req_002_pins_for_approved_forums.py`; manual check M-002-3 in `Tests/manual-checks.md`.
 
 #### REQ-003: Pin colour shows the project type
 
@@ -210,7 +210,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Map/test_req_003_pin_colour_shows_project_type.py`; manual checks M-003-1, M-003-2, M-046-1 in `Tests/manual-checks.md`.
 
 #### REQ-004: Description of the chosen pin
 
@@ -230,7 +230,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Map/test_req_004_description_of_chosen_pin.py`; manual checks M-004-2, M-004-3 in `Tests/manual-checks.md`.
 
 #### REQ-005: Several forums at one place
 
@@ -250,7 +250,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Map/test_req_005_several_forums_at_one_place.py`; manual checks M-005-1, M-005-2, M-005-3 in `Tests/manual-checks.md`.
 
 #### REQ-006: Full view of a forum, with its resources
 
@@ -271,7 +271,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Map/test_req_006_full_view_of_a_forum.py`; manual checks M-006-2, M-006-3, M-006-4 in `Tests/manual-checks.md`.
 
 #### REQ-007: Filter pins by tag
 
@@ -292,7 +292,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Map/test_req_007_filter_pins_by_tag.py`.
 
 #### REQ-008: Filter by who is doing the work and its status
 
@@ -311,7 +311,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Map/test_req_008_filter_by_type_and_status.py`.
 
 #### REQ-009: Map starts empty until the visitor chooses
 
@@ -329,7 +329,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Map/test_req_009_map_starts_empty.py`.
 
 #### REQ-010: Search forums
 
@@ -349,7 +349,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Map/test_req_010_search_forums.py`.
 
 #### REQ-011: Instructions above the map
 
@@ -368,7 +368,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Map/test_req_011_instructions_above_the_map.py`; manual check M-011-1 in `Tests/manual-checks.md`.
 
 ### 4.2 Contributing: forums, posts and comments
 
@@ -393,7 +393,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Contributing/test_req_012_create_a_forum.py`; manual check M-012-3 in `Tests/manual-checks.md`.
 
 #### REQ-013: Attach pictures, audio or video
 
@@ -414,7 +414,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Contributing/test_req_013_attach_media.py`.
 
 #### REQ-014: Say how the contributor is connected to the work
 
@@ -434,7 +434,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Contributing/test_req_014_connection_to_the_work.py`.
 
 #### REQ-015: Public and private forums
 
@@ -456,7 +456,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Contributing/test_req_015_public_and_private_forums.py`.
 
 #### REQ-016: Posts within a forum
 
@@ -476,7 +476,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Contributing/test_req_016_posts_within_a_forum.py`.
 
 #### REQ-017: Comments and replies
 
@@ -497,7 +497,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Contributing/test_req_017_comments_and_replies.py`.
 
 #### REQ-018: Report a post
 
@@ -518,7 +518,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Contributing/test_req_018_report_a_post.py`.
 
 #### REQ-019: Suggest a tag, and add your own
 
@@ -539,7 +539,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Contributing/test_req_019_suggest_a_tag.py`.
 
 #### REQ-020: Reach the site from a QR code
 
@@ -558,7 +558,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Contributing/test_req_020_qr_codes.py`; manual checks M-020-1, M-020-2 in `Tests/manual-checks.md`.
 
 ### 4.3 Moderation
 
@@ -580,7 +580,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Moderation/test_req_021_forums_waiting_for_approval.py`.
 
 #### REQ-022: Approve a forum
 
@@ -599,7 +599,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Moderation/test_req_022_approve_a_forum.py`.
 
 #### REQ-023: Deny a forum, with a reason
 
@@ -621,7 +621,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Moderation/test_req_023_deny_a_forum.py`.
 
 #### REQ-024: Moderators
 
@@ -640,7 +640,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Moderation/test_req_024_moderators.py`.
 
 #### REQ-025: Manage the list of tags
 
@@ -660,7 +660,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Moderation/test_req_025_manage_the_list_of_tags.py`.
 
 ### 4.4 Accounts
 
@@ -683,7 +683,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_026_sign_up_as_a_contributor.py`.
 
 #### REQ-027: Sign in
 
@@ -703,7 +703,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_027_sign_in.py`.
 
 #### REQ-028: Accept or reject account requests
 
@@ -724,7 +724,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_028_accept_or_reject_account_requests.py`.
 
 #### REQ-029: One list of members, with search
 
@@ -743,7 +743,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_029_list_of_members_with_search.py`.
 
 #### REQ-030: Edit a member's details
 
@@ -762,7 +762,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_030_edit_a_members_details.py`.
 
 #### REQ-031: Stop a member contributing
 
@@ -783,7 +783,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_031_stop_a_member_contributing.py`; manual check M-031-1 in `Tests/manual-checks.md`.
 
 #### REQ-032: Confirm a sign-in by email
 
@@ -801,7 +801,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/Accounts/test_req_032_confirm_a_sign_in_by_email.py`.
 
 ### 4.5 The contributors page
 
@@ -823,7 +823,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/ContributorsPage/test_req_033_list_of_contributors.py`.
 
 #### REQ-034: Browse contributors by letter
 
@@ -843,7 +843,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/ContributorsPage/test_req_034_browse_contributors_by_letter.py`; manual check M-034-3 in `Tests/manual-checks.md`.
 
 #### REQ-035: Search contributors
 
@@ -862,7 +862,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/ContributorsPage/test_req_035_search_contributors.py`.
 
 #### REQ-036: Contributor profile
 
@@ -883,7 +883,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/ContributorsPage/test_req_036_contributor_profile.py`.
 
 #### REQ-037: Explain what a contributor is
 
@@ -901,7 +901,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/ContributorsPage/test_req_037_explain_what_a_contributor_is.py`; manual check M-037-1 in `Tests/manual-checks.md`.
 
 ### 4.6 Information pages and navigation
 
@@ -925,7 +925,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/InformationPages/test_req_038_about_page.py`; manual checks M-038-1, M-038-2, M-038-4 in `Tests/manual-checks.md`.
 
 #### REQ-039: Frequently asked questions
 
@@ -944,7 +944,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/InformationPages/test_req_039_frequently_asked_questions.py`; manual checks M-039-1, M-039-2 in `Tests/manual-checks.md`.
 
 #### REQ-040: Written guide to the map
 
@@ -962,7 +962,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/InformationPages/test_req_040_written_guide_to_the_map.py`.
 
 #### REQ-041: Tutorial video
 
@@ -982,7 +982,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/InformationPages/test_req_041_tutorial_video.py`; manual check M-041-1 in `Tests/manual-checks.md`.
 
 #### REQ-042: Contact form
 
@@ -1003,7 +1003,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/InformationPages/test_req_042_contact_form.py`.
 
 #### REQ-043: Menu on every page
 
@@ -1022,7 +1022,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/InformationPages/test_req_043_menu_on_every_page.py`; manual check M-043-2 in `Tests/manual-checks.md`.
 
 #### REQ-044: Logos
 
@@ -1042,7 +1042,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/InformationPages/test_req_044_logos.py`; manual checks M-044-1, M-044-2 in `Tests/manual-checks.md`.
 
 ### 4.7 Exporting data
 
@@ -1063,7 +1063,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/ExportingData/test_req_045_export_forum_data.py`.
 
 ## 5. Non-Functional Requirements
 
@@ -1105,7 +1105,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/NonFunctional/test_req_046_positive_imagery_and_wording.py`; manual checks M-046-1, M-046-2 in `Tests/manual-checks.md`.
 
 #### REQ-047: Simple for a new user
 
@@ -1123,7 +1123,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/NonFunctional/test_req_047_simple_for_a_new_user.py`.
 
 #### REQ-048: Works on phones and computers
 
@@ -1143,7 +1143,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/NonFunctional/test_req_048_works_on_phones_and_computers.py`; manual checks M-048-1, M-048-2, M-048-3 in `Tests/manual-checks.md`.
 
 #### REQ-049: Works in Google Chrome
 
@@ -1162,7 +1162,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** `Tests/NonFunctional/test_req_049_works_in_google_chrome.py`; manual check M-049-1 in `Tests/manual-checks.md`.
 
 ## 6. External Interfaces
 
@@ -1197,7 +1197,7 @@ Requirements the client no longer wants stay in the document, moved here with th
 
 **Issues:** None yet.
 
-**Tests:** None yet.
+**Tests:** None (withdrawn); `Tests/Withdrawn/test_req_050_standalone_program.py` keeps its place in the list.
 
 ## 8. Concordance
 
