@@ -35,9 +35,9 @@ class Req044Logos(support.RequirementTest):
                 response = self.client.get(page)
                 self.assertPageMatches(response, r'(?is)<footer.*<img[^>]*alt="[^"]+"[^>]*>.*</footer>')
 
-    @support.manual("M-044-2")
+    @support.in_browser("test_browser_layout")
     def test_ac2_colleges_logo_is_at_the_bottom_right(self):
-        """AC 2: a person checks where the logo sits."""
+        """AC 2: checked in a real browser."""
 
     @support.open_question("which logo is the top-left one? The College's logo may be used only from its official files")
     def test_ac3_which_logo(self):

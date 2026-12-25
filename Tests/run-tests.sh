@@ -29,4 +29,6 @@ if [ -z "$VIRTUAL_ENV" ]; then
 fi
 
 cd "$project_dir"
-python manage.py test "$tests_dir" "$@"
+# The tests in Tests/Browser need a browser, so they have a script of their
+# own (run-browser-tests.sh) and are left out here.
+python manage.py test "$tests_dir" --exclude-tag browser "$@"

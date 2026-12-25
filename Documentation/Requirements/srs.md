@@ -393,7 +393,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Contributing/test_req_012_create_a_forum.py`; manual check M-012-3 in `Tests/manual-checks.md`.
+**Tests:** `Tests/Contributing/test_req_012_create_a_forum.py`; manual check M-012-3 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-013: Attach pictures, audio or video
 
@@ -497,7 +497,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Contributing/test_req_017_comments_and_replies.py`.
+**Tests:** `Tests/Contributing/test_req_017_comments_and_replies.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-018: Report a post
 
@@ -518,7 +518,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Contributing/test_req_018_report_a_post.py`.
+**Tests:** `Tests/Contributing/test_req_018_report_a_post.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-019: Suggest a tag, and add your own
 
@@ -599,7 +599,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Moderation/test_req_022_approve_a_forum.py`.
+**Tests:** `Tests/Moderation/test_req_022_approve_a_forum.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-023: Deny a forum, with a reason
 
@@ -703,7 +703,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/Accounts/test_req_027_sign_in.py`.
+**Tests:** `Tests/Accounts/test_req_027_sign_in.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-028: Accept or reject account requests
 
@@ -843,7 +843,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/ContributorsPage/test_req_034_browse_contributors_by_letter.py`; manual check M-034-3 in `Tests/manual-checks.md`.
+**Tests:** `Tests/ContributorsPage/test_req_034_browse_contributors_by_letter.py`; browser tests in `Tests/Browser/test_browser_layout.py`.
 
 #### REQ-035: Search contributors
 
@@ -944,7 +944,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/InformationPages/test_req_039_frequently_asked_questions.py`; manual checks M-039-1, M-039-2 in `Tests/manual-checks.md`.
+**Tests:** `Tests/InformationPages/test_req_039_frequently_asked_questions.py`; manual check M-039-2 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_help_page.py`.
 
 #### REQ-040: Written guide to the map
 
@@ -1003,7 +1003,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/InformationPages/test_req_042_contact_form.py`.
+**Tests:** `Tests/InformationPages/test_req_042_contact_form.py`; browser tests in `Tests/Browser/test_browser_help_page.py`.
 
 #### REQ-043: Menu on every page
 
@@ -1022,7 +1022,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/InformationPages/test_req_043_menu_on_every_page.py`; manual check M-043-2 in `Tests/manual-checks.md`.
+**Tests:** `Tests/InformationPages/test_req_043_menu_on_every_page.py`; browser tests in `Tests/Browser/test_browser_layout.py`.
 
 #### REQ-044: Logos
 
@@ -1042,7 +1042,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Issues:** None yet.
 
-**Tests:** `Tests/InformationPages/test_req_044_logos.py`; manual checks M-044-1, M-044-2 in `Tests/manual-checks.md`.
+**Tests:** `Tests/InformationPages/test_req_044_logos.py`; manual check M-044-1 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_layout.py`.
 
 ### 4.7 Exporting data
 
@@ -1143,7 +1143,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** `Tests/NonFunctional/test_req_048_works_on_phones_and_computers.py`; manual checks M-048-1, M-048-2, M-048-3 in `Tests/manual-checks.md`.
+**Tests:** `Tests/NonFunctional/test_req_048_works_on_phones_and_computers.py`; manual checks M-048-2, M-048-3 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_layout.py`.
 
 #### REQ-049: Works in Google Chrome
 
@@ -1162,7 +1162,7 @@ None yet.
 
 **Issues:** None yet.
 
-**Tests:** `Tests/NonFunctional/test_req_049_works_in_google_chrome.py`; manual check M-049-1 in `Tests/manual-checks.md`.
+**Tests:** `Tests/NonFunctional/test_req_049_works_in_google_chrome.py`; manual check M-049-1 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_script_errors.py`.
 
 ## 6. External Interfaces
 
