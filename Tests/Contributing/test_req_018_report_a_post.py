@@ -9,6 +9,8 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 3. The report appears in a list for moderators and administrators, with the post, the reason,
    who reported it and when.
 4. [Open question for the client: must a user be signed in to report?]
+5. Repeated reports from one visitor are limited, in the way contact messages are. (Assumed from
+   the site as built; to be confirmed with the client.)
 """
 from django.urls import reverse
 

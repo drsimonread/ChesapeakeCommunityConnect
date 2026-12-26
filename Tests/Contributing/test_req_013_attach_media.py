@@ -9,6 +9,8 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 3. Attached media are shown or played on the forum's full page.
 4. [Open question for the client: how many files, and how large? On Nov. 18, 2025 the idea was
    one photo or video for each upload, with size limits to be discussed.]
+5. Each picture needs a description in words from the contributor, which the site gives as the
+   picture's text alternative.
 """
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse

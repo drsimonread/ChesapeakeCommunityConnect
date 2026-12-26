@@ -145,6 +145,8 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 | REQ-048 | Works on phones and computers | Draft |
 | REQ-049 | Works in Google Chrome | Draft |
 | REQ-050 | Standalone program | Withdrawn |
+| REQ-051 | Change a forum after it is created | Draft |
+| REQ-052 | Meets WCAG 2.1 at level AA | Draft |
 
 ## 4. Functional Requirements
 
@@ -208,7 +210,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.5; client meeting, Sept. 18, 2023; client meeting, Nov. 18, 2025.
 
-**Issues:** None yet.
+**Issues:** #226 (C-4.2).
 
 **Tests:** `Tests/Map/test_req_003_pin_colour_shows_project_type.py`; manual checks M-003-1, M-003-2, M-046-1 in `Tests/manual-checks.md`.
 
@@ -228,7 +230,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.6; client meeting, Oct. 16, 2023; client meeting, March 4, 2024.
 
-**Issues:** None yet.
+**Issues:** #227 (C-4.3).
 
 **Tests:** `Tests/Map/test_req_004_description_of_chosen_pin.py`; manual checks M-004-2, M-004-3 in `Tests/manual-checks.md`.
 
@@ -269,7 +271,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.7; client meeting, Sept. 18, 2023; client meeting, March 4, 2024.
 
-**Issues:** None yet.
+**Issues:** #227 (C-4.3).
 
 **Tests:** `Tests/Map/test_req_006_full_view_of_a_forum.py`; manual checks M-006-2, M-006-3, M-006-4 in `Tests/manual-checks.md`.
 
@@ -290,7 +292,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.2, 2.2.2.1; client meeting, Sept. 18, 2023; client meeting, Nov. 18, 2025.
 
-**Issues:** None yet.
+**Issues:** #225 (C-4.1), #228 (C-4.5).
 
 **Tests:** `Tests/Map/test_req_007_filter_pins_by_tag.py`.
 
@@ -347,7 +349,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Nov. 18, 2025; client meeting, Sept. 23, 2024.
 
-**Issues:** None yet.
+**Issues:** #229 (C-4.6).
 
 **Tests:** `Tests/Map/test_req_010_search_forums.py`.
 
@@ -366,7 +368,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Nov. 18, 2025.
 
-**Issues:** None yet.
+**Issues:** #34 (C-4.4).
 
 **Tests:** `Tests/Map/test_req_011_instructions_above_the_map.py`; manual check M-011-1 in `Tests/manual-checks.md`.
 
@@ -388,10 +390,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 4. An address that cannot be found is refused with a message, and nothing is saved.
 5. A submitted forum is pending (REQ-021) and is not shown on the site.
 6. [Open question for the client: the SRS requires the first and last name of the person uploading; should that come from the account, or be asked for each time?]
+7. A forum submitted by a trusted member is approved at once. (Assumed from the site as built; to be confirmed with the client.)
 
-**Source:** SRS Fall 2026 2.2.1.1, 2.2.1.2, 2.2.1.3, 2.2.1.4, 2.2.4.7; client meeting, Sept. 18, 2023; client meeting, March 4, 2024; client meeting, Sept. 23, 2024.
+**Source:** SRS Fall 2026 2.2.1.1, 2.2.1.2, 2.2.1.3, 2.2.1.4, 2.2.4.7; client meeting, Sept. 18, 2023; client meeting, March 4, 2024; client meeting, Sept. 23, 2024; criterion 7 found by test, December 2026.
 
-**Issues:** None yet.
+**Issues:** #219 (C-2.8), #244 (tests for C-2.8).
 
 **Tests:** `Tests/Contributing/test_req_012_create_a_forum.py`; manual check M-012-3 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
@@ -409,10 +412,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 2. A file of another kind is refused with a message.
 3. Attached media are shown or played on the forum's full page.
 4. [Open question for the client: how many files, and how large? On Nov. 18, 2025 the idea was one photo or video for each upload, with size limits to be discussed.]
+5. Each picture needs a description in words from the contributor, which the site gives as the picture's text alternative.
 
-**Source:** SRS Fall 2026 2.2.1.5; client meeting, Sept. 18, 2023; client meeting, Sept. 23, 2024; client meeting, Nov. 18, 2025.
+**Source:** SRS Fall 2026 2.2.1.5; client meeting, Sept. 18, 2023; client meeting, Sept. 23, 2024; client meeting, Nov. 18, 2025; criterion 5 found by test, December 2026.
 
-**Issues:** None yet.
+**Issues:** #187 (C-2.3), #249 (tests for C-6.7).
 
 **Tests:** `Tests/Contributing/test_req_013_attach_media.py`.
 
@@ -432,7 +436,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Oct. 16, 2023; client meeting, Sept. 23, 2024.
 
-**Issues:** None yet.
+**Issues:** #216 (C-2.5).
 
 **Tests:** `Tests/Contributing/test_req_014_connection_to_the_work.py`.
 
@@ -454,7 +458,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Sept. 23, 2024.
 
-**Issues:** None yet.
+**Issues:** #215 (C-2.4).
 
 **Tests:** `Tests/Contributing/test_req_015_public_and_private_forums.py`.
 
@@ -474,7 +478,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Sept. 23, 2024.
 
-**Issues:** None yet.
+**Issues:** #217 (C-2.6).
 
 **Tests:** `Tests/Contributing/test_req_016_posts_within_a_forum.py`.
 
@@ -513,10 +517,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 2. A report requires a reason.
 3. The report appears in a list for moderators and administrators, with the post, the reason, who reported it and when.
 4. [Open question for the client: must a user be signed in to report?]
+5. Repeated reports from one visitor are limited, in the way contact messages are. (Assumed from the site as built; to be confirmed with the client.)
 
-**Source:** SRS Fall 2026 2.2.4.9.
+**Source:** SRS Fall 2026 2.2.4.9; criterion 5 found by test, December 2026.
 
-**Issues:** None yet.
+**Issues:** #222 (C-3.2), #245 (tests for C-3.2).
 
 **Tests:** `Tests/Contributing/test_req_018_report_a_post.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
@@ -537,7 +542,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Sept. 18, 2023; client meeting, March 4, 2024; client meeting, Sept. 23, 2024.
 
-**Issues:** None yet.
+**Issues:** #218 (C-2.7).
 
 **Tests:** `Tests/Contributing/test_req_019_suggest_a_tag.py`.
 
@@ -560,6 +565,27 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Tests:** `Tests/Contributing/test_req_020_qr_codes.py`; manual checks M-020-1, M-020-2 in `Tests/manual-checks.md`.
 
+#### REQ-051: Change a forum after it is created
+
+**Status:** Draft
+
+**Statement:** A contributor can change or delete a forum they created, and a change is reviewed as a new forum is.
+
+**Reason:** The site already lets a contributor edit and delete their forums. Without a review, a forum that has been approved could be changed into anything.
+
+**Acceptance criteria:**
+
+1. The forum's contributor can open a form that holds the forum's present details.
+2. No other member can change or delete the forum.
+3. A forum changed by an ordinary member is pending again, and is not shown, until a moderator approves it. (Assumed from the site as built; to be confirmed with the client.)
+4. The contributor can delete their own forum, after confirming.
+
+**Source:** The site as built; found by test, December 2026. No earlier document asks for it.
+
+**Issues:** #213 (C-2.1), #242 (tests for C-2.1), #214 (C-2.2), #243 (tests for C-2.2).
+
+**Tests:** None yet; asked for in #242, #243.
+
 ### 4.3 Moderation
 
 #### REQ-021: List of forums waiting for approval
@@ -578,7 +604,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.5.3; client meeting, Sept. 18, 2023; client meeting, Sept. 23, 2024.
 
-**Issues:** None yet.
+**Issues:** #231 (C-5.1).
 
 **Tests:** `Tests/Moderation/test_req_021_forums_waiting_for_approval.py`.
 
@@ -597,7 +623,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.3.1, 2.2.3.2; client meeting, Sept. 23, 2024.
 
-**Issues:** None yet.
+**Issues:** #221 (C-3.1).
 
 **Tests:** `Tests/Moderation/test_req_022_approve_a_forum.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
@@ -619,7 +645,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.3.3, 2.2.3.4; client meeting, March 4, 2024; client meeting, Sept. 23, 2024.
 
-**Issues:** None yet.
+**Issues:** #221 (C-3.1).
 
 **Tests:** `Tests/Moderation/test_req_023_deny_a_forum.py`.
 
@@ -658,7 +684,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.5.8; client meeting, Sept. 23, 2024.
 
-**Issues:** None yet.
+**Issues:** #231 (C-5.1).
 
 **Tests:** `Tests/Moderation/test_req_025_manage_the_list_of_tags.py`.
 
@@ -681,7 +707,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.2.2, 2.2.4.2; client meeting, Oct. 16, 2023.
 
-**Issues:** None yet.
+**Issues:** #231 (C-5.1).
 
 **Tests:** `Tests/Accounts/test_req_026_sign_up_as_a_contributor.py`.
 
@@ -701,7 +727,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.2.1, 2.2.4.1; team meeting notes, Oct. 4, 2023.
 
-**Issues:** None yet.
+**Issues:** #231 (C-5.1).
 
 **Tests:** `Tests/Accounts/test_req_027_sign_in.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
@@ -722,7 +748,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.5.1, 2.2.5.2, 2.1.5.4; client meeting, March 4, 2024.
 
-**Issues:** None yet.
+**Issues:** #209 (C-1.5), #231 (C-5.1).
 
 **Tests:** `Tests/Accounts/test_req_028_accept_or_reject_account_requests.py`.
 
@@ -741,7 +767,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.5.5, 2.2.3.5; client meeting, Nov. 18, 2025.
 
-**Issues:** None yet.
+**Issues:** #210 (C-1.6), #231 (C-5.1).
 
 **Tests:** `Tests/Accounts/test_req_029_list_of_members_with_search.py`.
 
@@ -760,7 +786,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.5.7.
 
-**Issues:** None yet.
+**Issues:** #231 (C-5.1).
 
 **Tests:** `Tests/Accounts/test_req_030_edit_a_members_details.py`.
 
@@ -778,10 +804,12 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 2. A banned member cannot create forums, posts or comments.
 3. The banned account's username and email address cannot be used for a new account.
 4. [Open question for the client: every SRS says the button is labelled "Delete" and removes the account from the database; the meeting of March 4, 2024 says to keep the account. Which is wanted, and what happens to the member's forums?]
+5. A banned member cannot sign in, and a session that is open when the ban is made ends at the member's next request.
+6. A banned member is not in the list of contributors, and their profile page is not found.
 
-**Source:** SRS Fall 2026 2.2.5.6, 2.2.3.6; client meeting, March 4, 2024.
+**Source:** SRS Fall 2026 2.2.5.6, 2.2.3.6; client meeting, March 4, 2024; criteria 5 and 6 found by test, December 2026.
 
-**Issues:** None yet.
+**Issues:** #110 (C-1.1), #239 (tests for C-1.1), #206 (C-1.2), #240 (tests for C-1.2).
 
 **Tests:** `Tests/Accounts/test_req_031_stop_a_member_contributing.py`; manual check M-031-1 in `Tests/manual-checks.md`.
 
@@ -821,7 +849,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.2.5, 2.2.4.5; client meeting, Oct. 16, 2023.
 
-**Issues:** None yet.
+**Issues:** #206 (C-1.2), #240 (tests for C-1.2), #208 (C-1.4), #211 (C-1.7).
 
 **Tests:** `Tests/ContributorsPage/test_req_033_list_of_contributors.py`.
 
@@ -878,10 +906,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 2. The profile shows the description and the contributor's forums.
 3. The profile shows a contact email address to visitors.
 4. [Open question for the client: showing email addresses to the public needs each contributor's agreement.]
+5. A contributor's email address is shown only when the contributor has agreed to it, and the choice starts as "not shown". (Assumed from the site as built; to be confirmed with the client.)
 
-**Source:** team meeting notes, Oct. 4, 2023; client meeting, March 4, 2024.
+**Source:** team meeting notes, Oct. 4, 2023; client meeting, March 4, 2024; criterion 5 found by test, December 2026.
 
-**Issues:** None yet.
+**Issues:** #207 (C-1.3), #241 (tests for C-1.3), #211 (C-1.7).
 
 **Tests:** `Tests/ContributorsPage/test_req_036_contributor_profile.py`.
 
@@ -899,7 +928,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** contributor page text from the client, Dec. 2025; client meeting, Oct. 16, 2023.
 
-**Issues:** None yet.
+**Issues:** #231 (C-5.1).
 
 **Tests:** `Tests/ContributorsPage/test_req_037_explain_what_a_contributor_is.py`; manual check M-037-1 in `Tests/manual-checks.md`.
 
@@ -923,7 +952,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.4.1, 2.1.4.2, 2.1.4.3, 2.1.4.4; client meeting, Nov. 18, 2025; text for the site, April 10, 2024.
 
-**Issues:** None yet.
+**Issues:** #232 (C-5.2).
 
 **Tests:** `Tests/InformationPages/test_req_038_about_page.py`; manual checks M-038-1, M-038-2, M-038-4 in `Tests/manual-checks.md`.
 
@@ -960,7 +989,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.3.3.
 
-**Issues:** None yet.
+**Issues:** #34 (C-4.4).
 
 **Tests:** `Tests/InformationPages/test_req_040_written_guide_to_the_map.py`.
 
@@ -980,7 +1009,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.3.2; client meeting, Nov. 18, 2025.
 
-**Issues:** None yet.
+**Issues:** #136 (C-6.5).
 
 **Tests:** `Tests/InformationPages/test_req_041_tutorial_video.py`; manual check M-041-1 in `Tests/manual-checks.md`.
 
@@ -1020,7 +1049,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.6.1.
 
-**Issues:** None yet.
+**Issues:** #231 (C-5.1).
 
 **Tests:** `Tests/InformationPages/test_req_043_menu_on_every_page.py`; browser tests in `Tests/Browser/test_browser_layout.py`.
 
@@ -1037,10 +1066,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 1. The site's logo is at the top left of the home, help and About pages.
 2. The College's logo is at the bottom right of every page.
 3. [Open question for the client: which logo is the top-left one (the Spring 2025 checklist asks whether it is the College's)? The College's logo may be used only from its official files.]
+4. No page uses the College seal, which the College's brand guide rules out.
 
-**Source:** SRS Fall 2026 2.1.1.8, 2.1.3.4, 2.1.4.5, 2.1.7.1; SRS Spring 2024 2.1.2.6.
+**Source:** SRS Fall 2026 2.1.1.8, 2.1.3.4, 2.1.4.5, 2.1.7.1; SRS Spring 2024 2.1.2.6; criterion 4 found by test, December 2026.
 
-**Issues:** None yet.
+**Issues:** #137 (C-5.3), #246 (tests for C-5.3), #233 (C-5.4).
 
 **Tests:** `Tests/InformationPages/test_req_044_logos.py`; manual check M-044-1 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_layout.py`.
 
@@ -1061,7 +1091,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, March 4, 2024.
 
-**Issues:** None yet.
+**Issues:** #223 (C-3.3).
 
 **Tests:** `Tests/ExportingData/test_req_045_export_forum_data.py`.
 
@@ -1079,7 +1109,28 @@ None yet.
 
 ### 5.3 Accessibility
 
-None yet.
+#### REQ-052: Meets WCAG 2.1 at level AA
+
+**Status:** Draft
+
+**Statement:** Every page meets the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.
+
+**Reason:** Section 2.4 makes WCAG 2.1 AA a constraint on every page. These criteria are the parts of it a test can check, and the parts the site is known to miss.
+
+**Acceptance criteria:**
+
+1. Every page says what language it is in.
+2. Every page has a "skip to content" link as its first control, one main region and one top-level heading.
+3. Every page has a title of its own, which names the page.
+4. All text has a contrast of 4.5:1 or better against its background, at every size.
+5. An automatic checker (axe-core), run on every page signed out, signed in and as an administrator, reports no failure.
+6. Every function can be used with the keyboard alone, and the control that has the focus can always be seen.
+
+**Source:** Section 2.4; WCAG 2.1; open issues A11Y-01 to A11Y-15; an automatic check of every page, December 2026.
+
+**Issues:** #127 (C-6.1), #247 (tests for C-6.1), #129 (C-6.3), #128 (C-6.4), #248 (tests for C-6.4), #235 (C-6.6), #133 (C-6.7), #249 (tests for C-6.7), #141 (C-6.8), #250 (tests for C-6.8), #130 (C-6.9).
+
+**Tests:** None yet; asked for in #247, #248, #250.
 
 ### 5.4 Reliability and availability
 
@@ -1141,7 +1192,7 @@ None yet.
 
 **Source:** SRS Fall 2026 3.1.1, 3.1.2, 3.1.3, 3.2.1, 3.2.2; client meeting, Sept. 18, 2023.
 
-**Issues:** None yet.
+**Issues:** #138 (C-6.2).
 
 **Tests:** `Tests/NonFunctional/test_req_048_works_on_phones_and_computers.py`; manual checks M-048-2, M-048-3 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_layout.py`.
 
@@ -1318,6 +1369,10 @@ These are recorded as open questions in the requirements named.
 - How many media files a forum may have (REQ-013).
 - Whether the tutorial is a GIF animation or a narrated video (REQ-041).
 - The old SRS words several requirements as "double-click"; the buttons here are chosen with one click or tap.
+
+### 8.5 Requirements added from testing
+
+These come from no earlier document. They record what running and reading the site showed it must do, so that each fault has an acceptance criterion and a test. REQ-051 and REQ-052 are new. Criteria were added at the end of REQ-012, REQ-013, REQ-018, REQ-031, REQ-036 and REQ-044.
 
 ---
 

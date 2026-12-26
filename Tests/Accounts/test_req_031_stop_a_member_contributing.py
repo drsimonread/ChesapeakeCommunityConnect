@@ -10,6 +10,9 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 4. [Open question for the client: every SRS says the button is labelled "Delete" and removes the
    account from the database; the meeting of March 4, 2024 says to keep the account. Which is
    wanted, and what happens to the member's forums?]
+5. A banned member cannot sign in, and a session that is open when the ban is made ends at the
+   member's next request.
+6. A banned member is not in the list of contributors, and their profile page is not found.
 """
 from django.urls import reverse
 

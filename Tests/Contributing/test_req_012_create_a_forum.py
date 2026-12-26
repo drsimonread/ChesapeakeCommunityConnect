@@ -11,6 +11,8 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 5. A submitted forum is pending (REQ-021) and is not shown on the site.
 6. [Open question for the client: the SRS requires the first and last name of the person
    uploading; should that come from the account, or be asked for each time?]
+7. A forum submitted by a trusted member is approved at once. (Assumed from the site as built;
+   to be confirmed with the client.)
 """
 from unittest.mock import patch
 

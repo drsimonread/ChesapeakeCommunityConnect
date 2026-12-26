@@ -8,6 +8,7 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 2. The College's logo is at the bottom right of every page.
 3. [Open question for the client: which logo is the top-left one (the Spring 2025 checklist asks
    whether it is the College's)? The College's logo may be used only from its official files.]
+4. No page uses the College seal, which the College's brand guide rules out.
 """
 from django.urls import reverse
 
