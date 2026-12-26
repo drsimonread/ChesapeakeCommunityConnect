@@ -1,6 +1,6 @@
 # Requirement Tests
 
-This directory holds the tests that check Chesapeake Community Connect against its specification, `Documentation/Requirements/srs.md`. Every requirement in the specification has one test file here, and every acceptance criterion in a requirement has at least one test in that file.
+This directory holds the tests that check Chesapeake Community Connect against its specification, `Documentation/Requirements/srs.md`. Every requirement in the specification has one test file here, and every acceptance criterion in a requirement has at least one test in that file. The exceptions are requirements and criteria added to the specification since the tests were written: an issue asks for each of their tests, and the requirement's "Tests" and "Issues" lines name it.
 
 We keep these tests apart from the ones inside the Django apps on purpose. The tests inside an app check how a piece of code works; the tests here check what the client asked for. Think of a building inspector with the architect's plans in hand: the inspector does not care how the builder nailed the frame together, only whether the house has the rooms the plans show.
 

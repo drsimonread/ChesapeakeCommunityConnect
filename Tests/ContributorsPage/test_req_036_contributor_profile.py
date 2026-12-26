@@ -10,6 +10,9 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 3. The profile shows a contact email address to visitors.
 4. [Open question for the client: showing email addresses to the public needs each contributor's
    agreement.]
+5. A contributor's email address is shown only when the contributor has agreed to it, and the
+   choice starts as "not shown". (Assumed from the site as built; to be confirmed with the
+   client.)
 """
 from django.urls import reverse
 
