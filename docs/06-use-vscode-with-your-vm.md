@@ -1,6 +1,8 @@
-# Using VS Code with Your Google Cloud VM
+# Use VS Code with Your VM
 
-Visual Studio Code (VS Code) is the editor we use for the course project. In guide 03 you installed it on your laptop along with four "extensions" (add-ons that each teach VS Code one new trick): **Remote Development**, **Python**, **Django** and **GitHub Copilot Chat**. This guide shows you how to use them. We connect VS Code to your Google Cloud virtual machine, open and close folders, create, save and delete files and folders, run a Python program and try out Copilot. Every later guide in the set builds on what you learn here. No prior technical experience is needed.
+**Onboarding stage 3 of 7: Your VM.** When you finish this guide you will have VS Code on your laptop connected to your VM, and the everyday skills every later guide assumes: opening folders, making and saving files, using the terminal, making a Python virtual environment and asking Copilot a question.
+
+In guide 04 you installed four extensions; this guide puts them to work. We connect VS Code to your Google Cloud virtual machine, open and close folders, create, save and delete files and folders, run a Python program and try out Copilot. Think of it as learning where the light switches are before you move the furniture in. No prior technical experience is needed.
 
 The steps are the same on Windows and macOS, because everything happens inside VS Code. Where a keyboard shortcut differs, both are given, Windows first.
 
@@ -10,8 +12,8 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 You need:
 
-- VS Code installed on your laptop ([02a Install VS Code on Windows](02a-install-vscode-windows.md) or [02b Install VS Code on macOS](02b-install-vscode-macos.md)), with the four extensions above and Copilot signed in ([03 Install the VS Code extensions](03-install-vscode-extensions.md)).
-- Your Google Cloud virtual machine (VM), running, with your SSH key on it and a short name (`gcp-vm`) in your SSH configuration file ([04 Create your Google Cloud VM](04-create-your-vm.md)). If the VM was stopped, start it and check whether its External IP address has changed (guide 04, Step 17).
+- VS Code installed on your laptop ([03 Install VS Code on Windows](03-install-vscode-windows.md) or [03 Install VS Code on macOS](03-install-vscode-macos.md)), with the four extensions above and Copilot signed in ([04 Install the VS Code extensions](04-install-vscode-extensions.md)).
+- Your Google Cloud virtual machine (VM), running, with your SSH key on it and a short name (`gcp-vm`) in your SSH configuration file ([05 Create your Google Cloud VM](05-create-your-vm.md)). If the VM was stopped, start it and check whether its External IP address has changed (guide 05, Step 17).
 
 BEWARE: a running VM uses up your GCP Educational Credits by the hour, whether or not you are using it. Part 9 shows you how to stop it when you have finished.
 
@@ -49,13 +51,13 @@ Here is the idea behind Remote Development. VS Code splits itself in two: the ha
 
 1. Open the Command Palette (**Ctrl+Shift+P** or **Cmd+Shift+P**).
 2. Run the command **Remote-SSH: Connect to Host...**
-3. Click `gcp-vm` (the short name you gave your VM in guide 04) and go to instruction 5. If it is not in the list, continue with instruction 4.
-4. Type your username, an `@` sign and your VM's External IP address, with no spaces, for example `jdoe@34.86.xx.xx`, and press **Enter** (Windows) or **Return** (macOS). (It is worth fixing your configuration file afterwards, as in guide 04, Part 5, so that you do not have to do this every time.)
+3. Click `gcp-vm` (the short name you gave your VM in guide 05) and go to instruction 5. If it is not in the list, continue with instruction 4.
+4. Type your username, an `@` sign and your VM's External IP address, with no spaces, for example `jdoe@34.86.xx.xx`, and press **Enter** (Windows) or **Return** (macOS). (It is worth fixing your configuration file afterwards, as in guide 05, Part 5, so that you do not have to do this every time.)
 5. A new VS Code window opens. If it asks which platform the remote host runs, choose **Linux**.
 6. If it asks whether you trust the host's "fingerprint", click **Continue**. This question only appears the first time you connect to a machine; it is SSH's way of introducing you.
 7. Wait. The first connection takes a minute or two, because VS Code is quietly downloading and installing its working half (the "VS Code Server") on your VM. Later connections are much faster.
 
-BEWARE: do not close the window, close the laptop's lid or let it go to sleep while the VS Code Server is installing. An interrupted installation leaves a half-finished copy on the VM, and VS Code then tends to try the download again and again rather than finishing. If the connection is still not ready after five minutes, follow [05a Fix repeated VS Code Server downloads](05a-fix-vscode-server-repeated-downloads.md).
+BEWARE: do not close the window, close the laptop's lid or let it go to sleep while the VS Code Server is installing. An interrupted installation leaves a half-finished copy on the VM, and VS Code then tends to try the download again and again rather than finishing. If the connection is still not ready after five minutes, follow [Fix repeated VS Code Server downloads](reference-fix-vscode-server-repeated-downloads.md).
 
 ### Step 5: Confirm you are connected
 
@@ -288,11 +290,11 @@ Keep `VsCodePractice` if you want to experiment further. To delete it, connect t
 
 ## If something goes wrong
 
-**Connecting hangs, or says "Could not establish connection" or "Connection timed out".** Check that your VM is running in the Google Cloud console. Then check its External IP address: unless you reserved a fixed ("static") address, Google Cloud may give the VM a new one each time it starts. If it has changed, update the `HostName` line in your SSH configuration file (guide 04, Step 17) and connect again.
+**Connecting hangs, or says "Could not establish connection" or "Connection timed out".** Check that your VM is running in the Google Cloud console. Then check its External IP address: unless you reserved a fixed ("static") address, Google Cloud may give the VM a new one each time it starts. If it has changed, update the `HostName` line in your SSH configuration file (guide 05, Step 17) and connect again.
 
-**Connecting takes forever, or keeps saying it is downloading or installing the VS Code Server.** The installation was probably interrupted (the window was closed, the laptop slept or the network dropped), and VS Code is now tripping over the half-finished copy, starting the download several times over. Waiting will not fix it. Follow [05a Fix repeated VS Code Server downloads](05a-fix-vscode-server-repeated-downloads.md), which stops the stray downloads, deletes the broken copy from the VM and changes two settings so that it does not happen again.
+**Connecting takes forever, or keeps saying it is downloading or installing the VS Code Server.** The installation was probably interrupted (the window was closed, the laptop slept or the network dropped), and VS Code is now tripping over the half-finished copy, starting the download several times over. Waiting will not fix it. Follow [Fix repeated VS Code Server downloads](reference-fix-vscode-server-repeated-downloads.md), which stops the stray downloads, deletes the broken copy from the VM and changes two settings so that it does not happen again.
 
-**"Permission denied (publickey)".** The username before the `@` must match the comment on your SSH key exactly, including capital letters. If it does, the key on your laptop may not match the one added to the VM; go back to [04 Create your Google Cloud VM](04-create-your-vm.md), Part 1.
+**"Permission denied (publickey)".** The username before the `@` must match the comment on your SSH key exactly, including capital letters. If it does, the key on your laptop may not match the one added to the VM; go back to [05 Create your Google Cloud VM](05-create-your-vm.md), Part 1.
 
 **There is no SSH: heading in the Extensions view.** You are not connected to the VM; look for the **SSH:** box in the bottom-left corner. If it is missing, connect first (Step 4) and repeat Step 6 from the connected window.
 
@@ -314,9 +316,7 @@ Keep `VsCodePractice` if you want to experiment further. To delete it, connect t
 
 ## What to do next
 
-Build a small web site on your VM with what you have learnt here: [06 Get started with Django](06-get-started-with-django.md).
-
-After that, guides 07 to 13 set up git and take you through the team's routine, using the same terminal: [07 Install git on your VM](07-install-git-on-your-vm.md).
+You now have a working VM and a way to use it. Build a small web site on it with what you have learnt here: [07 Get started with Django](07-get-started-with-django.md).
 
 ## Sources
 
@@ -328,4 +328,4 @@ After that, guides 07 to 13 set up git and take you through the team's routine, 
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

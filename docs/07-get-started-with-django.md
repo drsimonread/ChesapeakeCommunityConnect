@@ -1,6 +1,8 @@
-# Getting Started with Django in VS Code
+# Get Started with Django
 
-Django is a "web framework": a Python package that does the repetitive work of running a web site (turning web addresses into Python function calls, filling in HTML pages, talking to a database) so that you can concentrate on what your site actually does. In this guide we create a small Django project on your Google Cloud virtual machine, run it, and view it in the browser on your laptop. Along the way you will use the **Django** extension to write a template and **GitHub Copilot** to explain unfamiliar code. No prior experience of Django is needed.
+**Onboarding stage 3 of 7: Your VM.** When you finish this guide you will have built and run a tiny Django site of your own on your VM, so that when you meet your team's much larger site (guide 12) its parts are things you have made yourself at least once.
+
+Django is a "web framework": a Python package that does the repetitive work of running a web site (turning web addresses into Python function calls, filling in HTML pages, talking to a database) so that you can concentrate on what your site actually does. Your team's site is a Django project; so is the one we make here, in a practice folder well away from the team's repository. We create it on your VM, run it, and view it in the browser on your laptop. Along the way you will use the **Django** extension to write a template and **GitHub Copilot** to explain unfamiliar code. No prior experience of Django is needed.
 
 The steps are the same on Windows and macOS, because everything happens inside VS Code. Where a keyboard shortcut differs, both are given, Windows first.
 
@@ -10,7 +12,7 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 You need:
 
-- To have worked through [05 Use VS Code with your VM](05-use-vscode-with-your-vm.md). This guide assumes you can connect to the VM, open and close folders, create and save files, make a virtual environment and select the Python interpreter.
+- To have worked through [06 Use VS Code with your VM](06-use-vscode-with-your-vm.md). This guide assumes you can connect to the VM, open and close folders, create and save files, make a virtual environment and select the Python interpreter.
 - Your Google Cloud VM running.
 
 BEWARE: a running VM uses up your GCP Educational Credits by the hour. Part 6 reminds you to stop it.
@@ -207,7 +209,7 @@ BEWARE: if Copilot offers to change your code instead of explaining it, click **
 1. Open the [Google Cloud console](https://console.cloud.google.com/), choose **Compute Engine**, then **VM instances**.
 2. Click the three dots at the end of your VM's row, choose **Stop** and confirm.
 
-Keep `DjangoPractice` if you want to experiment further; delete it as shown in guide 05 (Step 27) if not.
+Keep `DjangoPractice` if you want to experiment further; delete it as shown in guide 06 (Step 27) if not.
 
 ## If something goes wrong
 
@@ -227,13 +229,13 @@ Keep `DjangoPractice` if you want to experiment further; delete it as shown in g
 
 **"TemplateDoesNotExist at /hello/".** Django cannot find `hello.html`. Check that the `templates` folder is in the outer `PracticeSite` folder (beside `manage.py`), not the inner one, and that you saved the change to `DIRS` in Step 10.
 
-**Template code is not coloured.** Click the language name in the bottom-right corner and choose **Django HTML**. To make this permanent, open the Command Palette, run **Preferences: Open User Settings (JSON)** and add `"files.associations": { "**/templates/**/*.html": "django-html" },` inside the outer curly brackets. If **Django HTML** is not in the list at all, the Django extension is not on the VM yet; see guide 05, Step 6.
+**Template code is not coloured.** Click the language name in the bottom-right corner and choose **Django HTML**. To make this permanent, open the Command Palette, run **Preferences: Open User Settings (JSON)** and add `"files.associations": { "**/templates/**/*.html": "django-html" },` inside the outer curly brackets. If **Django HTML** is not in the list at all, the Django extension is not on the VM yet; see guide 06, Step 6.
 
 ## What to do next
 
-Set up git on your VM, ready for the team project: [07 Install git on your VM](07-install-git-on-your-vm.md).
+Your VM now does everything the project needs of it. The next stage brings your team's project onto it, starting with git: [08 Install git on your VM](08-install-git-on-your-vm.md).
 
-When you want more Django, the official tutorial carries on from where this guide stops (apps, models and the database); it is listed, with tutorials for Python, HTML, CSS, JavaScript and git, in [14 Training resources](14-training-resources.md). For the team project the pattern is the same as here: connect, open your team's repository folder, activate its virtual environment and run its server.
+When you want more Django, the official tutorial carries on from where this guide stops (apps, models and the database); it is listed, with tutorials for Python, HTML, CSS, JavaScript and git, in [Training resources](reference-training-resources.md).
 
 ## Sources
 
@@ -245,4 +247,4 @@ When you want more Django, the official tutorial carries on from where this guid
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

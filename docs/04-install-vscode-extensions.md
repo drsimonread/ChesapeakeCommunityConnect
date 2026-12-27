@@ -1,6 +1,8 @@
-# Installing the VS Code Extensions
+# Install the VS Code Extensions
 
-On its own, VS Code is an editor that opens files and colours some text. Its usefulness comes from "extensions": add-ons that each teach it one new trick. In this guide we install the four the course uses, and sign in to GitHub Copilot:
+**Onboarding stage 2 of 7: Your accounts and your laptop.** When you finish this guide you will have the four extensions the project uses installed in VS Code, and GitHub Copilot signed in. That completes your laptop: everything after this stage happens on your VM.
+
+On its own, VS Code is an editor that opens files and colours some text. Its usefulness comes from "extensions": add-ons that each teach it one new trick. In this guide we install four, and sign in to GitHub Copilot:
 
 - **Remote Development**, so that VS Code on your laptop can work on files that live on your Google Cloud VM.
 - **Python**, so that it understands Python code.
@@ -15,8 +17,8 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 You need:
 
-- VS Code installed: [02a Install VS Code on Windows](02a-install-vscode-windows.md) or [02b Install VS Code on macOS](02b-install-vscode-macos.md).
-- A GitHub account. If you have not applied for student benefits yet, see [01 Apply for the GitHub Student Developer Pack](01-apply-for-github-student-developer-pack.md); you do not need to wait for approval to finish this guide.
+- VS Code installed: [03 Install VS Code on Windows](03-install-vscode-windows.md) or [03 Install VS Code on macOS](03-install-vscode-macos.md).
+- A GitHub account. If you have not applied for student benefits yet, see [02 Apply for the GitHub Student Developer Pack](02-apply-for-github-student-developer-pack.md); you do not need to wait for approval to finish this guide.
 
 ## Part 1: Open the Extensions view
 
@@ -77,7 +79,7 @@ Copilot used to come as two extensions, **GitHub Copilot** and **GitHub Copilot 
 
 ### Step 7: Confirm your Copilot plan
 
-1. If GitHub shows a page asking you to choose or confirm a plan, choose **Copilot Free** for now, or **Copilot Student** if it is offered (it will be once guide 01 has been approved and activated).
+1. If GitHub shows a page asking you to choose or confirm a plan, choose **Copilot Free** for now, or **Copilot Student** if it is offered (it will be once guide 02 has been approved and activated).
 2. Return to VS Code.
 
 BEWARE: if any page offers a Copilot "trial" and asks for a credit or debit card, stop and close it. Neither Copilot Free nor Copilot Student needs a card, and a trial turns into a bill when it ends.
@@ -88,11 +90,11 @@ BEWARE: if any page offers a Copilot "trial" and asks for a credit or debit card
 
 1. In the Extensions view, clear the search box.
 2. Look at the list headed **Installed**. You should see **Remote Development** (and the Remote extensions it brought), **Python**, **Pylance**, **Django** and **GitHub Copilot Chat**.
-3. Look at the bottom-left corner of the window. You should see a small coloured box with a `><` symbol in it: that is the Remote Development button, which guide 05 uses to connect to your VM.
+3. Look at the bottom-left corner of the window. You should see a small coloured box with a `><` symbol in it: that is the Remote Development button, which guide 06 uses to connect to your VM.
 
 ## A note about the VM
 
-These extensions are now installed on your laptop. Once you connect to your VM, VS Code needs copies of the ones that read and run code (Python and Django in particular) on the VM as well, because that is where your code will live and run. Guide 05 shows you how to copy them across in one go (guide 05, Step 6), so you do not need to search for them again.
+These extensions are now installed on your laptop. Once you connect to your VM, VS Code needs copies of the ones that read and run code (Python and Django in particular) on the VM as well, because that is where your code will live and run. Guide 06 shows you how to copy them across in one go (guide 06, Step 6), so you do not need to search for them again.
 
 ## A note on using Copilot for coursework
 
@@ -100,17 +102,17 @@ Copilot suggests code confidently even when that code is wrong, so read every su
 
 ## If something goes wrong
 
-**The install button is greyed out or says "Install in SSH".** You are in a window connected to a remote machine. Open a new window (**File**, **New Window**) and install from there, or come back to this after guide 05.
+**The install button is greyed out or says "Install in SSH".** You are in a window connected to a remote machine. Open a new window (**File**, **New Window**) and install from there, or come back to this after guide 06.
 
 **The sign-in page in the browser never returns to VS Code.** Go back to VS Code and look for a box asking you to paste a code or URL; copy it from the browser page. Otherwise, click the Accounts icon (a small person) at the bottom of the strip of icons on the left and sign in to GitHub from there.
 
-**The Copilot icon still shows a warning.** Click it to read the message. If it says you have no access, check guide 01's Copilot note and choose Copilot Free in the meantime. Then open the Command Palette (**Ctrl+Shift+P** or **Cmd+Shift+P**) and run **Developer: Reload Window**.
+**The Copilot icon still shows a warning.** Click it to read the message. If it says you have no access, check guide 02's Copilot note and choose Copilot Free in the meantime. Then open the Command Palette (**Ctrl+Shift+P** or **Cmd+Shift+P**) and run **Developer: Reload Window**.
 
-**I cannot find the `><` box in the bottom-left corner.** Open the Command Palette and type `Remote-SSH`. If commands beginning **Remote-SSH:** appear, the extension is installed and the button is only hidden; guide 05 uses the Command Palette anyway.
+**I cannot find the `><` box in the bottom-left corner.** Open the Command Palette and type `Remote-SSH`. If commands beginning **Remote-SSH:** appear, the extension is installed and the button is only hidden; guide 06 uses the Command Palette anyway.
 
 ## What to do next
 
-Connect VS Code to your VM and learn your way around: [05 Use VS Code with your VM](05-use-vscode-with-your-vm.md).
+Your laptop is ready. Now make the computer your work will live on: [05 Create your Google Cloud VM](05-create-your-vm.md).
 
 ## Sources
 
@@ -122,4 +124,4 @@ Connect VS Code to your VM and learn your way around: [05 Use VS Code with your 
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

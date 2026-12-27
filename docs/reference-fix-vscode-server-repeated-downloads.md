@@ -1,6 +1,8 @@
-# Fixing Repeated VS Code Server Downloads
+# Fix Repeated VS Code Server Downloads
 
-When you connect Visual Studio Code (VS Code) to your Google Cloud VM with the **Remote - SSH** extension, VS Code first installs a small program on the VM, called the "VS Code Server" (guide 05, Step 4). It should download the server once and then reuse it. Sometimes it downloads the server several times at once, the downloads trip over one another, and the connection never finishes. This guide stops the stray downloads, clears out the half-finished copies and changes two settings so that it does not happen again. No prior technical experience is needed.
+**Reference shelf.** This guide is not a step on the onboarding path. Use it only if connecting VS Code to your VM never finishes.
+
+When you connect Visual Studio Code (VS Code) to your Google Cloud VM with the **Remote - SSH** extension, VS Code first installs a small program on the VM, called the "VS Code Server" (guide 06, Step 4). It should download the server once and then reuse it. Sometimes it downloads the server several times at once, the downloads trip over one another, and the connection never finishes. This guide stops the stray downloads, clears out the half-finished copies and changes two settings so that it does not happen again. No prior technical experience is needed.
 
 The steps are the same on Windows and macOS. Where the keys differ, both are given: **Ctrl** on Windows, **Cmd** on macOS.
 
@@ -10,8 +12,8 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 You need:
 
-- VS Code with the Remote Development extensions installed ([03 Install the VS Code extensions](03-install-vscode-extensions.md)).
-- Your VM running, with the short name `gcp-vm` in your SSH configuration file ([04 Create your Google Cloud VM](04-create-your-vm.md)). If the VM was stopped and started again, check that its External IP address has not changed (guide 04, Step 17).
+- VS Code with the Remote Development extensions installed ([04 Install the VS Code extensions](04-install-vscode-extensions.md)).
+- Your VM running, with the short name `gcp-vm` in your SSH configuration file ([05 Create your Google Cloud VM](05-create-your-vm.md)). If the VM was stopped and started again, check that its External IP address has not changed (guide 05, Step 17).
 - A way to log in to the VM without VS Code: **PowerShell** on Windows or **Terminal** on macOS, both of which have the `ssh` command built in.
 
 It helps to know why the downloads pile up, because the fix depends on the cause. VS Code uses a "lock file" on the VM as a sign on the door saying "installation in progress". Each new connection should see the sign and wait. The downloads multiply when:
@@ -122,7 +124,7 @@ If both windows connected and the log shows a single download, the problem is fi
 Deleting `.vscode-server` in Step 7 also removed the extensions you copied to the VM.
 
 1. Open the **Extensions** view and look under the **SSH:** heading.
-2. If **Python** and **Django** are missing, copy them across again as in guide 05, Step 6.
+2. If **Python** and **Django** are missing, copy them across again as in guide 06, Step 6.
 
 ## If something goes wrong
 
@@ -132,9 +134,9 @@ Deleting `.vscode-server` in Step 7 also removed the extensions you copied to th
 
 **rm reports "Device or resource busy" or "Directory not empty" in Step 7.** A process still has a file open. Repeat Step 5, wait 10 seconds and try Step 7 again.
 
-**ssh says "Permission denied (publickey)" in Step 4.** The username or key does not match what the VM expects. See "Permission denied (publickey)" in guide 05's "If something goes wrong".
+**ssh says "Permission denied (publickey)" in Step 4.** The username or key does not match what the VM expects. See "Permission denied (publickey)" in guide 06's "If something goes wrong".
 
-**ssh says "Connection timed out" in Step 4.** The VM is stopped or its address has changed. Check it is running and update `HostName` if needed (guide 04, Step 17).
+**ssh says "Connection timed out" in Step 4.** The VM is stopped or its address has changed. Check it is running and update `HostName` if needed (guide 05, Step 17).
 
 **The connection now fails with a timeout instead.** If you chose **always** in Step 9, set it back to **auto** and try again. If you did not, ask your instructor whether your VM can reach `update.code.visualstudio.com`.
 
@@ -142,7 +144,7 @@ Deleting `.vscode-server` in Step 7 also removed the extensions you copied to th
 
 ## What to do next
 
-If the fix holds, carry on where you left off: guide 05, or [13 A typical development session](13-a-typical-development-session.md). If the log still shows repeated downloads, copy the whole log from Step 1 into an email to your instructor; it shows exactly where the installation goes wrong.
+If the fix holds, carry on where you left off: guide 06, or [17 A typical development session](17-a-typical-development-session.md). If the log still shows repeated downloads, copy the whole log from Step 1 into an email to your instructor; it shows exactly where the installation goes wrong.
 
 ## Sources
 
@@ -152,4 +154,4 @@ If the fix holds, carry on where you left off: guide 05, or [13 A typical develo
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

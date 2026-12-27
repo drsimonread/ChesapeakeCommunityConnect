@@ -1,8 +1,10 @@
-# Installing VS Code on Windows
+# Install VS Code on Windows
 
-Visual Studio Code (VS Code) is a free code editor from Microsoft, and it is where you will write and run all the code for the team project. This guide installs it on a Windows 10 or Windows 11 laptop. No prior technical experience is needed.
+**Onboarding stage 2 of 7: Your accounts and your laptop.** When you finish this guide you will have Visual Studio Code installed on your Windows 10 or Windows 11 laptop, and able to update itself.
 
-If your laptop is a Mac, use [02b Install VS Code on macOS](02b-install-vscode-macos.md) instead.
+Visual Studio Code (VS Code) is a free code editor from Microsoft, and it is the window through which you will do all your work on the team project. Notice the word "window": the code itself will live on your VM (guide 05), and VS Code on your laptop is how you see and change it. No prior technical experience is needed.
+
+If your laptop is a Mac, use [03 Install VS Code on macOS](03-install-vscode-macos.md) instead.
 
 If anything does not go as this guide describes, look in **If something goes wrong** at the bottom of this page. **BEWARE:** marks a trap worth reading before you act; see [00 Start here](00-start-here.md) for what each marker means.
 
@@ -80,7 +82,7 @@ Deleting the installer does not affect VS Code itself, which is installed elsewh
 
 ## What to do next
 
-Add the extensions the course uses: [03 Install the VS Code extensions](03-install-vscode-extensions.md).
+Add the extensions the project uses: [04 Install the VS Code extensions](04-install-vscode-extensions.md).
 
 ## Sources
 
@@ -89,4 +91,4 @@ Add the extensions the course uses: [03 Install the VS Code extensions](03-insta
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

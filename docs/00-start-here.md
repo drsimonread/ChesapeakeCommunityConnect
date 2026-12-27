@@ -1,73 +1,124 @@
-# Start Here: Setting Up for the Team Project
+# Start Here: Onboarding
 
-These guides take you from an empty laptop to working on your team's repository: installing the tools, creating your Google Cloud virtual machine (VM) and connecting to it, and then the everyday git routine of branching, committing and merging. The last guide is the routine for a typical development session, which you will follow every time you work on the project. Work through the guides in order, because each one assumes you have finished the ones before it. No prior technical experience is needed.
+Welcome to the team. "Onboarding" is the work of getting a new member from their first day to their first useful contribution: the tools installed, the project running, the team's routine understood and a first piece of work under way. These guides are your onboarding. Work through them in order, from this page to guide 21, because each one assumes you have finished the ones before it. No prior technical experience is needed.
+
+Think of joining a ship's crew. Nobody hands you the wheel on the first morning: you are shown your bunk, then the ropes, then the watch rota, and only then do you stand a watch. The guides follow the same order: your own equipment first, then the project, then the way the team works together.
 
 The same guides appear in both team repositories, CDSpecCollab and ChesapeakeCommunityConnect. Where a step depends on which team you are on, the guide shows both choices and tells you which to pick.
-
-## The development environment
-
-You will do your development in an environment typical of industry. It will feel unfamiliar at first, and it is easy to be confused about what is happening where, so here is the lie of the land.
-
-**The server.** Each of you works on your own cloud-based server: a VM on Google Cloud Platform (GCP), which guide 04 shows you how to create. A VM keeps the environment in which the web applications are developed and run consistent. Developing on your own laptop leads to difficulties setting up the environment and keeping it consistent with your teammates' and with the environment the finished application will run in. The VM is where your edited files exist, where your clone of the git repository lives, and where the web application runs.
-
-**Visual Studio Code.** Your development *interface* is Visual Studio Code (VS Code), used in a mode called "Remote Development". Once you are connected, every file you edit and every command you run is edited or run *on the server*; VS Code is only an interface, rather like a terminal, running on your laptop. To make this work, you connect to your VM each time you start a development session (guide 13).
-
-You should also have limited access to the GitHub Copilot artificial intelligence through your GitHub account, which gives you some of the more popular AI coding systems at no charge. You reach it through VS Code, which, again, you should think of as simply an interface.
-
-**git and GitHub.** git is a program that keeps track of the versions of the software. It lets you save your progress, much as you might in a game, and it lets other people work on the same program without interfering with your work (though any inconsistencies have to be resolved later). git keeps a complete copy of every version of the software on your server: the versions you are working on, and the versions everyone else is working on.
-
-GitHub is the server where the definitive versions of the software are stored. You can look at them through its web interface, but you do not update files there. Changes you make on your VM appear on GitHub only once you have *committed* them and *pushed* them; until then, nobody (including your instructor) can see them.
-
-You work on a branch of your own, made from the repository's `development` branch. A branch is like a separate reality stream. When you have done your work, you *merge* your branch into `development`, which is occasionally merged into `main` for releases.
 
 ## Which repository is yours?
 
 | Repository | What the project does | Address you clone from |
 |---|---|---|
-| CDSpecCollab | Saves data sets from a scientific instrument | `git@github.com:drsimonread/CDSpecCollab.git` |
-| ChesapeakeCommunityConnect | A forum for information and discussion about environmentally sound organisations, mapped with Google Maps | `git@github.com:drsimonread/ChesapeakeCommunityConnect.git` |
+| CDSpecCollab | Stores, shares and graphs the readings from a scientific instrument | `git@github.com:drsimonread/CDSpecCollab.git` |
+| ChesapeakeCommunityConnect | Maps environmental work around the Chesapeake Bay, with a forum for each project, using Google Maps | `git@github.com:drsimonread/ChesapeakeCommunityConnect.git` |
 
-If you are not sure which team you are on, ask your instructor before guide 09.
+If you are not sure which team you are on, ask your instructor before guide 10.
 
-## The guides, in order
+## The onboarding path
+
+There are seven stages. Finish each stage before you start the next.
+
+### Stage 1: Welcome
 
 | Guide | What it does | Where you work |
 |---|---|---|
-| [01 Apply for the GitHub Student Developer Pack](01-apply-for-github-student-developer-pack.md) | Gets your free student benefits, including Copilot | Web browser |
-| [02a Install VS Code on Windows](02a-install-vscode-windows.md) or [02b Install VS Code on macOS](02b-install-vscode-macos.md) | Installs the editor; do only the one for your laptop | Your laptop |
-| [03 Install the VS Code extensions](03-install-vscode-extensions.md) | Adds Remote Development, Python, Django and GitHub Copilot | Your laptop |
-| [04 Create your Google Cloud VM](04-create-your-vm.md) | Makes your SSH key, creates the VM, and stops and starts it | Your laptop and a web browser |
-| [05 Use VS Code with your VM](05-use-vscode-with-your-vm.md) | Connects to the VM; folders, files, Python and Copilot | VS Code, connected to your VM |
-| [05a Fix repeated VS Code Server downloads](05a-fix-vscode-server-repeated-downloads.md) | Only if connecting never finishes: clears out a stuck VS Code Server installation | Your laptop and your VM |
-| [06 Get started with Django](06-get-started-with-django.md) | Builds a tiny Django site on the VM | VS Code, connected to your VM |
-| [07 Install git on your VM](07-install-git-on-your-vm.md) | Installs and configures git | Your VM |
-| [08 Connect git to GitHub](08-connect-git-to-github.md) | Lets your VM push to GitHub | Your VM and a web browser |
-| [09 Clone your team repository](09-clone-your-team-repository.md) | Copies your team's project to the VM and makes your branch for an issue | Your VM |
-| [09a Set up your `.env` file](09a-set-up-your-env-file.md) | Gives the project the keys and passwords it needs to run, kept out of git: your own Django key, a Google Maps key (your own or your team's), and how password reset email works with no password | Your VM and a web browser |
-| [10 Commit and push your changes](10-commit-and-push-your-changes.md) | Records a change and sends it to GitHub | Your VM |
-| [11 Practise a merge conflict](11-practise-a-merge-conflict.md) | Creates and resolves a conflict in a throwaway repository | Your VM and a web browser |
-| [12 Merge your branch into development](12-merge-your-branch-into-development.md) | Shares your work with the team, and keeps your branch up to date | Your VM |
-| [13 A typical development session](13-a-typical-development-session.md) | The routine for every session, from starting the VM to stopping it | Everywhere |
-| [14 Training resources](14-training-resources.md) | Tutorials for HTML, CSS, JavaScript, Python, Django and git | Web browser, and your VM |
-| [15 Keep secrets out of git](15-keep-secrets-out-of-git.md) | How the `.env` arrangement from guide 09a works and how to add a new secret to it; GitHub Secrets and their drawbacks; what to do after committing a secret | Your VM |
-| [16 Check your progress](16-check-your-progress.md) | Runs `check-my-progress.py` to see the record your instructor assesses: your commits, branches and issues over any range of dates | Your VM |
-| [17 Use the requirements board](17-use-the-requirements-board.md) | Shows how far each requirement has got, on a kanban board in GitHub Projects: how to read it, move a card, and add a card for a new requirement. |
+| 00 Start here (this page) | Shows the path, the development environment and how to read the guides | Web browser |
+| [01 How the team works](01-how-the-team-works.md) | Iterations, roles, issues, the requirements board and the tests: the shape of the work you are joining | Web browser |
 
-Start guide 01 first, even though nothing else depends on it yet: GitHub's student verification can take several days, and you can carry on with the other guides while you wait.
+### Stage 2: Your accounts and your laptop
 
-Guides 01 to 12 are done once (or, for guides 11 and 12, until they feel familiar). Guide 13 is the one you will come back to every time. Guide 14 is different again: a list of tutorials on the languages and tools themselves, to work through alongside the others and to return to whenever the project needs something you have not met yet.
+| Guide | What it does | Where you work |
+|---|---|---|
+| [02 Apply for the GitHub Student Developer Pack](02-apply-for-github-student-developer-pack.md) | Gets your free student benefits, including Copilot | Web browser |
+| [03 Install VS Code on Windows](03-install-vscode-windows.md) or [03 Install VS Code on macOS](03-install-vscode-macos.md) | Installs the editor; do only the one for your laptop | Your laptop |
+| [04 Install the VS Code extensions](04-install-vscode-extensions.md) | Adds Remote Development, Python, Django and GitHub Copilot | Your laptop |
 
-## How the team works with git
+### Stage 3: Your VM
 
-A few ground rules shape the git guides, and it helps to know them before you start.
+| Guide | What it does | Where you work |
+|---|---|---|
+| [05 Create your Google Cloud VM](05-create-your-vm.md) | Makes your SSH key, creates the VM, and stops and starts it | Your laptop and a web browser |
+| [06 Use VS Code with your VM](06-use-vscode-with-your-vm.md) | Connects to the VM; folders, files, Python and Copilot | VS Code, connected to your VM |
+| [07 Get started with Django](07-get-started-with-django.md) | Builds and runs a tiny Django site of your own, so that your team's larger one makes sense when you meet it | VS Code, connected to your VM |
 
-- **Every piece of work starts as a GitHub issue.** An "issue" is a task, bug or feature recorded on the repository's **Issues** tab, and GitHub numbers each one (#101, #102 and so on).
-- **Branches are named `issue_number-username`.** For each issue you work on, you make a branch from `development` named with the issue's number, a dash and your GitHub username: if `sread` works on issue #101, the branch is `101-sread`. That way anyone can tell from a branch's name what it is for and whose it is. The examples in these guides use `101-sread`; use your own.
-- **Nobody merges through pull requests.** On GitHub, a "pull request" asks someone else to review and approve a merge, and there is nobody available to do that. Instead, you merge your own branch into `development` yourself, from the terminal (guide 12).
-- **You break it, you fix it.** If your merge breaks `development`, fixing it is your job. That is why guide 11 has you practise a merge conflict on a throwaway repository before you go near the real one.
-- **Keys and passwords never go into git.** Both repositories are public. Each of you keeps the project's secrets in a `.env` file on your own VM, which git ignores (guide 09a).
-- **Commit and push at the end of every session.** Work that exists only on your VM is invisible to your team and your instructor, and is lost if the VM is. Guide 13 ends every session with a push.
-- **Type git commands in the terminal.** Use VS Code's terminal, connected to your VM, rather than VS Code's **Source Control** view. Typed commands show you exactly what git says, and they work the same everywhere, including on a machine with no VS Code at all. The one exception is merge conflicts, which you resolve in the VS Code editor because it shows both versions side by side (guide 11).
+### Stage 4: Git and the repository
+
+| Guide | What it does | Where you work |
+|---|---|---|
+| [08 Install git on your VM](08-install-git-on-your-vm.md) | Installs and configures git | Your VM |
+| [09 Connect git to GitHub](09-connect-git-to-github.md) | Lets your VM push to GitHub | Your VM and a web browser |
+| [10 Clone your team repository](10-clone-your-team-repository.md) | Copies your team's project to the VM, raises your onboarding issue and makes your first branch | Your VM and a web browser |
+| [11 Set up your `.env` file](11-set-up-your-env-file.md) | Gives the project the keys and passwords it needs to run, kept out of git | Your VM and a web browser |
+
+### Stage 5: Run the project
+
+| Guide | What it does | Where you work |
+|---|---|---|
+| [12 Run the project and its tests](12-run-the-project-and-its-tests.md) | Starts your team's site on your VM, runs its tests and reads the results | Your VM |
+
+### Stage 6: The working routine
+
+| Guide | What it does | Where you work |
+|---|---|---|
+| [13 Commit and push your changes](13-commit-and-push-your-changes.md) | Makes your first contribution (an improvement to these guides), records it and sends it to GitHub | Your VM |
+| [14 Keep secrets out of git](14-keep-secrets-out-of-git.md) | Why the `.env` arrangement exists, how to add a secret to it, and what to do if one is committed | Your VM |
+| [15 Practise a merge conflict](15-practise-a-merge-conflict.md) | Creates and resolves a conflict in a throwaway repository | Your VM and a web browser |
+| [16 Merge your branch into development](16-merge-your-branch-into-development.md) | Shares your work with the team, and keeps your branch up to date | Your VM |
+| [17 A typical development session](17-a-typical-development-session.md) | The routine for every session, from starting the VM to stopping it | Everywhere |
+
+### Stage 7: Working in the team
+
+| Guide | What it does | Where you work |
+|---|---|---|
+| [18 Take your first issue](18-take-your-first-issue.md) | Chooses an issue, follows it from the board to a merged branch, and hands it on if you must | Web browser and your VM |
+| [19 Use the requirements board](19-use-the-requirements-board.md) | Reads and moves the cards that show how far each requirement has got, in GitHub Projects | Web browser |
+| [20 Write a test](20-write-a-test.md) | Writes an acceptance test for a requirement and a unit test for your own code | Your VM |
+| [21 Check your progress](21-check-your-progress.md) | Shows the record your instructor assesses: your commits, branches and issues | Your VM |
+
+### The reference shelf
+
+These are not steps on the path. Reach for them when you need them.
+
+| Guide | When you need it |
+|---|---|
+| [Training resources](reference-training-resources.md) | Tutorials for HTML, CSS, JavaScript, Python, Django and git. Start them in your first week: the skill quizzes on these fall in the first iteration |
+| [Fix repeated VS Code Server downloads](reference-fix-vscode-server-repeated-downloads.md) | Only if connecting to your VM never finishes |
+| [Software development flow](reference-software-development-flow.md) | The full account of how the teams work, of which guide 01 is the short version |
+
+Start guide 02 as soon as you have read guide 01, even though nothing depends on it for a while: GitHub's student verification can take several days, and you can carry on with the other guides while you wait.
+
+Guides 02 to 16 are done once (or, for guides 15 and 16, until they feel familiar). Guide 17 is the one you will come back to every session, and guides 18 to 21 are the ones you will come back to every iteration.
+
+## When are you onboarded?
+
+You have finished onboarding when all of these are true:
+
+- VS Code on your laptop connects to your VM;
+- your team's site runs on your VM, and its tests run;
+- you have made a branch, committed to it, pushed it and merged it into `development`;
+- you have resolved a merge conflict (on the practice repository);
+- you can find your team's requirements board and say what each column means;
+- you have taken an issue;
+- `check-my-progress.py` shows your commits.
+
+Nobody checks these off for you, and there is no deadline for the guides themselves. What your instructor does see is your record in the repository (guide 21), and what the first iteration asks of you is the skill quizzes and a first contribution.
+
+## The development environment
+
+You will do your development in an environment typical of industry. It will feel unfamiliar at first, and it is easy to be confused about what is happening where, so here is the lie of the land.
+
+**The server.** Each of you works on your own cloud-based server: a "virtual machine" (VM) on Google Cloud Platform (GCP), which guide 05 shows you how to create. A VM keeps the environment in which the web applications are developed and run consistent. Developing on your own laptop leads to difficulties setting up the environment and keeping it consistent with your teammates' and with the environment the finished application will run in. The VM is where your edited files exist, where your clone of the git repository lives, and where the web application runs.
+
+**Visual Studio Code.** Your development *interface* is Visual Studio Code (VS Code), used in a mode called "Remote Development". Once you are connected, every file you edit and every command you run is edited or run *on the server*; VS Code is only an interface, rather like a terminal, running on your laptop. To make this work, you connect to your VM each time you start a development session (guide 17).
+
+You should also have limited access to the GitHub Copilot artificial intelligence through your GitHub account, which gives you some of the more popular AI coding systems at no charge. You reach it through VS Code, which, again, you should think of as simply an interface.
+
+**git and GitHub.** git is a program that keeps track of the versions of the software. It lets you save your progress, much as you might in a game, and it lets other people work on the same program without interfering with your work (though any inconsistencies have to be resolved later). git keeps a complete copy of every version of the software on your server: the versions you are working on, and the versions everyone else is working on.
+
+GitHub is the server where the definitive versions of the software are stored. You can look at them through its web interface, but you do not update files there. Changes you make on your VM appear on GitHub only once you have *committed* them and *pushed* them; until then, nobody (including your instructor) can see them. GitHub is also where the team keeps its list of work (the "issues") and its requirements board; guide 01 introduces both.
+
+You work on a branch of your own, made from the repository's `development` branch. A branch is like a separate reality stream. When you have done your work, you *merge* your branch into `development`, which is merged into `main` for each release.
 
 ## How to read these guides
 
@@ -76,10 +127,15 @@ A few ground rules shape the git guides, and it helps to know them before you st
 - When a guide shows what to expect, a lowercase `x` stands for digits that will differ on your machine; `git version 2.xx.x` means any version number in that shape is fine.
 - **BEWARE:** at the start of a paragraph marks a trap: a step where something can be lost, cost you credits or be hard to undo, or a mistake that is easy to make and awkward to put right. Read every BEWARE paragraph before you carry out the step it belongs to, not after.
 - **Notice that** points out a detail that is easy to miss; **Aside:** marks a tangent you can skip; **Critical Thinking** asks you to stop and think about why something works the way it does.
+- Every guide opens by saying which stage it belongs to and what you will have when you finish it, and closes with **What to do next**, which names the guide that follows.
 - **When something does not go as described** (an error message, a step whose result does not match what the guide says you should see, or a screen that looks different), look in the section headed **If something goes wrong** at the bottom of the same guide. Every guide has one. It lists the problems students actually run into, each with the message or symptom you will see and what to do about it. Look there before asking for help; if your problem is not listed, then ask, and tell your instructor exactly what you typed and what appeared.
 
-BEWARE: your VM uses up your GCP Educational Credits for every hour it runs, whether or not you are using it, and those credits are the only way you pay for it; when they run out, your VM stops working. Stop it at the end of every session (guide 13 includes this; guide 04, Step 16 shows how).
+BEWARE: your VM uses up your GCP Educational Credits for every hour it runs, whether or not you are using it, and those credits are the only way you pay for it; when they run out, your VM stops working. Stop it at the end of every session (guide 17 includes this; guide 05 shows how).
+
+## What to do next
+
+Read [01 How the team works](01-how-the-team-works.md).
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

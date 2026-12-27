@@ -1,5 +1,7 @@
 # Use the Requirements Board
 
+**Onboarding stage 7 of 7: Working in the team.** When you finish this guide you will be able to find your team's requirements board, say what each column means, and move, add and close a card.
+
 The requirements board shows how far each requirement has got. It is a "kanban board" in GitHub Projects: a row of columns, with one card for each requirement, which moves from left to right as the requirement moves from an idea to something the client has accepted.
 
 Think of the rail in a restaurant kitchen. Each order is a ticket, and the ticket moves along the rail from "taken" to "cooking" to "ready to serve". Nobody rewrites the order to say how far it has got; they move the ticket. So the specification (`Documentation/Requirements/srs.md`) says what each requirement is, and never says where it stands. The board says where it stands, and nothing else.
@@ -10,9 +12,9 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 ## Before you start
 
-You need a GitHub account that is a collaborator on this repository ([08 Connect git to GitHub](08-connect-git-to-github.md)). Everything in this guide is done in a web browser; nothing is typed on your VM.
+You need a GitHub account that is a collaborator on this repository ([09 Connect git to GitHub](09-connect-git-to-github.md)). Everything in this guide is done in a web browser; nothing is typed on your VM.
 
-Part 1 is done once, by whoever owns the repository. If the board already exists, start at Part 2.
+Part 1 is done once, by whoever owns the repository. If the board already exists (it will, unless you are setting up a new project), start at Part 2.
 
 ## Part 1: Set up the board (once)
 
@@ -144,6 +146,15 @@ BEWARE: an issue can have only one parent. Many of the issues raised from the re
 - **A new requirement's card is not on the board.** Check that the issue has the label `requirement`. If it has, click **+ Add item** at the bottom of the Draft column and add it by its number (type `#` and the number).
 - **A card is in a "No Status" column.** Drag it to the column it belongs in.
 - **The buttons are not where this guide says.** GitHub changes its pages from time to time. Look for the same words nearby, and tell your instructor so that this guide can be put right.
+
+## What to do next
+
+The board shows what has been asked for; the tests show whether it has been done. Write one of each kind: [20 Write a test](20-write-a-test.md).
+
+## Sources
+
+- [Quickstart for Projects (GitHub documentation)](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects)
+- [Adding items automatically (GitHub documentation)](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/adding-items-automatically)
 
 ---
 

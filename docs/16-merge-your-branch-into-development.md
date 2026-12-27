@@ -1,6 +1,8 @@
-# Merging Your Branch into Development
+# Merge Your Branch into Development
 
-Your work is no use to the team while it sits on your own branch. "Merging" folds your branch's commits into the shared `development` branch, so that everyone else gets them the next time they update. This guide does that safely, in the same two stages you practised in guide 11, and then shows the routine that keeps your branch up to date from one work session to the next. No prior technical experience is needed.
+**Onboarding stage 6 of 7: The working routine.** When you finish this guide you will have merged your onboarding branch into your team's `development` branch, which is your first contribution to the shared project, and learnt the routine that keeps your branch up to date.
+
+Your work is no use to the team while it sits on your own branch. "Merging" folds your branch's commits into the shared `development` branch, so that everyone else gets them the next time they update. This guide does that safely, in the same two stages you practised in guide 15, and then shows the routine that keeps your branch up to date from one work session to the next. No prior technical experience is needed.
 
 If anything does not go as this guide describes, look in **If something goes wrong** at the bottom of this page. **BEWARE:** marks a trap worth reading before you act; see [00 Start here](00-start-here.md) for what each marker means.
 
@@ -8,8 +10,8 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 You need:
 
-- Your own branch on your team's repository, with at least one commit pushed to GitHub: [09 Clone your team repository](09-clone-your-team-repository.md) and [10 Commit and push your changes](10-commit-and-push-your-changes.md).
-- To have worked through [11 Practise a merge conflict](11-practise-a-merge-conflict.md), because this guide sends you back to it if a conflict appears.
+- Your own branch on your team's repository, with at least one commit pushed to GitHub: [10 Clone your team repository](10-clone-your-team-repository.md) and [13 Commit and push your changes](13-commit-and-push-your-changes.md).
+- To have worked through [15 Practise a merge conflict](15-practise-a-merge-conflict.md), because this guide sends you back to it if a conflict appears.
 
 ## The rules
 
@@ -26,7 +28,7 @@ The examples use the branch name `101-sread`; use your own wherever you see it.
 1. Open VS Code, connect to your VM and open your repository's folder (`~/CDSpecCollab` or `~/ChesapeakeCommunityConnect`).
 2. Open the terminal (**Ctrl+`**).
 3. Type `git status` and press **Enter** or **Return**.
-4. Check that you are on your own branch and that it says `nothing to commit, working tree clean`. If you have uncommitted changes, commit and push them first ([10 Commit and push your changes](10-commit-and-push-your-changes.md), Steps 3 to 6).
+4. Check that you are on your own branch and that it says `nothing to commit, working tree clean`. If you have uncommitted changes, commit and push them first ([13 Commit and push your changes](13-commit-and-push-your-changes.md), Steps 3 to 6).
 
 ### Step 2: Get the latest development from GitHub
 
@@ -54,7 +56,7 @@ You see `Already up to date.`, `Fast-forward`, or `Merge made by the 'ort' strat
 You see one or more lines beginning `CONFLICT (content): Merge conflict in`, followed by `Automatic merge failed`.
 
 1. Type `git status` and press **Enter** or **Return**. Every file under `Unmerged paths` needs resolving.
-2. Resolve each file in the VS Code editor exactly as in [11 Practise a merge conflict](11-practise-a-merge-conflict.md), Step 13: read both versions, choose or combine them, remove every conflict marker, and save.
+2. Resolve each file in the VS Code editor exactly as in [15 Practise a merge conflict](15-practise-a-merge-conflict.md), Step 13: read both versions, choose or combine them, remove every conflict marker, and save.
 3. Stage each resolved file: type `git add` followed by the file's name, and press **Enter** or **Return**.
 4. Type `git status` and check that it says `All conflicts fixed but you are still merging`.
 5. Type `git commit -m "Merge development into 101-sread, resolving conflicts"` (with your branch name) and press **Enter** or **Return**.
@@ -66,9 +68,13 @@ If you are unsure what a teammate's change was for, ask them before you choose b
 
 Your branch now contains everyone's latest work as well as yours, so this is the moment to find out whether they work together.
 
-1. Run the project as your team's `README.md` describes; for the Django project, that means activating its virtual environment and running its development server, as in [06 Get started with Django](06-get-started-with-django.md).
+1. Start the site as in [12 Run the project and its tests](12-run-the-project-and-its-tests.md), Part 2.
 2. Try the part you changed, and at least glance at the parts your teammates changed.
-3. If anything is broken, fix it on your branch, commit and push, and check again. Do not go on to Part 2 until it works.
+3. Stop the site, and run both sets of tests as in guide 12, Part 3: `bash Tests/run-and-summarise.sh`, then `bash Tests/run-unit-tests.sh`.
+4. Compare each result with the last time you ran it. No test that passed before may fail now.
+5. If anything is broken, fix it on your branch, commit and push, and check again. Do not go on to Part 2 until it works.
+
+This step is what "You break it, you fix it." looks like in practice: work is merged provided the software still runs and is still secure, and the tests are how you know. (For your onboarding branch, which changed only a guide, the tests will tell you nothing new; run them anyway, because this is the habit.)
 
 ## Part 2: Merge your branch into development
 
@@ -96,7 +102,7 @@ Do this straight away, so that your next edit goes onto your branch and not onto
 What happens next depends on the issue:
 
 - If there is more to do on the same issue, keep working on this branch, and merge it again in the same way when the next piece is ready.
-- If the issue is finished, say so on the issue's page on GitHub (and close it, if your team does that). For your next issue, make a new branch from the up-to-date `development`, named for that issue: `git checkout development`, `git pull`, then `git checkout -b` followed by the new name, as in [09 Clone your team repository](09-clone-your-team-repository.md), Step 5.
+- If the issue is finished, close it on GitHub with a comment saying what changed and which requirement it served ([18 Take your first issue](18-take-your-first-issue.md), Part 4). Your onboarding issue is finished once this merge is done: close it with a comment such as "Onboarding branch merged." For your next issue, make a new branch from the up-to-date `development`, named for that issue: `git checkout development`, `git pull`, then `git checkout -b` followed by the new name, as in [10 Clone your team repository](10-clone-your-team-repository.md), Step 6.
 
 ### Step 10: Confirm on GitHub
 
@@ -127,7 +133,7 @@ Notice that this is Part 1 again, without the merge into `development` at the en
 
 **`development` is broken after my merge.** Tell your team at once, so that nobody builds on it. Then fix it: find the problem on your branch, commit the fix, and merge again (Parts 1 and 2). If you cannot see how to fix it, ask your instructor; do not try to undo pushed commits on `development` yourself.
 
-**"error: Your local changes to the following files would be overwritten by checkout".** You have uncommitted changes. Commit them (guide 10) before switching branches.
+**"error: Your local changes to the following files would be overwritten by checkout".** You have uncommitted changes. Commit them (guide 13) before switching branches.
 
 **"Your branch and 'origin/development' have diverged".** You committed to `development` directly by mistake. Stop and ask your instructor before pushing anything.
 
@@ -137,7 +143,7 @@ Notice that this is Part 1 again, without the merge into `development` at the en
 
 ## What to do next
 
-That is the whole git routine. [13 A typical development session](13-a-typical-development-session.md) puts it together with starting and stopping your VM into the checklist you follow every time you work: update your branch (Step 11), work and commit (guide 10), push before you stop, and merge into `development` (Parts 1 and 2) whenever a piece of work is finished and tested.
+That is the whole git routine. [17 A typical development session](17-a-typical-development-session.md) puts it together with starting and stopping your VM, the tests and the requirements board into the checklist you follow every time you work.
 
 ## Sources
 
@@ -148,4 +154,4 @@ That is the whole git routine. [13 A typical development session](13-a-typical-d
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*
