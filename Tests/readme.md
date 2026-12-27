@@ -30,6 +30,19 @@ Notice that the tests never touch the site's real data: Django makes a separate,
 
 Before the first run, the site needs its `.env` file (see `docs/09a-set-up-your-env-file.md`); without one, Django stops with a message about `DJANGO_SECRET_KEY`. The tests need no Google Maps key: where the site would ask Google to find an address, the tests stand in for Google and answer themselves, so no test uses the network.
 
+## Getting a summary
+
+Two more scripts run tests and then write a table of the results, which is easier to read (and to paste into a report) than Django's single total.
+
+| To get | Type | The table is saved in |
+| --- | --- | --- |
+| The acceptance tests (the ones in this directory), one row for each requirement | `bash Tests/run-and-summarise.sh` | `Tests/Results/acceptance-summary.md` |
+| The unit tests (the ones the developers keep beside the code, in each app), one row for each app | `bash Tests/run-unit-tests.sh` | `Tests/Results/unit-summary.md` |
+
+Each row counts the tests that passed, failed, ended in an error, were "not yet built", were "built early" (marked "not yet built" but passing: take the mark off) or were skipped (checked by hand or in a browser). The last line says `OK` or `NOT OK`.
+
+The tables in `Tests/Results` are not committed, because they change with every run. The QA lead pastes the acceptance summary into the [acceptance test plan](../Documentation/Testing/acceptance-test-plan.md) and the weekly report; the developers paste the unit summary into the [notes on the unit tests](../Documentation/Testing/unit-tests.md).
+
 ## Running the browser tests
 
 The tests in `Tests/Browser` are of a different kind. The tests in the other directories ask the site for a page and read the HTML that comes back; they never run a page's scripts or apply its styles. The browser tests start the site on a spare port, open a real browser with no window, and click, type and look, as a visitor would. They find what the others cannot: a button that does nothing when pressed, a page too wide for a phone, a script that stops with an error.
@@ -119,6 +132,7 @@ These files sit beside the directories:
 - `browser.py` holds the helpers for the browser tests.
 - `manual-checks.md` holds the checks a person does by hand.
 - `run-tests.sh` runs the tests, and `run-browser-tests.sh` runs the browser tests.
+- `run-and-summarise.sh` and `run-unit-tests.sh` run tests and write a summary; `summary_runner.py` is the part of them that keeps count.
 - `requirements-browser.txt` lists what the browser tests need installed.
 
 Test files are named `test_req_` followed by the requirement's number and a few words of its title. Python cannot import a file with hyphens in its name, which is why these files use underscores where the rest of the repository uses hyphens.
