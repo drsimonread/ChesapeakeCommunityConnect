@@ -30,11 +30,11 @@ import smtplib
 import time
 from django.db import IntegrityError, transaction
 from django.http import JsonResponse
-from django.contrib.auth import login
-from django.contrib.auth.models import User
+from django.contrib.auth import login, logout
+from django.contrib.auth.hashers import make_password
 from PIL import Image
-from .models import Member, GLogIn, AccountCreation
-from .services import approve_signup, delete_member
+from .models import Member, AccountCreation, google_identity_of, link_google, member_for_google_id
+from .services import approve_signup, delete_member, user_for
 from Janitor.models import UserReport
 
 logger = logging.getLogger(__name__)
@@ -42,10 +42,11 @@ logger = logging.getLogger(__name__)
 # YOUR SPECIFIC CLIENT ID
 GOOGLE_CLIENT_ID = getattr(settings, "GOOGLE_CLIENT_ID", "")
 
-# signs a member in (issue #115). cycle_key() gives the visitor a new session id first, so an id someone
-# else planted or saw before sign-in (session fixation) is useless afterwards; the session's data is kept
+# signs a member in (issue #115). Django signs the member's user in, exactly as CDSpecCollab does; login()
+# also gives the visitor a new session id, so an id someone else planted or saw before sign-in (session
+# fixation) is useless afterwards. The three notes are what this site's older code reads (see middleware.py)
 def start_member_session(request, member):
-    request.session.cycle_key()
+    login(request, user_for(member), backend="django.contrib.auth.backends.ModelBackend")
     request.session["rank"] = member.ranking
     request.session["user"] = member.pk
     request.session["name"] = member.name
@@ -79,7 +80,7 @@ def google_signin(request):
 
     session_member_id = request.session.get("user") if request.session.get("rank", 0) > 0 else None
     session_member = Member.objects.filter(pk=session_member_id).first()
-    google_login = GLogIn.objects.filter(googleID=google_id).select_related("referTo").first()
+    linked_member = member_for_google_id(google_id)
 
     if session_member_id and session_member is None:
         return JsonResponse(
@@ -87,13 +88,13 @@ def google_signin(request):
             status=401,
         )
 
-    if google_login is not None:
-        if session_member and google_login.referTo_id != session_member.pk:
+    if linked_member is not None:
+        if session_member and linked_member.pk != session_member.pk:
             return JsonResponse(
                 {"success": False, "message": "This Google account is linked to another member."},
                 status=409,
             )
-        member = google_login.referTo
+        member = linked_member
     elif session_member is not None:
         authenticated_at = request.session.get("password_authenticated_at")
         try:
@@ -119,12 +120,11 @@ def google_signin(request):
             )
 
         try:
-            GLogIn.objects.create(googleID=google_id, referTo=session_member)
+            with transaction.atomic():
+                link_google(session_member, google_id)
         except IntegrityError:
-            google_login = GLogIn.objects.filter(
-                googleID=google_id
-            ).select_related("referTo").first()
-            if google_login is None or google_login.referTo_id != session_member.pk:
+            linked_member = member_for_google_id(google_id)
+            if linked_member is None or linked_member.pk != session_member.pk:
                 return JsonResponse(
                     {"success": False, "message": "This Google account is already linked."},
                     status=409,
@@ -151,12 +151,10 @@ def google_signin(request):
                     email=email,
                     ranking=1,
                 )
-                GLogIn.objects.create(googleID=google_id, referTo=member)
+                link_google(member, google_id)
         except IntegrityError:
-            google_login = GLogIn.objects.filter(
-                googleID=google_id
-            ).select_related("referTo").first()
-            if google_login is None:
+            linked_member = member_for_google_id(google_id)
+            if linked_member is None:
                 return JsonResponse(
                     {
                         "success": False,
@@ -164,7 +162,7 @@ def google_signin(request):
                     },
                     status=409,
                 )
-            member = google_login.referTo
+            member = linked_member
 
     start_member_session(request, member)
     if session_member is None:
@@ -233,7 +231,7 @@ def signin_form(request):
 
         if account is None:
             # Spend comparable time checking credentials for unknown users.
-            AccountCreation().set_password(password)
+            make_password(password)
         elif account.check_password(password):
             if account.member_id is None:
                 approve_signup(account, from_status="accepted")
@@ -311,9 +309,11 @@ def signup(request):
                     displayname=displayname,
                     status="pending",
                 )
-                account.set_password(password)
                 try:
-                    account.save()
+                    # the Django user (which holds the password) and the request are made together or not at all
+                    with transaction.atomic():
+                        account.set_password(password)
+                        account.save()
                 except IntegrityError:
                     return render(request, "account/signup.html", {
                         "error": "That username or email is already in use.",
@@ -322,7 +322,7 @@ def signup(request):
                     return render(request, "account/signup.html", {
                         "message": "Check your email to confirm the address before your account request can be reviewed.",
                     })
-                account.delete()
+                account.user.delete()  # takes the request with it
                 error = "We could not send a confirmation email. Please try again later."
 
         return render(request, "account/signup.html", {"error": error})
@@ -330,66 +330,35 @@ def signup(request):
     return render(request, "account/signup.html")
 
 
+# confirming an email address is django-allauth's job, as it is in CDSpecCollab: allauth keeps the address,
+# sends the link, and checks it when it is opened (signals.py then marks the request as confirmed)
 def _send_verification_email(request, account):
-    token = signing.dumps(
-        {"account_id": account.pk, "email": account.email},
-        salt="account.email_verification",
-    )
-    confirmation_url = request.build_absolute_uri(
-        reverse("account:verify_email", kwargs={"token": token})
+    from allauth.account.models import EmailAddress
+
+    address, _ = EmailAddress.objects.get_or_create(
+        user=account.ensure_user(),
+        email=account.email,
+        defaults={"primary": True, "verified": False},
     )
     try:
-        sent = send_mail(
-            "Confirm your Chesapeake Community Connect email",
-            f"Confirm your email address by opening this link:\n\n{confirmation_url}\n\n"
-            "This link expires in 24 hours.",
-            getattr(settings, "DEFAULT_FROM_EMAIL", "webmaster@localhost"),
-            [account.email],
-            fail_silently=False,
-        )
+        address.send_confirmation(request, signup=True)
     except (OSError, smtplib.SMTPException):
         logger.exception("Account email-verification message could not be sent")
         return False
-    return sent == 1
+    return True
 
 
-def verify_email(request, token):
-    try:
-        payload = signing.loads(
-            token,
-            salt="account.email_verification",
-            max_age=24 * 60 * 60,
-        )
-    except (signing.BadSignature, signing.SignatureExpired):
-        return render(request, "account/signup.html", {
-            "error": "This confirmation link is invalid or has expired. Submit your sign-up again for a new link.",
-        })
-
-    account = AccountCreation.objects.filter(
-        pk=payload.get("account_id"),
-        email=payload.get("email"),
-        status__in=("pending", "accepted"),
-    ).first()
-    if account is None:
-        return render(request, "account/signup.html", {
-            "error": "This confirmation link is invalid or has expired.",
-        })
-    if not account.email_verified:
-        account.email_verified = True
-        update_fields = ["email_verified"]
-        if account.status == "accepted" and account.member_id is None:
-            account.status = "pending"
-            update_fields.append("status")
-        account.save(update_fields=update_fields)
-
+# where allauth sends the visitor once their address is confirmed
+def email_confirmed(request):
     return render(request, "account/signup.html", {
         "message": "Your email is confirmed. Your account request can now be reviewed by a moderator.",
     })
 
+
 # if a user tries to sign out by URL, redirects to account. if there is a POST request to this url, flushes the session and sends them to confirmation
 def signout(request):
     if request.method == "POST":
-        request.session.flush()
+        logout(request)  # Django's own sign-out, which also empties the session
     return redirect(reverse("account:default"))
 
 @csrf_exempt
@@ -623,7 +592,6 @@ def manage(request):
                 )
                 if password_error is None:
                     account.set_password(request.POST["new_password"])
-                    account.save(update_fields=["password"])
                     return redirect(reverse("account:manage") + "?password=changed")
             form = ManageForm(instance=userInz)
             return render(request, "account/manage.html", {
@@ -651,11 +619,11 @@ def manage(request):
         "form": form,
         "current_profile_image": userInz.pic,
         "has_password": password_account_for(userInz) is not None,
-        "has_google_login": GLogIn.objects.filter(referTo=userInz).exists(),
+        "has_google_login": google_identity_of(userInz) is not None,
         "can_link_google": (
             password_account_for(userInz) is not None
             and recent_password_signin
-            and not GLogIn.objects.filter(referTo=userInz).exists()
+            and google_identity_of(userInz) is None
         ),
         "google_client_id": GOOGLE_CLIENT_ID,
         "google_auth_url": request.build_absolute_uri(reverse("account:authG")),
@@ -887,7 +855,6 @@ def reset_password(request, uidb64, token):
             error = "Your password is too long."
         else:
             account.set_password(new_password)
-            account.save(update_fields=["password"])
             used_tokens.append(token)
             request.session["used_password_reset_tokens"] = used_tokens
             return redirect(reverse("account:signin_form") + "?reset=done")
@@ -934,7 +901,7 @@ def delete_account(request):
         return redirect(reverse("account:signin") + "?next=" + reverse("account:delete_account"))
 
     password_account = password_account_for(member)
-    has_google = GLogIn.objects.filter(referTo=member).exists()
+    has_google = google_identity_of(member) is not None
     google_confirmed = has_google and _confirmed_with_google_recently(request)
     error = DELETE_GOOGLE_ERRORS.get(request.GET.get("google"))
 
@@ -952,7 +919,7 @@ def delete_account(request):
 
         if error is None:
             delete_member(member)
-            request.session.flush()
+            logout(request)
             return redirect("account:account_deleted")
 
     from mapViewer.models import MapPost, PostComment
@@ -986,7 +953,8 @@ def delete_account_google(request):
     except ValueError:
         return redirect(delete_page + "?google=failed")
 
-    if not GLogIn.objects.filter(referTo=member, googleID=claims.get("sub") or "").exists():
+    google_identity = google_identity_of(member)
+    if google_identity is None or google_identity.uid != (claims.get("sub") or ""):
         return redirect(delete_page + "?google=other")
 
     request.session["delete_google_confirmed_at"] = time.time()

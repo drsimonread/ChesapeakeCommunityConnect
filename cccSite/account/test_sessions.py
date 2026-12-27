@@ -9,7 +9,7 @@ from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from .models import AccountCreation, GLogIn, Member
+from .models import AccountCreation, Member, link_google
 
 EVIL = "https://evil.example"
 
@@ -23,7 +23,7 @@ class SessionTests(TestCase):
                                   displayname="Sam", status="accepted", email_verified=True)
         account.set_password("right-password-1")
         account.save()
-        GLogIn.objects.create(googleID="google-sam", referTo=self.member)
+        link_google(self.member, "google-sam")
 
     def session_key_before_sign_in(self):
         session = self.client.session

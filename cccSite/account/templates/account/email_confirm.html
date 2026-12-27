@@ -1,0 +1,16 @@
+{% extends "account/accountBase.html" %}
+{% comment %}Shown by django-allauth when a confirmation link is wrong or out of date.
+A link that works confirms the address at once and goes to the "email confirmed" page.{% endcomment %}
+{% block accHead %}
+{% load static %}
+<title>Chesapeake Community Connect - Confirm Your Email</title>
+<link rel="stylesheet" type="text/css" href="{% static 'base/signinStyling.css' %}?v=2">
+{% endblock accHead %}
+
+{% block accountFunc %}
+<section class="account-form-page">
+    <h1 class="account-form-heading">Confirm Your Email</h1>
+    <p class="account-form-error">This confirmation link is invalid or has expired. Submit your sign-up again for a new link.</p>
+    <a class="account-form-link" href="{% url 'account:signup' %}">Go to sign-up</a>
+</section>
+{% endblock accountFunc %}

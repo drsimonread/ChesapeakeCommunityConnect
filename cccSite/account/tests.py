@@ -15,7 +15,9 @@ from django.urls import reverse
 from django.utils import timezone
 
 from Janitor.models import UserReport
-from .models import AccountCreation, Member, GLogIn
+from allauth.socialaccount.models import SocialAccount
+
+from .models import AccountCreation, Member, link_google, member_for_google_id
 from .services import approve_signup
 from mapViewer.models import MapPost, PostComment
 
@@ -65,7 +67,7 @@ class AccountViewsTest(TestCase):
     def setUp(self):
         self.client = Client()
         self.user = Member.objects.create(name="Test User", email="test@example.com", ranking=1)
-        self.glogin = GLogIn.objects.create(googleID="1234567890", referTo=self.user)
+        self.glogin = link_google(self.user, "1234567890")
         self.session = self.client.session
         self.session['user'] = self.user.pk
         self.session['rank'] = self.user.ranking
@@ -632,7 +634,7 @@ class AccountViewsTest(TestCase):
         self.assertRedirects(response, reverse("account:default"), fetch_redirect_response=False)
         member = Member.objects.get(email="google@example.com")
         self.assertEqual(member.name, "Google User")
-        self.assertEqual(GLogIn.objects.get(googleID="google-user-123").referTo, member)
+        self.assertEqual(member_for_google_id("google-user-123"), member)
         session = self.client.session
         self.assertEqual(session["user"], member.pk)
         self.assertEqual(session["rank"], member.ranking)
@@ -671,7 +673,7 @@ class GoogleIdentityLinkTests(TestCase):
         })
 
         self.assertEqual(response.status_code, 200)
-        self.assertFalse(GLogIn.objects.filter(googleID="unlinked-google").exists())
+        self.assertFalse(SocialAccount.objects.filter(provider="google", uid="unlinked-google").exists())
         self.assertFalse(self.client.session.get("user"))
 
     def test_password_signin_then_google_confirmation_links_identity(self):
@@ -697,7 +699,7 @@ class GoogleIdentityLinkTests(TestCase):
             fetch_redirect_response=False,
         )
         self.assertEqual(
-            GLogIn.objects.get(googleID="password-confirmed-google").referTo,
+            member_for_google_id("password-confirmed-google"),
             self.member,
         )
 
@@ -710,7 +712,7 @@ class GoogleIdentityLinkTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertFalse(Member.objects.filter(email="new-google@example.com").exists())
-        self.assertFalse(GLogIn.objects.filter(googleID="unverified-google").exists())
+        self.assertFalse(SocialAccount.objects.filter(provider="google", uid="unverified-google").exists())
 
 
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
@@ -744,7 +746,7 @@ class SignupPasswordTest(TestCase):
             email="stranger@example.com",
             ranking=1,
         )
-        GLogIn.objects.create(googleID="stranger-google-id", referTo=stranger)
+        link_google(stranger, "stranger-google-id")
 
         response = self.client.post(reverse("account:signup"), {
             "email": "stranger@example.com",
@@ -764,7 +766,7 @@ class SignupPasswordTest(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertFalse(self.client.session.get("user"))
-        self.assertEqual(GLogIn.objects.get(googleID="stranger-google-id").referTo, stranger)
+        self.assertEqual(member_for_google_id("stranger-google-id"), stranger)
 
         legacy_claim = AccountCreation.objects.create(
             email=stranger.email,
@@ -825,7 +827,8 @@ class SignupPasswordTest(TestCase):
         self.assertFalse(self.client.session.get("user"))
 
         verification_url = mail.outbox[0].body.splitlines()[2]
-        response = self.client.get(urlsplit(verification_url).path)
+        # django-allauth checks the link, then sends the visitor on to the "confirmed" page
+        response = self.client.get(urlsplit(verification_url).path, follow=True)
         self.assertContains(response, "Your email is confirmed")
         account.refresh_from_db()
         self.assertTrue(account.email_verified)
@@ -1195,7 +1198,7 @@ class AccountDeletionTest(TestCase):
                                   displayname=self.name, status="accepted", email_verified=True)
         account.set_password("correct-horse-1")
         account.save()
-        GLogIn.objects.create(googleID="google-sub-deletename", referTo=self.member)
+        link_google(self.member, "google-sub-deletename")
 
         self.other = Member.objects.create(name="Other Person", email="other@example.com")
         self.post = MapPost.objects.create(title="Their post", content="c", description="d", geoCode=GEO,

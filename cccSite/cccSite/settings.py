@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 
 from pathlib import Path
 import os
+from datetime import timedelta
 from dotenv import load_dotenv
 from django.core.exceptions import ImproperlyConfigured
 from django.conf.global_settings import SECURE_CROSS_ORIGIN_OPENER_POLICY, SECURE_REFERRER_POLICY
@@ -57,6 +58,11 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'account.apps.AccountConfig',
+    'django.contrib.sites',
+    'cccSite.allauth_apps.AllauthAccountConfig',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
+    'axes',
     'mapViewer.apps.MapviewerConfig',
     'boiler.apps.BoilerConfig', 
     'Janitor.apps.JanitorConfig',
@@ -70,6 +76,9 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
+    'account.middleware.MemberSessionMiddleware',
+    'axes.middleware.AxesMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -209,3 +218,43 @@ MEDIA_URL = 'media/'
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# ---- signing in: Django's users, django-allauth and django-axes, as in CDSpecCollab ----
+# Django's own users hold each account's password and the signed-in session. django-allauth keeps each
+# account's email address, confirms it through a link, and keeps the link to a Google account.
+# django-axes locks the administration site after repeated wrong passwords.
+SITE_ID = 1
+
+# allauth's account app calls itself "account", as this project's own app does, so it is installed under
+# another label (cccSite/allauth_apps.py) and its migrations are kept in this project
+MIGRATION_MODULES = {'allauth_account': 'cccSite.allauth_account_migrations'}
+
+AUTHENTICATION_BACKENDS = [
+    'axes.backends.AxesStandaloneBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+
+LOGIN_URL = 'account:signin'
+
+# passwords are hashed with bcrypt, as this site has always hashed them; the others are listed so that
+# Django can still check a password stored another way (a staff user's, say) and then re-hash it
+PASSWORD_HASHERS = [
+    'django.contrib.auth.hashers.BCryptSHA256PasswordHasher',
+    'django.contrib.auth.hashers.PBKDF2PasswordHasher',
+    'django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher',
+    'django.contrib.auth.hashers.Argon2PasswordHasher',
+    'django.contrib.auth.hashers.ScryptPasswordHasher',
+]
+
+ACCOUNT_ADAPTER = 'account.adapters.AccountAdapter'
+ACCOUNT_SIGNUP_FIELDS = ['username*', 'email*', 'password1*', 'password2*']
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
+ACCOUNT_CONFIRM_EMAIL_ON_GET = True          # opening the link in the email confirms the address
+ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 1   # the link works for 24 hours
+ACCOUNT_EMAIL_SUBJECT_PREFIX = ''
+
+# the same limits as CDSpecCollab: five wrong passwords lock the administration site for 30 minutes.
+# The contributors' own sign-in page has its limits in cccSite/spam_protection.py
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = timedelta(minutes=30)
+AXES_ONLY_ADMIN_SITE = True
