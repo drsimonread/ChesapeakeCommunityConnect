@@ -1,14 +1,16 @@
 # Check Your Progress
 
+**Onboarding stage 7 of 7: Working in the team.** When you finish this guide you will have seen the record of your own work that your instructor assesses, and finished onboarding.
+
 Each iteration, your instructor reads the record you have left in your team's repository: your commits on every branch, whether they have reached `development`, and the issues you opened, closed, were assigned or commented on. The script `check-my-progress.py`, in the `docs` folder beside these guides, shows you that same record, so you can check it at any time rather than finding out at the end of an iteration that something is missing.
 
-Think of it as the bank statement for your work on the project. It lists what went in and when, and it flags anything that looks out of place; it does not say whether you spent wisely. Your instructor reads what the work is, not just how much of it there is, so a short list of solid, merged, well-described commits is worth more than a long one.
+Think of it as the bank statement for your work on the project. It lists what went in and when, and it flags anything that looks out of place; it does not say whether you spent wisely. Your instructor reads what the work is, not just how much of it there is, so a short list of solid, merged, well-described commits is worth more than a long one. Whether a piece of work was finished "on time" is never used in place of how difficult it actually was.
 
 If anything does not go as this guide describes, look in **If something goes wrong** at the bottom of this page. **BEWARE:** marks a trap worth reading before you act; see [00 Start here](00-start-here.md) for what each marker means.
 
 ## Before you start
 
-You need your team repository cloned on your VM ([09 Clone your team repository](09-clone-your-team-repository.md)), and VS Code connected to the VM ([05 Use VS Code with your VM](05-use-vscode-with-your-vm.md)). The script needs nothing installed beyond the Python and git already on your VM, and it changes nothing: it only reads your clone and GitHub.
+You need your team repository cloned on your VM ([10 Clone your team repository](10-clone-your-team-repository.md)), and VS Code connected to the VM ([06 Use VS Code with your VM](06-use-vscode-with-your-vm.md)). The script needs nothing installed beyond the Python and git already on your VM, and it changes nothing: it only reads your clone and GitHub.
 
 ## Step 1: Open a terminal in your repository
 
@@ -27,7 +29,7 @@ python3 docs/check-my-progress.py --login sread
 
 2. Wait while it fetches every branch from GitHub and reads the issues; it takes a few seconds.
 
-It shows the last 14 days, ending today. Your commits are found by the email addresses GitHub has recorded on your commits under that username, so you do not need to give one. (Without `--login`, it uses the email git has for whoever runs it, the one set in guide 07.)
+It shows the last 14 days, ending today. Your commits are found by the email addresses GitHub has recorded on your commits under that username, so you do not need to give one. (Without `--login`, it uses the email git has for whoever runs it, the one set in guide 08.)
 
 ## Step 3: Choose the dates of an iteration
 
@@ -55,16 +57,16 @@ Notice that the line counts include files you deleted or moved. Removing 30,000 
 ## Step 5: Put right what you can
 
 1. For each item under **Things to check**, look back at the guide it names.
-2. If finished work has not reached `development`, merge it ([12 Merge your branch into development](12-merge-your-branch-into-development.md)).
+2. If finished work has not reached `development`, merge it ([16 Merge your branch into development](16-merge-your-branch-into-development.md)).
 3. If an issue you are working on is not assigned to you, assign it to yourself on GitHub.
 
-You cannot change a commit message once it is pushed, so a missing issue number stays missing; start the next one with the number instead ([10 Commit and push your changes](10-commit-and-push-your-changes.md)).
+You cannot change a commit message once it is pushed, so a missing issue number stays missing; start the next one with the number instead ([13 Commit and push your changes](13-commit-and-push-your-changes.md)).
 
 ## If something goes wrong
 
 **`fatal: not a git repository`, then "Run this from inside your clone of the team repository".** The terminal is in the wrong folder. Type `cd` followed by a space and your repository's folder name (for example `cd ChesapeakeCommunityConnect`), press **Enter** or **Return**, and run the script again.
 
-**`python3: can't open file 'docs/check-my-progress.py'`.** Your clone does not have the script yet. Bring in the latest `development` (guide 13, Step 5), or type `git checkout origin/development -- docs/check-my-progress.py` and press **Enter** or **Return** to copy just the script.
+**`python3: can't open file 'docs/check-my-progress.py'`.** Your clone does not have the script yet. Bring in the latest `development` (guide 17, Step 5), or type `git checkout origin/development -- docs/check-my-progress.py` and press **Enter** or **Return** to copy just the script.
 
 **"No commits by this author in these dates", but you know you made some.** Check that the dates are right, and that you pushed the commits (the script reads what is on GitHub, after fetching it). If both are right, your commits were made under a different email address: type `git log -3 --format="%ae"` on your branch to see it, then run the script again with `--author` and that address, for example `--author sread@smcm.edu`.
 
@@ -76,8 +78,10 @@ You cannot change a commit message once it is pushed, so a missing issue number 
 
 ## What to do next
 
-Run the script at the end of each iteration, before your instructor's report, and whenever you want to check that a session's work has arrived. For the routine that puts the work there, see [13 A typical development session](13-a-typical-development-session.md); for the list of guides, see [00 Start here](00-start-here.md).
+That is the end of the onboarding path. Check yourself against "When are you onboarded?" in [00 Start here](00-start-here.md), then read the [software development flow](reference-software-development-flow.md) in full: it will make more sense now than it would have on your first day.
+
+Run this script at the end of each iteration, and whenever you want to check that a session's work has arrived. From here on, the guides you will keep open are [17 A typical development session](17-a-typical-development-session.md), [18 Take your first issue](18-take-your-first-issue.md) and [19 Use the requirements board](19-use-the-requirements-board.md).
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

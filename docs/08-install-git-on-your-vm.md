@@ -1,6 +1,8 @@
-# Installing and Configuring Git on Your VM
+# Install Git on Your VM
 
-Git is a "version control system": it records every change made to a project, who made it and why, so that a team can work on the same code without overwriting each other and can always get back to an earlier version. In this guide we install git on your Google Cloud VM and tell it who you are, so that your changes are labelled with your name. No prior technical experience is needed.
+**Onboarding stage 4 of 7: Git and the repository.** When you finish this guide you will have git installed on your VM and set up with your name and email address, so that every change you record is labelled as yours.
+
+Git is a "version control system": it records every change made to a project, who made it and why, so that a team can work on the same code without overwriting each other and can always get back to an earlier version. Your instructor also reads that record to see what each of you has done (guide 21), which is one more reason to get your name right here. No prior technical experience is needed.
 
 Git goes on the VM, not on your laptop, because that is where your code lives.
 
@@ -8,7 +10,7 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 ## Before you start
 
-You need to be able to open a terminal on your VM. The usual way is VS Code's terminal, connected to the VM ([05 Use VS Code with your VM](05-use-vscode-with-your-vm.md), Steps 4 and 5). Step 1 also gives a second way, through your web browser, for when VS Code cannot connect.
+You need to be able to open a terminal on your VM. The usual way is VS Code's terminal, connected to the VM ([06 Use VS Code with your VM](06-use-vscode-with-your-vm.md), Steps 4 and 5). Step 1 also gives a second way, through your web browser, for when VS Code cannot connect.
 
 ## Step 1: Open a terminal on your VM
 
@@ -69,7 +71,7 @@ Git attaches a name and an email address to every change you record (every "comm
    git config --global user.email "you@example.com"
    ```
 
-Use the same email address as your GitHub account (your college address, if you followed guide 01). GitHub uses it to link your commits to your profile; with a different address, your work shows up on GitHub as belonging to nobody in particular. The `--global` part means the setting applies to every repository on this VM, not just one.
+Use the same email address as your GitHub account (your college address, if you followed guide 02). GitHub uses it to link your commits to your profile; with a different address, your work shows up on GitHub as belonging to nobody in particular. The `--global` part means the setting applies to every repository on this VM, not just one.
 
 ## Step 7: Set two defaults
 
@@ -78,7 +80,7 @@ Use the same email address as your GitHub account (your college address, if you 
 
 The first makes any new repository you create on the VM start with a branch called `main`, matching GitHub. Recent versions of git do this anyway; setting it means you get the same behaviour whatever version you have.
 
-The second needs a little more explanation. When you fetch changes from GitHub (with `git pull`, from guide 09 on) and both you and GitHub have new commits, git can combine them in two ways: "merging" (the method these guides use) or "rebasing". Without this setting, recent versions of git refuse to choose and stop with a message about "divergent branches". Setting it now means `git pull` always merges.
+The second needs a little more explanation. When you fetch changes from GitHub (with `git pull`, from guide 10 on) and both you and GitHub have new commits, git can combine them in two ways: "merging" (the method these guides use) or "rebasing". Without this setting, recent versions of git refuse to choose and stop with a message about "divergent branches". Setting it now means `git pull` always merges.
 
 ## Step 8: Confirm your settings
 
@@ -108,7 +110,7 @@ If a line is wrong, type its command from Step 6 or Step 7 again with the correc
 
 ## What to do next
 
-Let your VM send work to GitHub: [08 Connect git to GitHub](08-connect-git-to-github.md).
+Let your VM send work to GitHub: [09 Connect git to GitHub](09-connect-git-to-github.md).
 
 ## Sources
 
@@ -119,4 +121,4 @@ Let your VM send work to GitHub: [08 Connect git to GitHub](08-connect-git-to-gi
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

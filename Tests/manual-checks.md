@@ -18,7 +18,7 @@ A check that fails is a fault, like a test that fails: raise an issue for it.
 
 Several checks need forums on the map. Before you start, make sure the site has at least three approved forums: two at the same address and one somewhere else, with different project types and at least one tag each.
 
-BEWARE: the map itself is drawn by Google Maps, and appears only when the site has a Google Maps key (see `docs/09a-set-up-your-env-file.md`) and you have agreed, on the page, to load Google Maps.
+BEWARE: the map itself is drawn by Google Maps, and appears only when the site has a Google Maps key (see `docs/11-set-up-your-env-file.md`) and you have agreed, on the page, to load Google Maps.
 
 ## The map
 

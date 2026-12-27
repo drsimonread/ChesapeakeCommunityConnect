@@ -1,4 +1,6 @@
-# Cloning Your Team Repository and Making Your Branch
+# Clone Your Team Repository
+
+**Onboarding stage 4 of 7: Git and the repository.** When you finish this guide you will have your team's whole project on your VM, an "onboarding issue" of your own on GitHub, and a branch named for it on which you will do the rest of your onboarding.
 
 A "repository" (repo, for short) is a project folder that git keeps track of, together with its whole history. Your team's repository lives on GitHub; in this guide we "clone" it (copy it, history and all) onto your VM, switch to the team's shared `development` branch, and make a branch of your own to work on. No prior technical experience is needed.
 
@@ -15,15 +17,15 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 You need:
 
-- Git installed, configured and connected to GitHub on your VM: [07 Install git on your VM](07-install-git-on-your-vm.md) and [08 Connect git to GitHub](08-connect-git-to-github.md).
+- Git installed, configured and connected to GitHub on your VM: [08 Install git on your VM](08-install-git-on-your-vm.md) and [09 Connect git to GitHub](09-connect-git-to-github.md).
 - To have accepted the invitation to collaborate on your team's repository. GitHub emails it to you, and it also appears at the top of your [GitHub notifications](https://github.com/notifications). Without it, you can copy the repository but not send changes back. If you have not had an invitation, ask your instructor.
-- An issue to work on: a task on your repository's **Issues** tab that you have been given or have taken. Your branch is named after it (Step 5).
+- To have read [01 How the team works](01-how-the-team-works.md), which explains why every piece of work starts as an issue. In Step 5 you raise an issue of your own, for your onboarding, and name your first branch after it.
 
 ## A word about branches
 
 A "branch" is a separate line of work within one repository. Think of the repository as a shared document and each branch as your own photocopy: you can scribble on your copy as much as you like, and nobody else sees it until you deliberately fold your changes back in.
 
-Your team's repository has two long-lived branches. `main` holds the finished, working project; `development` is where the team's work comes together. You never work on either directly. Instead, for each issue you work on, you make your own branch from `development`, work on it, and merge it back into `development` when it is ready (guide 12).
+Your team's repository has two long-lived branches. `main` holds the finished, working project; `development` is where the team's work comes together. You never work on either directly. Instead, for each issue you work on, you make your own branch from `development`, work on it, and merge it back into `development` when it is ready (guide 16).
 
 ## Step 1: Open a terminal in your home folder
 
@@ -51,7 +53,7 @@ Your team's repository has two long-lived branches. `main` holds the finished, w
 2. Wait for the prompt to come back. Git prints a few lines counting and receiving "objects", the pieces of the project's history.
 3. Type `ls` and press **Enter** or **Return**. You should see a new folder named after your repository.
 
-The address begins `git@github.com:` rather than `https://` because it uses the SSH key you set up in guide 08. That is what will let you push changes back later without typing a password.
+The address begins `git@github.com:` rather than `https://` because it uses the SSH key you set up in guide 09. That is what will let you push changes back later without typing a password.
 
 ## Step 3: Open the repository in VS Code
 
@@ -60,7 +62,7 @@ The address begins `git@github.com:` rather than `https://` because it uses the 
 3. If VS Code asks whether you trust the authors of the files in this folder, click **Yes, I trust the authors**.
 4. Open the terminal again (**Ctrl+`**). Because the repository is now the open folder, the terminal starts inside it: the prompt ends with the repository's name.
 
-Every command in this guide and the next three is typed in this terminal, inside the repository folder.
+Every command in this guide and the ones that follow is typed in this terminal, inside the repository folder.
 
 ## Step 4: Switch to the development branch
 
@@ -71,33 +73,43 @@ Every command in this guide and the next three is typed in this terminal, inside
 
 Git noticed that you had no local `development` branch but GitHub did, so it made one for you and linked it to GitHub's. "Tracking" means that later `git pull` and `git push` commands on this branch know where to go without being told.
 
-## Step 5: Make your branch for an issue
+## Step 5: Raise your onboarding issue
+
+Every piece of work on this team starts as a GitHub issue, and your onboarding is a piece of work. So your first issue is one you raise yourself. The branch you make for it in Step 6 is where you will practise committing, pushing and merging in the guides that follow; your first real issue comes in guide 18.
+
+1. In a web browser, open your team's repository on GitHub ([CDSpecCollab](https://github.com/drsimonread/CDSpecCollab) or [ChesapeakeCommunityConnect](https://github.com/drsimonread/ChesapeakeCommunityConnect)).
+2. Click the **Issues** tab.
+3. Click **New issue**.
+4. In the title box, type `Onboarding:` followed by a space and your GitHub username (for example `Onboarding: sread`).
+5. In the description box, type `Working through the onboarding guides.`
+6. Click **Create** (the button may read **Submit new issue**).
+7. Note the issue's number, shown after the `#` beside its title.
+
+## Step 6: Make your branch for the issue
 
 Branches are named `issue_number-username`: the number of the GitHub issue you are working on, a dash, and your GitHub username. If `sread` is working on issue #101, the branch is `101-sread`. Anyone looking at the list of branches can then tell what each one is for and whose it is.
 
-1. In a web browser, open your team's repository on GitHub ([CDSpecCollab](https://github.com/drsimonread/CDSpecCollab) or [ChesapeakeCommunityConnect](https://github.com/drsimonread/ChesapeakeCommunityConnect)) and click the **Issues** tab.
-2. Find the issue you are working on and note its number, shown after the `#` beside its title.
-3. Back in the VS Code terminal, check with `git status` that you are on `development` (Step 4).
-4. Type `git checkout -b` followed by a space and your branch name, and press **Enter** or **Return**. For issue #101 and the username `sread`:
+1. Back in the VS Code terminal, check with `git status` that you are on `development` (Step 4).
+2. Type `git checkout -b` followed by a space and your branch name, and press **Enter** or **Return**. For issue #101 and the username `sread`:
 
    ```
    git checkout -b 101-sread
    ```
 
-5. You should see `Switched to a new branch '101-sread'` (with your branch name).
+3. You should see `Switched to a new branch '101-sread'` (with your branch name).
 
 Use digits and lowercase letters only, with a single dash between number and username: `101-sread`, not `#101-sread`, `101_sread` or `Issue101-SRead`. Git treats branch names as exact text, so a stray capital makes a different branch.
 
 `-b` means "make a new branch". Your branch starts as an exact copy of `development` as it is right now, and from here on, everything you commit goes onto your branch; `development` is untouched until you merge into it.
 
-## Step 6: Confirm where you are
+## Step 7: Confirm where you are
 
 1. Type `git status` and press **Enter** or **Return**.
 2. The first line should read `On branch 101-sread` (with your branch name), and a later line `nothing to commit, working tree clean`.
 
 Get into the habit of typing `git status` whenever you are not sure what state things are in. It never changes anything; it only tells you where you are.
 
-## Step 7: See which branch you are on in VS Code
+## Step 8: See which branch you are on in VS Code
 
 1. Look at the bar along the bottom of the VS Code window, near the **SSH:** box.
 2. You should see a small branch symbol followed by your branch name. VS Code reads this from git, so it always shows the branch you are on.
@@ -106,7 +118,7 @@ Get into the habit of typing `git status` whenever you are not sure what state t
 
 **"fatal: destination path 'CDSpecCollab' already exists and is not an empty directory"** (or the same for `ChesapeakeCommunityConnect`). You have already cloned it. Open that folder (Step 3) instead of cloning again.
 
-**"Permission denied (publickey)" or "Could not read from remote repository".** Git on your VM cannot prove who you are to GitHub. Run `ssh -T git@github.com` and, if it fails, work through [08 Connect git to GitHub](08-connect-git-to-github.md) again.
+**"Permission denied (publickey)" or "Could not read from remote repository".** Git on your VM cannot prove who you are to GitHub. Run `ssh -T git@github.com` and, if it fails, work through [09 Connect git to GitHub](09-connect-git-to-github.md) again.
 
 **"Repository not found".** Check the spelling of the address, including capital letters. If it is right and the repository is private, you have not yet accepted the invitation to collaborate; look in your email or GitHub notifications.
 
@@ -118,7 +130,7 @@ Get into the habit of typing `git status` whenever you are not sure what state t
 
 ## What to do next
 
-Give the project the keys and passwords it needs to run: [09a Set up your `.env` file](09a-set-up-your-env-file.md). Then make a change and send it to GitHub: [10 Commit and push your changes](10-commit-and-push-your-changes.md).
+The project is on your VM, but it will not run yet: it needs its keys and passwords. Give it them: [11 Set up your `.env` file](11-set-up-your-env-file.md).
 
 ## Sources
 
@@ -128,4 +140,4 @@ Give the project the keys and passwords it needs to run: [09a Set up your `.env`
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

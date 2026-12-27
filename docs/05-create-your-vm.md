@@ -1,4 +1,6 @@
-# Creating Your Google Cloud VM
+# Create Your Google Cloud VM
+
+**Onboarding stage 3 of 7: Your VM.** When you finish this guide you will have your own virtual machine on Google Cloud, a key that lets your laptop log in to it, a short name for it that VS Code can use, and the habit of stopping it.
 
 All your development for the team project happens on a "virtual machine" (VM): a computer that you rent by the hour in one of Google's data centres and use over the internet. In this guide we make an SSH key on your laptop (the key that will let you log in), create a Google Cloud project and a VM inside it, connect to the VM for the first time, and give it a short name so that VS Code can find it. Finally we stop the VM, which is the habit that matters most. No prior technical experience is needed.
 
@@ -10,7 +12,7 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 You need:
 
-- VS Code with the Remote Development extension installed ([03 Install the VS Code extensions](03-install-vscode-extensions.md)). Part 5 uses it.
+- VS Code with the Remote Development extension installed ([04 Install the VS Code extensions](04-install-vscode-extensions.md)). Part 5 uses it.
 - A Google account, and the GCP Educational Credits your instructor sends you (usually as a link or coupon code by email). You pay for your VM solely with these credits; you never need a credit card.
 
 BEWARE: a VM uses up your credits for every hour it is running, whether or not you are using it, and the credits are all you have to pay for it. When they run out, your VM stops working until you get more. Part 6 shows you how to stop it; do that at the end of this guide and at the end of every session.
@@ -187,7 +189,7 @@ A stopped VM keeps all its files. Its disk still uses a little of your credits, 
 5. Look at the **External IP** column. The address usually changes each time the VM starts.
 6. If it has changed, open your SSH configuration file again (Step 13), change the `HostName` line to the new address, and save.
 
-Forgetting instruction 6 is the commonest reason VS Code will not connect at the start of a session; [13 A typical development session](13-a-typical-development-session.md) builds it into the routine.
+Forgetting instruction 6 is the commonest reason VS Code will not connect at the start of a session; [17 A typical development session](17-a-typical-development-session.md) builds it into the routine.
 
 ## If something goes wrong
 
@@ -197,7 +199,7 @@ Forgetting instruction 6 is the commonest reason VS Code will not connect at the
 
 **"Connection timed out" or "Connection refused".** Check that the VM is running (green tick) and that you are using its current External IP address. If it still fails, click **SSH** in your VM's row in the console: a browser terminal opening means the VM itself is fine and the problem is on your laptop's side.
 
-**The VM will not start, with a message that resources are not available in the zone.** Google sometimes runs out of machines in a busy region. Wait and try again later, or create a new VM in a different region (Parts 3 to 5 again, then update `HostName` in your configuration file). A new VM starts empty: you will need to set it up again from guide 05 on and clone your repository afresh, and any work you had not pushed to GitHub stays stranded on the old one. That is one of the best reasons to commit and push at the end of every session.
+**The VM will not start, with a message that resources are not available in the zone.** Google sometimes runs out of machines in a busy region. Wait and try again later, or create a new VM in a different region (Parts 3 to 5 again, then update `HostName` in your configuration file). A new VM starts empty: you will need to set it up again from guide 06 on and clone your repository afresh, and any work you had not pushed to GitHub stays stranded on the old one. That is one of the best reasons to commit and push at the end of every session.
 
 **"WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!".** You are connecting to a new VM at an address your laptop remembers from an old one. If you did create a new VM, type `ssh-keygen -R` followed by a space and the address (for example `ssh-keygen -R 34.86.xx.xx`), press **Enter** or **Return**, and connect again. If you did not create a new VM, stop and ask your instructor.
 
@@ -207,7 +209,7 @@ Forgetting instruction 6 is the commonest reason VS Code will not connect at the
 
 ## What to do next
 
-Connect VS Code to your VM and learn your way around it: [05 Use VS Code with your VM](05-use-vscode-with-your-vm.md).
+Connect VS Code to your VM and learn your way around it: [06 Use VS Code with your VM](06-use-vscode-with-your-vm.md).
 
 When you have finished with the course, delete the VM (and the project, if nothing else is in it) from the console, because even a stopped VM uses a little of your credits for its disk.
 
@@ -221,4 +223,4 @@ When you have finished with the course, delete the VM (and the project, if nothi
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

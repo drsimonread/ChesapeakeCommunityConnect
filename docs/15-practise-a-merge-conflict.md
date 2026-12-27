@@ -1,6 +1,8 @@
-# Practising a Merge Conflict
+# Practise a Merge Conflict
 
-Most merges are uneventful: git combines two branches' changes by itself. A "merge conflict" happens when two branches have changed the same lines in different ways since they split, and git cannot know which version you want, so it stops and asks you. This guide makes a conflict on purpose, in a throwaway repository of your own, so that the first one you resolve is one where a mistake costs nothing. No prior technical experience is needed.
+**Onboarding stage 6 of 7: The working routine.** When you finish this guide you will have made a merge conflict on purpose and resolved it, in a throwaway repository where a mistake costs nothing.
+
+Most merges are uneventful: git combines two branches' changes by itself. A "merge conflict" happens when two branches have changed the same lines in different ways since they split, and git cannot know which version you want, so it stops and asks you. On this team you merge your own work into `development` ("You break it, you fix it."), so you will meet a conflict sooner or later; this guide makes sure the first one is a rehearsal. No prior technical experience is needed.
 
 We build a small repository with the same `main` and `development` branches as your team's, write a three-line Python script, change the same line differently on two branches, and then resolve the clash in the VS Code editor.
 
@@ -10,8 +12,8 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 You need:
 
-- Git installed, configured and connected to GitHub on your VM: [07 Install git on your VM](07-install-git-on-your-vm.md) and [08 Connect git to GitHub](08-connect-git-to-github.md).
-- To be comfortable with branching, committing and pushing: [09 Clone your team repository](09-clone-your-team-repository.md) and [10 Commit and push your changes](10-commit-and-push-your-changes.md). This guide uses the same commands without explaining them again.
+- Git installed, configured and connected to GitHub on your VM: [08 Install git on your VM](08-install-git-on-your-vm.md) and [09 Connect git to GitHub](09-connect-git-to-github.md).
+- To be comfortable with branching, committing and pushing: [10 Clone your team repository](10-clone-your-team-repository.md) and [13 Commit and push your changes](13-commit-and-push-your-changes.md). This guide uses the same commands without explaining them again.
 
 ## Part 1: Set up a practice repository
 
@@ -127,7 +129,7 @@ Notice that VS Code shows each file as it is on the branch you have checked out.
 
 ### Step 12: Bring development's changes into feature-b
 
-This is exactly what you will do on your team's repository before merging your own branch (guide 12): first bring `development` into your branch, so that any conflict happens on your branch, where only your work is at stake.
+This is exactly what you will do on your team's repository before merging your own branch (guide 16): first bring `development` into your branch, so that any conflict happens on your branch, where only your work is at stake.
 
 1. Type `git checkout development` and press **Enter** or **Return**.
 2. Type `git pull` and press **Enter** or **Return**. (Here nothing new arrives, but on the team repository this is how you get your teammates' latest work.)
@@ -187,7 +189,7 @@ On a real project, the right resolution depends on what both changes were for, a
 1. Type `python3 hello.py` and press **Enter** or **Return**. You should see your combined line.
 2. In your browser, open `GitMergePractice` on GitHub, switch the branch menu to **development** and click `hello.py`. It should match.
 
-That two-stage pattern (bring `development` into your branch and settle any conflicts there, then merge your branch into `development`) is the whole of guide 12.
+That two-stage pattern (bring `development` into your branch and settle any conflicts there, then merge your branch into `development`) is the whole of guide 16.
 
 ## Part 4: Clean up after yourself
 
@@ -219,7 +221,7 @@ Keep it if you want to practise again; it does no harm. To remove it:
 
 ## What to do next
 
-Do the same on your team's repository with your own branch: [12 Merge your branch into development](12-merge-your-branch-into-development.md).
+Do the same on your team's repository with your own branch: [16 Merge your branch into development](16-merge-your-branch-into-development.md).
 
 ## Sources
 
@@ -230,4 +232,4 @@ Do the same on your team's repository with your own branch: [12 Merge your branc
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

@@ -17,7 +17,7 @@ The unit tests, which check small pieces of the code on their own, belong to the
 | Document | Where |
 |---|---|
 | Software requirements specification | [`Documentation/Requirements/srs.md`](../Requirements/srs.md) |
-| The requirements board | [17 Use the requirements board](../../docs/17-use-the-requirements-board.md) |
+| The requirements board | [19 Use the requirements board](../../docs/19-use-the-requirements-board.md) |
 | The acceptance tests | [`Tests/`](../../Tests) |
 | How to run and read them | [`Tests/readme.md`](../../Tests/readme.md) |
 | The manual checks | [`Tests/manual-checks.md`](../../Tests/manual-checks.md) |

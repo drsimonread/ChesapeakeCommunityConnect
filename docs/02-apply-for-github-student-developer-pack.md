@@ -1,8 +1,8 @@
-# Applying for the GitHub Student Developer Pack
+# Apply for the GitHub Student Developer Pack
 
-The GitHub Student Developer Pack gives verified students free access to GitHub Pro, GitHub Copilot's student plan and a long list of other developer tools and cloud credits. This guide walks you through applying. No prior technical experience is needed.
+**Onboarding stage 2 of 7: Your accounts and your laptop.** When you finish this guide you will have applied for GitHub's free student benefits, on the GitHub account you will use for the whole project.
 
-Do this guide first. Verification can take several days, and you can carry on with the other guides while you wait.
+The GitHub Student Developer Pack gives verified students free access to GitHub Pro, GitHub Copilot's student plan and a long list of other developer tools and cloud credits. It comes first on the onboarding path for one reason: verification can take several days, so we start the clock now and carry on with the other guides while GitHub makes up its mind. No prior technical experience is needed.
 
 If anything does not go as this guide describes, look in **If something goes wrong** at the bottom of this page. **BEWARE:** marks a trap worth reading before you act; see [00 Start here](00-start-here.md) for what each marker means.
 
@@ -58,7 +58,7 @@ GitHub offers two ways to prove you are enrolled. Use whichever fits.
 
 GitHub emails you when your application has been reviewed: often straight away with a verified college email, or after a few days with a document. If it is turned down, the email says why, and you can apply again with a clearer document.
 
-Carry on with the other guides in the meantime; nothing up to guide 03 depends on the result.
+Carry on with the other guides in the meantime; nothing up to guide 04 depends on the result.
 
 ## Step 6: Confirm your benefits are active
 
@@ -70,9 +70,9 @@ Carry on with the other guides in the meantime; nothing up to guide 03 depends o
 
 Copilot is the pack's most popular benefit, and GitHub has changed the details more than once: verified students now get a dedicated **Copilot Student** plan, and new sign-ups for it were paused for a few months in 2026 before reopening. So check what the Student Developer Pack page and your Copilot settings say now, rather than trusting what a friend got last year.
 
-To see which plan you have, open your [Copilot settings on GitHub](https://github.com/settings/copilot) once you are approved. If it offers to activate Copilot Student, do so. VS Code picks up your plan by itself the next time you sign in to Copilot there (guide 03), so there is nothing to change in VS Code.
+To see which plan you have, open your [Copilot settings on GitHub](https://github.com/settings/copilot) once you are approved. If it offers to activate Copilot Student, do so. VS Code picks up your plan by itself the next time you sign in to Copilot there (guide 04), so there is nothing to change in VS Code.
 
-You are not stuck while you wait. **Copilot Free**, with a limited monthly allowance, is available to every GitHub account, and guide 03 signs you in to it. Your account moves to Copilot Student once that is active.
+You are not stuck while you wait. **Copilot Free**, with a limited monthly allowance, is available to every GitHub account, and guide 04 signs you in to it. Your account moves to Copilot Student once that is active.
 
 ## Keeping your benefits
 
@@ -88,7 +88,7 @@ Student benefits expire and must be renewed, usually once a year, while you are 
 
 ## What to do next
 
-Install VS Code on your laptop: [02a Install VS Code on Windows](02a-install-vscode-windows.md) or [02b Install VS Code on macOS](02b-install-vscode-macos.md).
+Install VS Code on your laptop: [03 Install VS Code on Windows](03-install-vscode-windows.md) or [03 Install VS Code on macOS](03-install-vscode-macos.md). You do not need to wait for GitHub's answer.
 
 ## Sources
 
@@ -98,4 +98,4 @@ Install VS Code on your laptop: [02a Install VS Code on Windows](02a-install-vsc
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

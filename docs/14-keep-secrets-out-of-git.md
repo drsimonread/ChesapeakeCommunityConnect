@@ -1,4 +1,6 @@
-# Keeping Secrets Out of Git
+# Keep Secrets Out of Git
+
+**Onboarding stage 6 of 7: The working routine.** When you finish this guide you will have seen how the `.env` arrangement from guide 11 keeps secrets out of the repository, added a secret to it the right way, and learnt what to do if one is ever committed.
 
 A "secret" is any value that gives access to something: a password, an API key, the key Django uses to sign its cookies. Your web application needs secrets to run, but they must never be committed, because both team repositories are public and anything in them, history included, can be read by anyone on the internet. In this guide we keep each secret in a file on your VM that git is told to ignore, have Django read it from there, share it with your team without putting it on GitHub, and deal with the case where one has been committed by mistake. We also look at GitHub's own feature for this, "GitHub Secrets", and at why it is not the tool for day-to-day development. No prior technical experience is needed.
 
@@ -8,9 +10,9 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 You need:
 
-- Your team repository cloned on your VM, with your own branch checked out ([09 Clone your team repository](09-clone-your-team-repository.md)), and your `.env` file set up ([09a Set up your `.env` file](09a-set-up-your-env-file.md)).
-- The project's virtual environment activated in the VS Code terminal (the prompt begins with `(.venv)`; see [06 Get started with Django](06-get-started-with-django.md), Step 2).
-- The routine for committing and pushing ([10 Commit and push your changes](10-commit-and-push-your-changes.md)).
+- Your team repository cloned on your VM, with your own branch checked out ([10 Clone your team repository](10-clone-your-team-repository.md)), and your `.env` file set up ([11 Set up your `.env` file](11-set-up-your-env-file.md)).
+- The project's virtual environment activated in the VS Code terminal (the prompt begins with `(.venv)`; see [07 Get started with Django](07-get-started-with-django.md), Step 2).
+- The routine for committing and pushing ([13 Commit and push your changes](13-commit-and-push-your-changes.md)).
 
 ## Part 1: Why secrets need special treatment
 
@@ -27,7 +29,7 @@ The rule is simple: the code says *which* secret it needs, by name; the value li
 
 ## Part 2: Keep your secrets in a `.env` file
 
-Both team repositories are already set up this way, and [09a Set up your `.env` file](09a-set-up-your-env-file.md) is where you created your own `.env`. This part shows how the arrangement is built, step by step. Follow it when you add a new secret to your team's project (Steps 3, 6 and 7 are the ones you need), or when you start a project of your own.
+Both team repositories are already set up this way, and [11 Set up your `.env` file](11-set-up-your-env-file.md) is where you created your own `.env`. This part shows how the arrangement is built, step by step. Follow it when you add a new secret to your team's project (Steps 3, 6 and 7 are the ones you need), or when you start a project of your own.
 
 ### Step 1: Install python-dotenv
 
@@ -50,7 +52,7 @@ We do this before creating the file, so that there is never a moment when git co
 
 ### Step 3: Create the `.env` file
 
-1. In the Explorer, click the folder that holds `manage.py` (in the team projects, `cccSite` or `cd_spec_viewer_web`), then click the **New File** icon. (In the team projects the file is already there, from guide 09a; open it instead.)
+1. In the Explorer, click the folder that holds `manage.py` (in the team projects, `cccSite` or `cd_spec_viewer_web`), then click the **New File** icon. (In the team projects the file is already there, from guide 11; open it instead.)
 2. Type `.env` and press **Enter** or **Return**.
 3. Type one secret per line, as a name, an equals sign and the value, with no spaces around the equals sign and no quotation marks:
 
@@ -125,7 +127,7 @@ Your teammates need to know which secrets the project expects, without seeing yo
    ```
 
 3. Save it.
-4. Stage and commit `.gitignore`, `.env.example`, `settings.py` and the requirements file by name, as in guide 10, Steps 4 and 5. For example, `git add .gitignore .env.example` and so on, then `git commit -m "#123 Read secrets from .env"` with your issue number.
+4. Stage and commit `.gitignore`, `.env.example`, `settings.py` and the requirements file by name, as in guide 13, Steps 4 and 5. For example, `git add .gitignore .env.example` and so on, then `git commit -m "#123 Read secrets from .env"` with your issue number.
 5. Push (`git push`).
 
 Notice the asymmetry: `.env.example` goes into git, `.env` never does. Anyone cloning the repository copies `.env.example` to `.env` and fills in the real values.
@@ -134,7 +136,7 @@ Notice the asymmetry: `.env.example` goes into git, `.env` never does. Anyone cl
 
 A shared secret, such as a team's Google Maps key, has to reach your teammates somehow. Choose a private route that does not leave a permanent public copy.
 
-- **Do** pass it in person, or by a direct message to the one person who needs it. Guide 09a, Part 2 has the steps for asking for your team's Google Maps key, and for looking after it.
+- **Do** pass it in person, or by a direct message to the one person who needs it. Guide 11, Part 2 has the steps for asking for your team's Google Maps key, and for looking after it.
 - **Do not** put it in a GitHub issue, a commit message, a pull request, a README or a group chat with people outside the team. Issues on a public repository are as public as the code.
 
 Where a service allows it, it is better still for each student to have their own key, so that a leak affects only one key and can be revoked without disrupting everyone.
@@ -207,7 +209,7 @@ Aside: GitHub's "push protection" is switched on by default for public repositor
 
 ## What to do next
 
-Carry on with the routine in [13 A typical development session](13-a-typical-development-session.md). Before each commit, `git status` is your last chance to spot a secret; make glancing down that list a habit.
+Before each commit, `git status` is your last chance to spot a secret; make glancing down that list a habit. Next, practise the one part of the git routine that needs real care before you meet it for real: [15 Practise a merge conflict](15-practise-a-merge-conflict.md).
 
 ## Sources
 
@@ -219,4 +221,4 @@ Carry on with the routine in [13 A typical development session](13-a-typical-dev
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

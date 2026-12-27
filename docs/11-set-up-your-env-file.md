@@ -1,4 +1,6 @@
-# Setting Up Your `.env` File: Keys and Passwords for Your Project
+# Set Up Your `.env` File
+
+**Onboarding stage 4 of 7: Git and the repository.** When you finish this guide you will have a `.env` file on your VM holding the keys and passwords your team's site needs, which is the last thing missing before the site will run.
 
 Your team's web application needs a few "secrets" before it will run: the key Django signs its cookies with, a database password, a Google Maps key. None of them is written in the code, because both team repositories are public. Instead, each of you keeps them in a file called `.env` on your own VM, which git ignores, and Django reads them from there when it starts. In this guide we create your `.env`, make your own Django key, get a Google Maps key (your own, or your team's shared one) and see how password reset email works without any password at all. No prior technical experience is needed.
 
@@ -10,8 +12,8 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 You need:
 
-- Your team repository cloned on your VM, with VS Code connected to it ([09 Clone your team repository](09-clone-your-team-repository.md)).
-- For Part 2 (ChesapeakeCommunityConnect only): the Google account and Google Cloud project you made in [04 Create your Google Cloud VM](04-create-your-vm.md).
+- Your team repository cloned on your VM, with VS Code connected to it ([10 Clone your team repository](10-clone-your-team-repository.md)).
+- For Part 2 (ChesapeakeCommunityConnect only): the Google account and Google Cloud project you made in [05 Create your Google Cloud VM](05-create-your-vm.md).
 
 Which parts you need:
 
@@ -39,7 +41,7 @@ Notice that `.env.example` begins with a dot, so it is "hidden": plain `ls` does
 
 ### Step 2: Copy the example file
 
-1. Look at the list from Step 1. If it already shows a file called exactly `.env`, skip to Step 3. (On ChesapeakeCommunityConnect, `setup.sh` makes one for you.)
+1. Look at the list from Step 1. If it already shows a file called exactly `.env`, skip to Step 3. (On ChesapeakeCommunityConnect, `setup.sh` makes one if it has been run; guide 12 runs it.)
 2. Type `cp .env.example .env` and press **Enter** or **Return**.
 3. Type `ls -a` again and check that `.env` is now listed.
 
@@ -66,8 +68,8 @@ On ChesapeakeCommunityConnect, a `.env` made by `setup.sh` already has a key of 
 CDSpecCollab keeps its data in a PostgreSQL database on your VM, and Django needs that database's password.
 
 1. In `.env`, find the line beginning `POSTGRES_PASSWORD=`.
-2. Replace everything after the equals sign with the password you gave the `postgres` user when you set the database up.
-3. Save the file.
+2. If the database is already set up on your VM, replace everything after the equals sign with the password you gave the `postgres` user, and save the file.
+3. If it is not set up yet, leave the line as it is: guide 12, Part 1 sets the database up and sends you back here.
 
 ### Step 5: Check that git cannot see your `.env`
 
@@ -78,12 +80,9 @@ CDSpecCollab keeps its data in a PostgreSQL database on your VM, and Django need
 
 BEWARE: if `git status` lists `.env`, stop, and do not commit anything. Tell your instructor. Never type a real key or password into `.env.example`, `settings.py` or any other file that git tracks: `.env` is the only place for them.
 
-### Step 6: Start the site
+### Step 6: Know what happens next
 
-1. Start the development server as your team's instructions describe (for example `python manage.py runserver`, or `bash runserver.sh` from the top folder of ChesapeakeCommunityConnect).
-2. Open the site in your browser and check that it loads.
-
-If Django stops with `DJANGO_SECRET_KEY is not set`, it has not found your key; see **If something goes wrong**.
+You do not start the site in this guide; [12 Run the project and its tests](12-run-the-project-and-its-tests.md) does that, and it is where you find out whether your `.env` is right. If Django stops there with `DJANGO_SECRET_KEY is not set`, it has not found your key; come back to **If something goes wrong** on this page.
 
 ## Part 2: Get a Google Maps key (ChesapeakeCommunityConnect)
 
@@ -95,7 +94,7 @@ There are two ways to get a key. Simon says: make your own (Option A). If a key 
 
 #### Step 7: Switch on the three services
 
-1. In a web browser, go to `https://console.cloud.google.com` and sign in with the Google account you used in guide 04.
+1. In a web browser, go to `https://console.cloud.google.com` and sign in with the Google account you used in guide 05.
 2. At the top of the page, check that the project selector shows your own project (the one holding your VM). If not, click it and choose your project.
 3. Open the menu (three horizontal lines, top-left), choose **APIs & Services**, then **Library**.
 4. In the search box, type `Maps JavaScript API` and press **Enter** or **Return**.
@@ -103,7 +102,7 @@ There are two ways to get a key. Simon says: make your own (Option A). If a key 
 6. Go back to the **Library** and do the same for **Geocoding API**.
 7. Go back to the **Library** and do the same for **Places API**. (If the Library lists both **Places API** and **Places API (New)**, enable both.)
 
-BEWARE: if Google asks for a credit or debit card, or offers a "free trial", stop. Your project should already be linked to your GCP Educational Credits (guide 04, Step 6); a page asking for a card means the wrong project or the wrong Google account is selected.
+BEWARE: if Google asks for a credit or debit card, or offers a "free trial", stop. Your project should already be linked to your GCP Educational Credits (guide 05, Step 6); a page asking for a card means the wrong project or the wrong Google account is selected.
 
 #### Step 8: Create the key
 
@@ -123,7 +122,7 @@ A restricted key is worth much less to anyone who finds it.
 5. Under **Application restrictions**, leave **None** selected.
 6. Click **Save**.
 
-Notice that we leave the application restriction off. The site uses the one key in two places: in the browser, to draw the map, and on your VM, to look up addresses. Google allows only one kind of application restriction per key, so restricting it to web pages would break the address lookup. That is acceptable for a development key that only you hold; the live site uses separate, tighter keys.
+Notice that we leave the application restriction off. The site uses the one key in two places: in the browser, to draw the map, and on your VM, to look up addresses. Google allows only one kind of application restriction per key, so restricting it to web pages would break the address lookup. That is acceptable for a development key that only you hold; a released site would use separate, tighter keys.
 
 #### Step 10: Put the key in your `.env`
 
@@ -174,7 +173,7 @@ To follow a password reset link while developing:
 
 Neither project has an email account that a program can sign in to. CDSpecCollab's account is a "federated" Google account: you sign in to it through the College's own sign-in page, and Google holds no password for it. That is good for security, but it means a program cannot sign in to it with a user name and a password, so there is nothing to put in `.env`, and nothing for anyone to give you.
 
-Obviously, then, real email cannot be sent from your VM. Sending real messages from the live site is arranged by your instructor with the Office of Information Technology; it is not something you set up, and you do not need it to develop or test.
+Obviously, then, real email cannot be sent from your VM. Sending real messages from the released site is arranged by your instructor with the Office of Information Technology; it is not something you set up, and you do not need it to develop or test.
 
 BEWARE: if you find an email address with a password, or a "token", written in an old document, an old branch or a teammate's notes, do not use it and do not copy it anywhere. Tell your instructor where you found it.
 
@@ -183,15 +182,15 @@ Notice that the lines beginning `# EMAIL_` in `.env.example` stay commented out 
 ## Part 4: The rules
 
 - **`.env` never goes into git.** `.env.example` does, with names and dummy values only.
-- **One secret, one line, one place.** If the code needs a new secret, read it in `settings.py` by name (`os.getenv("ITS_NAME", "")`), add the name to `.env.example` with a dummy value, and tell your team to add the real value to their own `.env`. [15 Keep secrets out of git](15-keep-secrets-out-of-git.md) explains how this works.
+- **One secret, one line, one place.** If the code needs a new secret, read it in `settings.py` by name (`os.getenv("ITS_NAME", "")`), add the name to `.env.example` with a dummy value, and tell your team to add the real value to their own `.env`. [14 Keep secrets out of git](14-keep-secrets-out-of-git.md) explains how this works.
 - **Secrets travel in person or by direct message,** never through GitHub.
-- **If a secret is committed, it is burnt.** Removing it from the file does not remove it from the history. Tell your instructor straight away and follow guide 15, Part 5: the secret is revoked first, and tidied up second.
+- **If a secret is committed, it is burnt.** Removing it from the file does not remove it from the history. Tell your instructor straight away and follow guide 14, Part 5: the secret is revoked first, and tidied up second.
 
 ## If something goes wrong
 
 **Django stops with `DJANGO_SECRET_KEY is not set`.** Django cannot find your key. Check that `.env` is in the same folder as `manage.py` (Step 1), that it is called exactly `.env` (not `.env.txt` or `env`), and that the `DJANGO_SECRET_KEY=` line has your key after the equals sign, not the words `your_django_secret_key_here`.
 
-**`cp: cannot stat '.env.example'`.** You are in the wrong folder, or your branch is out of date. Repeat Step 1; if `.env.example` is still missing, bring your branch up to date with `development` ([12 Merge your branch into development](12-merge-your-branch-into-development.md)).
+**`cp: cannot stat '.env.example'`.** You are in the wrong folder, or your branch is out of date. Repeat Step 1; if `.env.example` is still missing, bring your branch up to date with `development` ([16 Merge your branch into development](16-merge-your-branch-into-development.md)).
 
 **`ModuleNotFoundError: No module named 'dotenv'`.** The package that reads `.env` is not installed in your virtual environment. Check that the prompt begins with `(.venv)`, then type `pip install -r requirements.txt` in the folder from Step 1 and press **Enter** or **Return**.
 
@@ -199,17 +198,19 @@ Notice that the lines beginning `# EMAIL_` in `.env.example` stay commented out 
 
 **The site runs but shows no map, or says address lookup is unavailable.** `GOOGLE_API_KEY` is missing, or Django has not read it yet. Check the line in `.env` (Step 10), then stop and restart the development server.
 
-**The map shows "This page can't load Google Maps correctly", or "For development purposes only".** Google refused the key. In the Google Cloud console, check that all three services are enabled (Step 7), that the key's **API restrictions** list them (Step 9), and that the project is linked to your educational credits (guide 04, Step 6). A change can take a few minutes to take effect.
+**The map shows "This page can't load Google Maps correctly", or "For development purposes only".** Google refused the key. In the Google Cloud console, check that all three services are enabled (Step 7), that the key's **API restrictions** list them (Step 9), and that the project is linked to your educational credits (guide 05, Step 6). A change can take a few minutes to take effect.
 
 **No password reset message appears in the terminal.** Check that the lines beginning `EMAIL_` in `.env` still start with `#`; while they do, Django prints messages instead of sending them. Check too that the address you typed belongs to an account on your copy of the site: Django sends nothing for an address it does not know.
 
 **`SMTPAuthenticationError`, or another error mentioning `smtp`.** Your `.env` has email settings switched on. Put a `#` at the start of every line beginning `EMAIL_`, save, and restart the server; messages are then printed in the terminal again.
 
-**GitHub refuses my push, mentioning "push protection" or a secret.** A key is in one of your commits. Do not bypass the warning. Tell your instructor, and follow guide 15, Part 5.
+**GitHub refuses my push, mentioning "push protection" or a secret.** A key is in one of your commits. Do not bypass the warning. Tell your instructor, and follow guide 14, Part 5.
 
 ## What to do next
 
-Make a change and send it to GitHub: [10 Commit and push your changes](10-commit-and-push-your-changes.md).
+Everything the site needs is now in place. Start it, and run its tests: [12 Run the project and its tests](12-run-the-project-and-its-tests.md).
+
+Guide 14 comes back to secrets once you can commit: why this arrangement exists, how to add a new secret to it, and what to do if one is ever committed.
 
 ## Sources
 

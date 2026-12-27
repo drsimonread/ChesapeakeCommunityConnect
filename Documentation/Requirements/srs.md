@@ -91,7 +91,7 @@ The site continues work begun by the capstone class of Fall 2023 and carried on 
 
 ## 3. Requirements Index
 
-Every requirement in sections 4 and 5, with its card on the requirements board. This document does not say how far a requirement has got; its card does ([17 Use the requirements board](../../docs/17-use-the-requirements-board.md)). Keep this table in step with the requirements themselves.
+Every requirement in sections 4 and 5, with its card on the requirements board. This document does not say how far a requirement has got; its card does ([19 Use the requirements board](../../docs/19-use-the-requirements-board.md)). Keep this table in step with the requirements themselves.
 
 | ID | Title | Card |
 |---|---|---|

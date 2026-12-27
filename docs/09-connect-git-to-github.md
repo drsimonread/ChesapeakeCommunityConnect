@@ -1,8 +1,10 @@
-# Connecting Git on Your VM to GitHub
+# Connect Git to GitHub
+
+**Onboarding stage 4 of 7: Git and the repository.** When you finish this guide you will have a key on your VM that GitHub recognises as yours, so that the VM can fetch your team's repository and send your work back.
 
 Before git on your VM can send your work to GitHub (to "push" it), GitHub needs to know that the VM is allowed to act for you. We do that with an SSH "key pair": two matching files, a private key that stays on the VM and a public key that you give to GitHub. When the VM connects, GitHub checks that the two match. No prior technical experience is needed.
 
-Notice that this is a different key from the one on your laptop that lets you log in to the VM. That key opens the door from your laptop to the VM; this one opens the door from the VM to GitHub. A key to your flat is not a key to the office, and you need both.
+Notice that this is a different key from the one on your laptop that lets you log in to the VM (guide 05). That key opens the door from your laptop to the VM; this one opens the door from the VM to GitHub. A key to your flat is not a key to the office, and you need both.
 
 If anything does not go as this guide describes, look in **If something goes wrong** at the bottom of this page. **BEWARE:** marks a trap worth reading before you act; see [00 Start here](00-start-here.md) for what each marker means.
 
@@ -10,8 +12,8 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 You need:
 
-- Git installed and configured on your VM: [07 Install git on your VM](07-install-git-on-your-vm.md).
-- A terminal on your VM (VS Code connected to your VM, then **Ctrl+`**; or Google Cloud's browser terminal, as in guide 07, Step 1).
+- Git installed and configured on your VM: [08 Install git on your VM](08-install-git-on-your-vm.md).
+- A terminal on your VM (VS Code connected to your VM, then **Ctrl+`**; or Google Cloud's browser terminal, as in guide 08, Step 1).
 - Your GitHub account name and password.
 
 ## Part 1: Get a key pair on the VM
@@ -93,7 +95,7 @@ That last part sounds like a failure but is not: it means GitHub recognised you,
 
 ## What to do next
 
-Copy your team's project onto the VM: [09 Clone your team repository](09-clone-your-team-repository.md).
+Copy your team's project onto the VM: [10 Clone your team repository](10-clone-your-team-repository.md).
 
 ## Sources
 
@@ -103,4 +105,4 @@ Copy your team's project onto the VM: [09 Clone your team repository](09-clone-y
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*

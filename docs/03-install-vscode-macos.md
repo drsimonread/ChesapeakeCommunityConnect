@@ -1,8 +1,10 @@
-# Installing VS Code on macOS
+# Install VS Code on macOS
 
-Visual Studio Code (VS Code) is a free code editor from Microsoft, and it is where you will write and run all the code for the team project. This guide installs it on a Mac. No prior technical experience is needed.
+**Onboarding stage 2 of 7: Your accounts and your laptop.** When you finish this guide you will have Visual Studio Code installed on your Mac, in the Dock, and able to update itself.
 
-If your laptop runs Windows, use [02a Install VS Code on Windows](02a-install-vscode-windows.md) instead.
+Visual Studio Code (VS Code) is a free code editor from Microsoft, and it is the window through which you will do all your work on the team project. Notice the word "window": the code itself will live on your VM (guide 05), and VS Code on your laptop is how you see and change it. No prior technical experience is needed.
+
+If your laptop runs Windows, use [03 Install VS Code on Windows](03-install-vscode-windows.md) instead.
 
 If anything does not go as this guide describes, look in **If something goes wrong** at the bottom of this page. **BEWARE:** marks a trap worth reading before you act; see [00 Start here](00-start-here.md) for what each marker means.
 
@@ -79,7 +81,7 @@ This lets you type `code .` in Terminal to open the current folder in VS Code, w
 
 ## What to do next
 
-Add the extensions the course uses: [03 Install the VS Code extensions](03-install-vscode-extensions.md).
+Add the extensions the project uses: [04 Install the VS Code extensions](04-install-vscode-extensions.md).
 
 ## Sources
 
@@ -88,4 +90,4 @@ Add the extensions the course uses: [03 Install the VS Code extensions](03-insta
 
 ---
 
-*Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*
