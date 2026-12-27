@@ -2,7 +2,7 @@
 
 This specification gathers the requirements from the three earlier Software Requirements Specifications (Spring 2024, Spring 2025 and Fall 2026) and the notes of meetings with the client (2023 to 2025) into the course's standard SRS format. It renumbers every requirement (REQ-001 onwards); section 8 is a concordance showing where each one came from, and where each numbered item of the old documents went.
 
-BEWARE: every requirement here has the status Draft (one is Withdrawn). The old documents do not record what the client agreed or what has been tested, so each requirement needs checking with the client and against the site before it moves on. Passages in square brackets are open questions for the client.
+BEWARE: every requirement here starts in the Draft column of the requirements board (one is withdrawn, and its card is closed). The old documents do not record what the client agreed or what has been tested, so each requirement needs checking with the client and against the site before it moves on. Passages in square brackets are open questions for the client.
 
 ## 1. Introduction
 
@@ -91,70 +91,68 @@ The site continues work begun by the capstone class of Fall 2023 and carried on 
 
 ## 3. Requirements Index
 
-Every requirement in sections 4 and 5, with its current status. Keep this table in step with the requirements themselves.
+Every requirement in sections 4 and 5, with its card on the requirements board. This document does not say how far a requirement has got; its card does ([17 Use the requirements board](../../docs/17-use-the-requirements-board.md)). Keep this table in step with the requirements themselves.
 
-| ID | Title | Status |
+| ID | Title | Card |
 |---|---|---|
-| REQ-001 | Map of the Chesapeake region on the home page | Draft |
-| REQ-002 | Pins for approved forums | Draft |
-| REQ-003 | Pin colour shows the project type | Draft |
-| REQ-004 | Description of the chosen pin | Draft |
-| REQ-005 | Several forums at one place | Draft |
-| REQ-006 | Full view of a forum, with its resources | Draft |
-| REQ-007 | Filter pins by tag | Draft |
-| REQ-008 | Filter by who is doing the work and its status | Draft |
-| REQ-009 | Map starts empty until the visitor chooses | Draft |
-| REQ-010 | Search forums | Draft |
-| REQ-011 | Instructions above the map | Draft |
-| REQ-012 | Create a forum | Draft |
-| REQ-013 | Attach pictures, audio or video | Draft |
-| REQ-014 | Say how the contributor is connected to the work | Draft |
-| REQ-015 | Public and private forums | Draft |
-| REQ-016 | Posts within a forum | Draft |
-| REQ-017 | Comments and replies | Draft |
-| REQ-018 | Report a post | Draft |
-| REQ-019 | Suggest a tag, and add your own | Draft |
-| REQ-020 | Reach the site from a QR code | Draft |
-| REQ-021 | List of forums waiting for approval | Draft |
-| REQ-022 | Approve a forum | Draft |
-| REQ-023 | Deny a forum, with a reason | Draft |
-| REQ-024 | Moderators | Draft |
-| REQ-025 | Manage the list of tags | Draft |
-| REQ-026 | Sign up as a contributor | Draft |
-| REQ-027 | Sign in | Draft |
-| REQ-028 | Accept or reject account requests | Draft |
-| REQ-029 | One list of members, with search | Draft |
-| REQ-030 | Edit a member's details | Draft |
-| REQ-031 | Stop a member contributing | Draft |
-| REQ-032 | Confirm a sign-in by email | Draft |
-| REQ-033 | List of contributors | Draft |
-| REQ-034 | Browse contributors by letter | Draft |
-| REQ-035 | Search contributors | Draft |
-| REQ-036 | Contributor profile | Draft |
-| REQ-037 | Explain what a contributor is | Draft |
-| REQ-038 | About page | Draft |
-| REQ-039 | Frequently asked questions | Draft |
-| REQ-040 | Written guide to the map | Draft |
-| REQ-041 | Tutorial video | Draft |
-| REQ-042 | Contact form | Draft |
-| REQ-043 | Menu on every page | Draft |
-| REQ-044 | Logos | Draft |
-| REQ-045 | Export forum data | Draft |
-| REQ-046 | Positive imagery and wording | Draft |
-| REQ-047 | Simple for a new user | Draft |
-| REQ-048 | Works on phones and computers | Draft |
-| REQ-049 | Works in Google Chrome | Draft |
-| REQ-050 | Standalone program | Withdrawn |
-| REQ-051 | Change a forum after it is created | Draft |
-| REQ-052 | Meets WCAG 2.1 at level AA | Draft |
+| REQ-001 | Map of the Chesapeake region on the home page | #253 |
+| REQ-002 | Pins for approved forums | #254 |
+| REQ-003 | Pin colour shows the project type | #255 |
+| REQ-004 | Description of the chosen pin | #256 |
+| REQ-005 | Several forums at one place | #257 |
+| REQ-006 | Full view of a forum, with its resources | #258 |
+| REQ-007 | Filter pins by tag | #259 |
+| REQ-008 | Filter by who is doing the work and its status | #260 |
+| REQ-009 | Map starts empty until the visitor chooses | #261 |
+| REQ-010 | Search forums | #262 |
+| REQ-011 | Instructions above the map | #263 |
+| REQ-012 | Create a forum | #264 |
+| REQ-013 | Attach pictures, audio or video | #265 |
+| REQ-014 | Say how the contributor is connected to the work | #266 |
+| REQ-015 | Public and private forums | #267 |
+| REQ-016 | Posts within a forum | #268 |
+| REQ-017 | Comments and replies | #269 |
+| REQ-018 | Report a post | #270 |
+| REQ-019 | Suggest a tag, and add your own | #271 |
+| REQ-020 | Reach the site from a QR code | #272 |
+| REQ-021 | List of forums waiting for approval | #274 |
+| REQ-022 | Approve a forum | #275 |
+| REQ-023 | Deny a forum, with a reason | #276 |
+| REQ-024 | Moderators | #277 |
+| REQ-025 | Manage the list of tags | #278 |
+| REQ-026 | Sign up as a contributor | #279 |
+| REQ-027 | Sign in | #280 |
+| REQ-028 | Accept or reject account requests | #281 |
+| REQ-029 | One list of members, with search | #282 |
+| REQ-030 | Edit a member's details | #283 |
+| REQ-031 | Stop a member contributing | #284 |
+| REQ-032 | Confirm a sign-in by email | #285 |
+| REQ-033 | List of contributors | #286 |
+| REQ-034 | Browse contributors by letter | #287 |
+| REQ-035 | Search contributors | #288 |
+| REQ-036 | Contributor profile | #289 |
+| REQ-037 | Explain what a contributor is | #290 |
+| REQ-038 | About page | #291 |
+| REQ-039 | Frequently asked questions | #292 |
+| REQ-040 | Written guide to the map | #293 |
+| REQ-041 | Tutorial video | #294 |
+| REQ-042 | Contact form | #295 |
+| REQ-043 | Menu on every page | #296 |
+| REQ-044 | Logos | #297 |
+| REQ-045 | Export forum data | #298 |
+| REQ-046 | Positive imagery and wording | #300 |
+| REQ-047 | Simple for a new user | #301 |
+| REQ-048 | Works on phones and computers | #302 |
+| REQ-049 | Works in Google Chrome | #303 |
+| REQ-050 | Standalone program | #304 |
+| REQ-051 | Change a forum after it is created | #273 |
+| REQ-052 | Meets WCAG 2.1 at level AA | #299 |
 
 ## 4. Functional Requirements
 
 ### 4.1 The map
 
 #### REQ-001: Map of the Chesapeake region on the home page
-
-**Status:** Draft
 
 **Statement:** A visitor sees an interactive map of the Chesapeake region on the home page.
 
@@ -169,13 +167,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.1, 2.1.1.3; client meeting, Sept. 18, 2023.
 
-**Issues:** None yet.
+**Issues:** Card #253. None yet to build it.
 
 **Tests:** `Tests/Map/test_req_001_map_on_home_page.py`; manual check M-001-3 in `Tests/manual-checks.md`.
 
 #### REQ-002: Pins for approved forums
-
-**Status:** Draft
 
 **Statement:** The map shows a pin at the location of every approved forum.
 
@@ -189,13 +185,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.4, 2.2.7.1; client meeting, Sept. 18, 2023.
 
-**Issues:** None yet.
+**Issues:** Card #254. None yet to build it.
 
 **Tests:** `Tests/Map/test_req_002_pins_for_approved_forums.py`; manual check M-002-3 in `Tests/manual-checks.md`.
 
 #### REQ-003: Pin colour shows the project type
-
-**Status:** Draft
 
 **Statement:** Each pin's colour shows its forum's project type.
 
@@ -210,13 +204,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.5; client meeting, Sept. 18, 2023; client meeting, Nov. 18, 2025.
 
-**Issues:** #226 (C-4.2).
+**Issues:** Card #255. Built by: #226 (C-4.2).
 
 **Tests:** `Tests/Map/test_req_003_pin_colour_shows_project_type.py`; manual checks M-003-1, M-003-2, M-046-1 in `Tests/manual-checks.md`.
 
 #### REQ-004: Description of the chosen pin
-
-**Status:** Draft
 
 **Statement:** A visitor who chooses a pin sees a short description of its forum beside or below the map.
 
@@ -230,13 +222,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.6; client meeting, Oct. 16, 2023; client meeting, March 4, 2024.
 
-**Issues:** #227 (C-4.3).
+**Issues:** Card #256. Built by: #227 (C-4.3).
 
 **Tests:** `Tests/Map/test_req_004_description_of_chosen_pin.py`; manual checks M-004-2, M-004-3 in `Tests/manual-checks.md`.
 
 #### REQ-005: Several forums at one place
-
-**Status:** Draft
 
 **Statement:** A visitor who chooses a place with several forums sees the most recent first and can open the rest.
 
@@ -250,13 +240,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.2.6; team meeting notes, Oct. 4, 2023; client meeting, Oct. 16, 2023.
 
-**Issues:** None yet.
+**Issues:** Card #257. None yet to build it.
 
 **Tests:** `Tests/Map/test_req_005_several_forums_at_one_place.py`; manual checks M-005-1, M-005-2, M-005-3 in `Tests/manual-checks.md`.
 
 #### REQ-006: Full view of a forum, with its resources
-
-**Status:** Draft
 
 **Statement:** A visitor can open a forum's full page from the map, and return to the map from it.
 
@@ -271,13 +259,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.7; client meeting, Sept. 18, 2023; client meeting, March 4, 2024.
 
-**Issues:** #227 (C-4.3).
+**Issues:** Card #258. Built by: #227 (C-4.3).
 
 **Tests:** `Tests/Map/test_req_006_full_view_of_a_forum.py`; manual checks M-006-2, M-006-3, M-006-4 in `Tests/manual-checks.md`.
 
 #### REQ-007: Filter pins by tag
-
-**Status:** Draft
 
 **Statement:** A visitor can choose tags to show only the pins of forums with those tags.
 
@@ -292,13 +278,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.2, 2.2.2.1; client meeting, Sept. 18, 2023; client meeting, Nov. 18, 2025.
 
-**Issues:** #225 (C-4.1), #228 (C-4.5).
+**Issues:** Card #259. Built by: #225 (C-4.1), #228 (C-4.5).
 
 **Tests:** `Tests/Map/test_req_007_filter_pins_by_tag.py`.
 
 #### REQ-008: Filter by who is doing the work and its status
-
-**Status:** Draft
 
 **Statement:** A visitor can filter pins by whether the work is an individual's or an organisation's, and by whether it is active, inactive or finished.
 
@@ -311,13 +295,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.2.2; client meeting, Oct. 16, 2023.
 
-**Issues:** None yet.
+**Issues:** Card #260. None yet to build it.
 
 **Tests:** `Tests/Map/test_req_008_filter_by_type_and_status.py`.
 
 #### REQ-009: Map starts empty until the visitor chooses
-
-**Status:** Draft
 
 **Statement:** The map opens with no pins, and the visitor chooses what to see.
 
@@ -329,13 +311,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** team meeting notes, Oct. 4, 2023; client meeting, Oct. 16, 2023.
 
-**Issues:** None yet.
+**Issues:** Card #261. None yet to build it.
 
 **Tests:** `Tests/Map/test_req_009_map_starts_empty.py`.
 
 #### REQ-010: Search forums
-
-**Status:** Draft
 
 **Statement:** A visitor can search the forums by words in them.
 
@@ -349,13 +329,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Nov. 18, 2025; client meeting, Sept. 23, 2024.
 
-**Issues:** #229 (C-4.6).
+**Issues:** Card #262. Built by: #229 (C-4.6).
 
 **Tests:** `Tests/Map/test_req_010_search_forums.py`.
 
 #### REQ-011: Instructions above the map
-
-**Status:** Draft
 
 **Statement:** The map page shows short instructions for using the map, above it.
 
@@ -368,15 +346,13 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Nov. 18, 2025.
 
-**Issues:** #34 (C-4.4).
+**Issues:** Card #263. Built by: #34 (C-4.4).
 
 **Tests:** `Tests/Map/test_req_011_instructions_above_the_map.py`; manual check M-011-1 in `Tests/manual-checks.md`.
 
 ### 4.2 Contributing: forums, posts and comments
 
 #### REQ-012: Create a forum
-
-**Status:** Draft
 
 **Statement:** A signed-in contributor can submit a forum describing a piece of work at a place.
 
@@ -394,13 +370,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.1.1, 2.2.1.2, 2.2.1.3, 2.2.1.4, 2.2.4.7; client meeting, Sept. 18, 2023; client meeting, March 4, 2024; client meeting, Sept. 23, 2024; criterion 7 found by test, December 2026.
 
-**Issues:** #219 (C-2.8), #244 (tests for C-2.8).
+**Issues:** Card #264. Built by: #219 (C-2.8), #244 (tests for C-2.8).
 
 **Tests:** `Tests/Contributing/test_req_012_create_a_forum.py`; manual check M-012-3 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-013: Attach pictures, audio or video
-
-**Status:** Draft
 
 **Statement:** A contributor can attach audio or visual files to a forum.
 
@@ -416,13 +390,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.1.5; client meeting, Sept. 18, 2023; client meeting, Sept. 23, 2024; client meeting, Nov. 18, 2025; criterion 5 found by test, December 2026.
 
-**Issues:** #187 (C-2.3), #249 (tests for C-6.7).
+**Issues:** Card #265. Built by: #187 (C-2.3), #249 (tests for C-6.7).
 
 **Tests:** `Tests/Contributing/test_req_013_attach_media.py`.
 
 #### REQ-014: Say how the contributor is connected to the work
-
-**Status:** Draft
 
 **Statement:** A contributor marks each forum to say whether they are the people doing the work or are reporting it on their behalf, with consent.
 
@@ -436,13 +408,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Oct. 16, 2023; client meeting, Sept. 23, 2024.
 
-**Issues:** #216 (C-2.5).
+**Issues:** Card #266. Built by: #216 (C-2.5).
 
 **Tests:** `Tests/Contributing/test_req_014_connection_to_the_work.py`.
 
 #### REQ-015: Public and private forums
-
-**Status:** Draft
 
 **Statement:** A contributor marks each forum public or private; a private forum's posts and comments are seen only by contributors given access.
 
@@ -458,13 +428,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Sept. 23, 2024.
 
-**Issues:** #215 (C-2.4).
+**Issues:** Card #267. Built by: #215 (C-2.4).
 
 **Tests:** `Tests/Contributing/test_req_015_public_and_private_forums.py`.
 
 #### REQ-016: Posts within a forum
-
-**Status:** Draft
 
 **Statement:** A contributor with access to a forum can add posts to it.
 
@@ -478,13 +446,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Sept. 23, 2024.
 
-**Issues:** #217 (C-2.6).
+**Issues:** Card #268. Built by: #217 (C-2.6).
 
 **Tests:** `Tests/Contributing/test_req_016_posts_within_a_forum.py`.
 
 #### REQ-017: Comments and replies
-
-**Status:** Draft
 
 **Statement:** A contributor can comment on a post and reply to another comment.
 
@@ -499,13 +465,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.4.8; client meeting, Sept. 23, 2024; client meeting, Sept. 18, 2023; client meeting, Oct. 16, 2023.
 
-**Issues:** None yet.
+**Issues:** Card #269. None yet to build it.
 
 **Tests:** `Tests/Contributing/test_req_017_comments_and_replies.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-018: Report a post
-
-**Status:** Draft
 
 **Statement:** A user can report a post, giving a reason.
 
@@ -521,13 +485,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.4.9; criterion 5 found by test, December 2026.
 
-**Issues:** #222 (C-3.2), #245 (tests for C-3.2).
+**Issues:** Card #270. Built by: #222 (C-3.2), #245 (tests for C-3.2).
 
 **Tests:** `Tests/Contributing/test_req_018_report_a_post.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-019: Suggest a tag, and add your own
-
-**Status:** Draft
 
 **Statement:** A contributor can suggest a new tag for the site's list, and add tags of their own to a post.
 
@@ -542,13 +504,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Sept. 18, 2023; client meeting, March 4, 2024; client meeting, Sept. 23, 2024.
 
-**Issues:** #218 (C-2.7).
+**Issues:** Card #271. Built by: #218 (C-2.7).
 
 **Tests:** `Tests/Contributing/test_req_019_suggest_a_tag.py`.
 
 #### REQ-020: Reach the site from a QR code
-
-**Status:** Draft
 
 **Statement:** A person can reach the site, and the page for contributing, by scanning a QR code.
 
@@ -561,13 +521,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.4.6; client meeting, Sept. 18, 2023.
 
-**Issues:** None yet.
+**Issues:** Card #272. None yet to build it.
 
 **Tests:** `Tests/Contributing/test_req_020_qr_codes.py`; manual checks M-020-1, M-020-2 in `Tests/manual-checks.md`.
 
 #### REQ-051: Change a forum after it is created
-
-**Status:** Draft
 
 **Statement:** A contributor can change or delete a forum they created, and a change is reviewed as a new forum is.
 
@@ -582,15 +540,13 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** The site as built; found by test, December 2026. No earlier document asks for it.
 
-**Issues:** #213 (C-2.1), #242 (tests for C-2.1), #214 (C-2.2), #243 (tests for C-2.2).
+**Issues:** Card #273. Built by: #213 (C-2.1), #242 (tests for C-2.1), #214 (C-2.2), #243 (tests for C-2.2).
 
 **Tests:** None yet; asked for in #242, #243.
 
 ### 4.3 Moderation
 
 #### REQ-021: List of forums waiting for approval
-
-**Status:** Draft
 
 **Statement:** A moderator or administrator can see the forums waiting for approval.
 
@@ -604,13 +560,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.5.3; client meeting, Sept. 18, 2023; client meeting, Sept. 23, 2024.
 
-**Issues:** #231 (C-5.1).
+**Issues:** Card #274. Built by: #231 (C-5.1).
 
 **Tests:** `Tests/Moderation/test_req_021_forums_waiting_for_approval.py`.
 
 #### REQ-022: Approve a forum
-
-**Status:** Draft
 
 **Statement:** A moderator or administrator can approve a pending forum, which publishes it.
 
@@ -623,13 +577,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.3.1, 2.2.3.2; client meeting, Sept. 23, 2024.
 
-**Issues:** #221 (C-3.1).
+**Issues:** Card #275. Built by: #221 (C-3.1).
 
 **Tests:** `Tests/Moderation/test_req_022_approve_a_forum.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-023: Deny a forum, with a reason
-
-**Status:** Draft
 
 **Statement:** A moderator or administrator can deny a pending forum, giving a reason.
 
@@ -645,13 +597,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.3.3, 2.2.3.4; client meeting, March 4, 2024; client meeting, Sept. 23, 2024.
 
-**Issues:** #221 (C-3.1).
+**Issues:** Card #276. Built by: #221 (C-3.1).
 
 **Tests:** `Tests/Moderation/test_req_023_deny_a_forum.py`.
 
 #### REQ-024: Moderators
-
-**Status:** Draft
 
 **Statement:** An administrator can make a contributor a moderator, who can approve and deny forums and give access to private forums.
 
@@ -664,13 +614,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Sept. 23, 2024.
 
-**Issues:** None yet.
+**Issues:** Card #277. None yet to build it.
 
 **Tests:** `Tests/Moderation/test_req_024_moderators.py`.
 
 #### REQ-025: Manage the list of tags
-
-**Status:** Draft
 
 **Statement:** An administrator can add a tag to the site's list.
 
@@ -684,15 +632,13 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.5.8; client meeting, Sept. 23, 2024.
 
-**Issues:** #231 (C-5.1).
+**Issues:** Card #278. Built by: #231 (C-5.1).
 
 **Tests:** `Tests/Moderation/test_req_025_manage_the_list_of_tags.py`.
 
 ### 4.4 Accounts
 
 #### REQ-026: Sign up as a contributor
-
-**Status:** Draft
 
 **Statement:** A visitor can ask for a contributor account.
 
@@ -707,13 +653,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.2.2, 2.2.4.2; client meeting, Oct. 16, 2023.
 
-**Issues:** #231 (C-5.1).
+**Issues:** Card #279. Built by: #231 (C-5.1).
 
 **Tests:** `Tests/Accounts/test_req_026_sign_up_as_a_contributor.py`.
 
 #### REQ-027: Sign in
-
-**Status:** Draft
 
 **Statement:** A contributor can sign in with their username and password.
 
@@ -727,13 +671,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.2.1, 2.2.4.1; team meeting notes, Oct. 4, 2023.
 
-**Issues:** #231 (C-5.1).
+**Issues:** Card #280. Built by: #231 (C-5.1).
 
 **Tests:** `Tests/Accounts/test_req_027_sign_in.py`; browser tests in `Tests/Browser/test_browser_journeys.py`.
 
 #### REQ-028: Accept or reject account requests
-
-**Status:** Draft
 
 **Statement:** An administrator can accept or reject each request for a contributor account.
 
@@ -748,13 +690,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.5.1, 2.2.5.2, 2.1.5.4; client meeting, March 4, 2024.
 
-**Issues:** #209 (C-1.5), #231 (C-5.1).
+**Issues:** Card #281. Built by: #209 (C-1.5), #231 (C-5.1).
 
 **Tests:** `Tests/Accounts/test_req_028_accept_or_reject_account_requests.py`.
 
 #### REQ-029: One list of members, with search
-
-**Status:** Draft
 
 **Statement:** An administrator can see every member in one list, with their membership type, and search it.
 
@@ -767,13 +707,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.5.5, 2.2.3.5; client meeting, Nov. 18, 2025.
 
-**Issues:** #210 (C-1.6), #231 (C-5.1).
+**Issues:** Card #282. Built by: #210 (C-1.6), #231 (C-5.1).
 
 **Tests:** `Tests/Accounts/test_req_029_list_of_members_with_search.py`.
 
 #### REQ-030: Edit a member's details
-
-**Status:** Draft
 
 **Statement:** An administrator can change a member's details.
 
@@ -786,13 +724,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.5.7.
 
-**Issues:** #231 (C-5.1).
+**Issues:** Card #283. Built by: #231 (C-5.1).
 
 **Tests:** `Tests/Accounts/test_req_030_edit_a_members_details.py`.
 
 #### REQ-031: Stop a member contributing
-
-**Status:** Draft
 
 **Statement:** An administrator can ban a member, which keeps the account but stops it posting.
 
@@ -809,13 +745,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.5.6, 2.2.3.6; client meeting, March 4, 2024; criteria 5 and 6 found by test, December 2026.
 
-**Issues:** #110 (C-1.1), #239 (tests for C-1.1), #206 (C-1.2), #240 (tests for C-1.2).
+**Issues:** Card #284. Built by: #110 (C-1.1), #239 (tests for C-1.1), #206 (C-1.2), #240 (tests for C-1.2).
 
 **Tests:** `Tests/Accounts/test_req_031_stop_a_member_contributing.py`; manual check M-031-1 in `Tests/manual-checks.md`.
 
 #### REQ-032: Confirm a sign-in by email
-
-**Status:** Draft
 
 **Statement:** A contributor confirms each sign-in through a link sent to their email address.
 
@@ -827,15 +761,13 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, Nov. 18, 2025.
 
-**Issues:** None yet.
+**Issues:** Card #285. None yet to build it.
 
 **Tests:** `Tests/Accounts/test_req_032_confirm_a_sign_in_by_email.py`.
 
 ### 4.5 The contributors page
 
 #### REQ-033: List of contributors
-
-**Status:** Draft
 
 **Statement:** A visitor can see a list of the registered contributors, each with a name and mission statement.
 
@@ -849,13 +781,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.2.5, 2.2.4.5; client meeting, Oct. 16, 2023.
 
-**Issues:** #206 (C-1.2), #240 (tests for C-1.2), #208 (C-1.4), #211 (C-1.7).
+**Issues:** Card #286. Built by: #206 (C-1.2), #240 (tests for C-1.2), #208 (C-1.4), #211 (C-1.7).
 
 **Tests:** `Tests/ContributorsPage/test_req_033_list_of_contributors.py`.
 
 #### REQ-034: Browse contributors by letter
-
-**Status:** Draft
 
 **Statement:** A visitor can jump to the contributors whose names begin with a chosen letter.
 
@@ -869,13 +799,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.2.3, 2.2.4.3; client meeting, Nov. 18, 2025.
 
-**Issues:** None yet.
+**Issues:** Card #287. None yet to build it.
 
 **Tests:** `Tests/ContributorsPage/test_req_034_browse_contributors_by_letter.py`; browser tests in `Tests/Browser/test_browser_layout.py`.
 
 #### REQ-035: Search contributors
-
-**Status:** Draft
 
 **Statement:** A visitor can search the contributors by name.
 
@@ -888,13 +816,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.2.4, 2.2.4.4.
 
-**Issues:** None yet.
+**Issues:** Card #288. None yet to build it.
 
 **Tests:** `Tests/ContributorsPage/test_req_035_search_contributors.py`.
 
 #### REQ-036: Contributor profile
-
-**Status:** Draft
 
 **Statement:** A contributor has a profile that says who they are, what they can offer, what they need and what they would like to learn.
 
@@ -910,13 +836,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** team meeting notes, Oct. 4, 2023; client meeting, March 4, 2024; criterion 5 found by test, December 2026.
 
-**Issues:** #207 (C-1.3), #241 (tests for C-1.3), #211 (C-1.7).
+**Issues:** Card #289. Built by: #207 (C-1.3), #241 (tests for C-1.3), #211 (C-1.7).
 
 **Tests:** `Tests/ContributorsPage/test_req_036_contributor_profile.py`.
 
 #### REQ-037: Explain what a contributor is
-
-**Status:** Draft
 
 **Statement:** The contributors page explains what a contributor is and why to become one.
 
@@ -928,15 +852,13 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** contributor page text from the client, Dec. 2025; client meeting, Oct. 16, 2023.
 
-**Issues:** #231 (C-5.1).
+**Issues:** Card #290. Built by: #231 (C-5.1).
 
 **Tests:** `Tests/ContributorsPage/test_req_037_explain_what_a_contributor_is.py`; manual check M-037-1 in `Tests/manual-checks.md`.
 
 ### 4.6 Information pages and navigation
 
 #### REQ-038: About page
-
-**Status:** Draft
 
 **Statement:** A visitor can read an About page giving the site's mission, its story, who is involved and whom it serves.
 
@@ -952,13 +874,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.4.1, 2.1.4.2, 2.1.4.3, 2.1.4.4; client meeting, Nov. 18, 2025; text for the site, April 10, 2024.
 
-**Issues:** #232 (C-5.2).
+**Issues:** Card #291. Built by: #232 (C-5.2).
 
 **Tests:** `Tests/InformationPages/test_req_038_about_page.py`; manual checks M-038-1, M-038-2, M-038-4 in `Tests/manual-checks.md`.
 
 #### REQ-039: Frequently asked questions
-
-**Status:** Draft
 
 **Statement:** A visitor can read answers to frequently asked questions on the help page.
 
@@ -971,13 +891,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.3.1; client meeting, Nov. 18, 2025.
 
-**Issues:** None yet.
+**Issues:** Card #292. None yet to build it.
 
 **Tests:** `Tests/InformationPages/test_req_039_frequently_asked_questions.py`; manual check M-039-2 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_help_page.py`.
 
 #### REQ-040: Written guide to the map
-
-**Status:** Draft
 
 **Statement:** A visitor can read the steps for using the map on the help page.
 
@@ -989,13 +907,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.3.3.
 
-**Issues:** #34 (C-4.4).
+**Issues:** Card #293. Built by: #34 (C-4.4).
 
 **Tests:** `Tests/InformationPages/test_req_040_written_guide_to_the_map.py`.
 
 #### REQ-041: Tutorial video
-
-**Status:** Draft
 
 **Statement:** A visitor can watch a short tutorial on the help page.
 
@@ -1009,13 +925,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.3.2; client meeting, Nov. 18, 2025.
 
-**Issues:** #136 (C-6.5).
+**Issues:** Card #294. Built by: #136 (C-6.5).
 
 **Tests:** `Tests/InformationPages/test_req_041_tutorial_video.py`; manual check M-041-1 in `Tests/manual-checks.md`.
 
 #### REQ-042: Contact form
-
-**Status:** Draft
 
 **Statement:** A visitor can send a message to the administrators through a contact form.
 
@@ -1030,13 +944,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.6.1, 2.1.6.2, 2.1.6.3, 2.2.8.1, 2.2.8.2, 2.2.8.3, 2.2.8.4; client meeting, Nov. 18, 2025.
 
-**Issues:** None yet.
+**Issues:** Card #295. None yet to build it.
 
 **Tests:** `Tests/InformationPages/test_req_042_contact_form.py`; browser tests in `Tests/Browser/test_browser_help_page.py`.
 
 #### REQ-043: Menu on every page
-
-**Status:** Draft
 
 **Statement:** A visitor can reach the main pages from a menu on every page.
 
@@ -1049,13 +961,11 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.2.6.1.
 
-**Issues:** #231 (C-5.1).
+**Issues:** Card #296. Built by: #231 (C-5.1).
 
 **Tests:** `Tests/InformationPages/test_req_043_menu_on_every_page.py`; browser tests in `Tests/Browser/test_browser_layout.py`.
 
 #### REQ-044: Logos
-
-**Status:** Draft
 
 **Statement:** Every page shows the site's logo and the St. Mary's College of Maryland logo.
 
@@ -1070,15 +980,13 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** SRS Fall 2026 2.1.1.8, 2.1.3.4, 2.1.4.5, 2.1.7.1; SRS Spring 2024 2.1.2.6; criterion 4 found by test, December 2026.
 
-**Issues:** #137 (C-5.3), #246 (tests for C-5.3), #233 (C-5.4).
+**Issues:** Card #297. Built by: #137 (C-5.3), #246 (tests for C-5.3), #233 (C-5.4).
 
 **Tests:** `Tests/InformationPages/test_req_044_logos.py`; manual check M-044-1 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_layout.py`.
 
 ### 4.7 Exporting data
 
 #### REQ-045: Export forum data
-
-**Status:** Draft
 
 **Statement:** An administrator can export the forums' details as a file.
 
@@ -1091,7 +999,7 @@ Every requirement in sections 4 and 5, with its current status. Keep this table 
 
 **Source:** client meeting, March 4, 2024.
 
-**Issues:** #223 (C-3.3).
+**Issues:** Card #298. Built by: #223 (C-3.3).
 
 **Tests:** `Tests/ExportingData/test_req_045_export_forum_data.py`.
 
@@ -1111,8 +1019,6 @@ None yet.
 
 #### REQ-052: Meets WCAG 2.1 at level AA
 
-**Status:** Draft
-
 **Statement:** Every page meets the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.
 
 **Reason:** Section 2.4 makes WCAG 2.1 AA a constraint on every page. These criteria are the parts of it a test can check, and the parts the site is known to miss.
@@ -1128,7 +1034,7 @@ None yet.
 
 **Source:** Section 2.4; WCAG 2.1; open issues A11Y-01 to A11Y-15; an automatic check of every page, December 2026.
 
-**Issues:** #127 (C-6.1), #247 (tests for C-6.1), #129 (C-6.3), #128 (C-6.4), #248 (tests for C-6.4), #235 (C-6.6), #133 (C-6.7), #249 (tests for C-6.7), #141 (C-6.8), #250 (tests for C-6.8), #130 (C-6.9).
+**Issues:** Card #299. Built by: #127 (C-6.1), #247 (tests for C-6.1), #129 (C-6.3), #128 (C-6.4), #248 (tests for C-6.4), #235 (C-6.6), #133 (C-6.7), #249 (tests for C-6.7), #141 (C-6.8), #250 (tests for C-6.8), #130 (C-6.9).
 
 **Tests:** None yet; asked for in #247, #248, #250.
 
@@ -1139,8 +1045,6 @@ None yet.
 ### 5.5 Usability, content and compatibility
 
 #### REQ-046: Positive imagery and wording
-
-**Status:** Draft
 
 **Statement:** The site's own images and wording are positive: about solutions and community, not conflict.
 
@@ -1154,13 +1058,11 @@ None yet.
 
 **Source:** SRS Fall 2026, section 1.1; client meeting, Sept. 18, 2023.
 
-**Issues:** None yet.
+**Issues:** Card #300. None yet to build it.
 
 **Tests:** `Tests/NonFunctional/test_req_046_positive_imagery_and_wording.py`; manual checks M-046-1, M-046-2 in `Tests/manual-checks.md`.
 
 #### REQ-047: Simple for a new user
-
-**Status:** Draft
 
 **Statement:** A new user can filter the map, read a pin and submit a forum without instruction.
 
@@ -1172,13 +1074,11 @@ None yet.
 
 **Source:** SRS Fall 2026, section 1.2; client meeting, Sept. 18, 2023.
 
-**Issues:** None yet.
+**Issues:** Card #301. None yet to build it.
 
 **Tests:** `Tests/NonFunctional/test_req_047_simple_for_a_new_user.py`.
 
 #### REQ-048: Works on phones and computers
-
-**Status:** Draft
 
 **Statement:** The site works on phones as well as laptop and desktop computers.
 
@@ -1192,13 +1092,11 @@ None yet.
 
 **Source:** SRS Fall 2026 3.1.1, 3.1.2, 3.1.3, 3.2.1, 3.2.2; client meeting, Sept. 18, 2023.
 
-**Issues:** #138 (C-6.2).
+**Issues:** Card #302. Built by: #138 (C-6.2).
 
 **Tests:** `Tests/NonFunctional/test_req_048_works_on_phones_and_computers.py`; manual checks M-048-2, M-048-3 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_layout.py`.
 
 #### REQ-049: Works in Google Chrome
-
-**Status:** Draft
 
 **Statement:** The site works in the current version of Google Chrome.
 
@@ -1211,7 +1109,7 @@ None yet.
 
 **Source:** SRS Fall 2026 6.1; client meeting, Sept. 18, 2023.
 
-**Issues:** None yet.
+**Issues:** Card #303. None yet to build it.
 
 **Tests:** `Tests/NonFunctional/test_req_049_works_in_google_chrome.py`; manual check M-049-1 in `Tests/manual-checks.md`; browser tests in `Tests/Browser/test_browser_script_errors.py`.
 
@@ -1232,8 +1130,6 @@ Requirements the client no longer wants stay in the document, moved here with th
 
 #### REQ-050: Standalone program
 
-**Status:** Withdrawn
-
 **Statement:** "The program shall run standalone, not interacting with a network in any manner."
 
 **Reason:** Carried in every SRS since Spring 2024, apparently from a template for desktop software.
@@ -1246,7 +1142,7 @@ Requirements the client no longer wants stay in the document, moved here with th
 
 **Source:** SRS Fall 2026 4.1.
 
-**Issues:** None yet.
+**Issues:** Card #304. None yet to build it.
 
 **Tests:** None (withdrawn); `Tests/Withdrawn/test_req_050_standalone_program.py` keeps its place in the list.
 

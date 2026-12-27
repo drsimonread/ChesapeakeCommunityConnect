@@ -51,6 +51,7 @@ If you are not sure which team you are on, ask your instructor before guide 09.
 | [14 Training resources](14-training-resources.md) | Tutorials for HTML, CSS, JavaScript, Python, Django and git | Web browser, and your VM |
 | [15 Keep secrets out of git](15-keep-secrets-out-of-git.md) | How the `.env` arrangement from guide 09a works and how to add a new secret to it; GitHub Secrets and their drawbacks; what to do after committing a secret | Your VM |
 | [16 Check your progress](16-check-your-progress.md) | Runs `check-my-progress.py` to see the record your instructor assesses: your commits, branches and issues over any range of dates | Your VM |
+| [17 Use the requirements board](17-use-the-requirements-board.md) | Shows how far each requirement has got, on a kanban board in GitHub Projects: how to read it, move a card, and add a card for a new requirement. |
 
 Start guide 01 first, even though nothing else depends on it yet: GitHub's student verification can take several days, and you can carry on with the other guides while you wait.
 
