@@ -10,7 +10,9 @@ Writing a full specification before anyone writes code wastes most of a semester
 
 ## Iterations
 
-The semester is divided into two-week "iterations": short, fixed periods of work that each end with something that runs. Both teams keep the same calendar.
+The semester is divided into two-week "iterations": short, fixed periods of work that each end with something that runs. Both teams keep the same calendar, and each iteration runs from a Monday to a Monday.
+
+Class time is the team's "core hours": the only time the whole team is in one room. It is for what needs the team (planning, stand-ups, reviews, untangling a merge). Most of your building, testing and writing happens outside class, in your own time.
 
 | When in the iteration | What happens |
 |---|---|
@@ -29,7 +31,7 @@ Every student is a developer. On top of that, each team has three leads, and the
 |---|---|
 | Requirements lead | Writes the requirements and keeps the specification consistent |
 | QA lead | Is the team's liaison with the client. Keeps the acceptance test plan, writes the acceptance tests before a requirement is built and checks it after |
-| Release manager | Leads the development work: runs iteration planning, checks that work is progressing, keeps `development` working and makes each release |
+| Project lead | Leads the development work: runs iteration planning, checks that work is progressing, keeps `development` working and makes each release |
 | Developer (everyone) | Takes issues, builds them on a branch, merges into `development`, and keeps the unit tests for their own code |
 
 "QA" is quality assurance: the people whose job is to find out whether the software does what was asked.
@@ -46,7 +48,7 @@ Here is the journey of one piece of work, and the guide that covers each step.
 6. You make a branch named for the issue, build the change with its unit tests, commit and push (guides 13 and 17).
 7. You merge your branch into `development` yourself (guide 16). The rule is "You break it, you fix it."
 8. The acceptance tests now pass, and the QA lead moves the card on.
-9. At a release, the release manager merges `development` into `main`, and the QA lead shows the release to the client.
+9. At a release, the project lead merges `development` into `main`, and the QA lead shows the release to the client.
 
 ## The ground rules
 
@@ -83,9 +85,23 @@ An issue is "done" when all of these are true:
 
 Everybody gets stuck. Simon says: say so early; a stall that is mentioned at a stand-up costs a day, and one that is hidden costs an iteration. If you cannot finish an issue, hand it on quietly: take your name off it and add a note saying where the work stands and which branch holds it (guide 18 shows how). Handing work on promptly is not a fault.
 
-## What you write each week
+## How your work is seen
 
-Each developer writes a short weekly report: what you did, what you will do next and what is in your way. The leads write their own. Your instructor will tell you where to hand it in.
+At the end of each iteration, your instructor assesses what you contributed to it, and starts from the record you have left in the repository: your commits on every branch, whether they have reached `development`, and the issues you opened, closed, were assigned or commented on. You can see that same record whenever you like. In a terminal on your VM, in the top folder of your team's repository, type the following, with your own GitHub username in place of `sread`, and press **Enter** or **Return**:
+
+```
+python3 docs/check-my-progress.py --login sread
+```
+
+It shows the last two weeks, changes nothing, and lists anything that does not follow the team's routine, such as finished work that has not been merged. [21 Check your progress](21-check-your-progress.md) explains how to choose an iteration's dates and how to read the report.
+
+Simon says: run it a day or two before each iteration ends, not on the last evening. Work that is missing from the report is missing from what your instructor sees, and a day is enough to put most of it right.
+
+Every four weeks, each member of the team also gives a "progress presentation" in class. It is assessed only on your presentation skills, not on how much progress you have to report; your progress is what the record above shows.
+
+## What you write each iteration
+
+Each developer writes a short bi-weekly report, due on the Monday an iteration ends: what you did in the iteration, what you will do next and what is in your way. The leads write their own. Your instructor will tell you where to hand it in.
 
 ## What to do next
 

@@ -85,7 +85,7 @@ Code is only half of where the team's work lives. The other half is on GitHub: t
 2. Open the issue you are working on, and read anything added since your last session. A teammate may have answered a question or changed what is wanted.
 3. Click **Projects**, then your team's requirements board.
 4. Find the card for the requirement your issue serves (the issue's description names it, for example `REQ-012`).
-5. Check that the card is in the **In progress** column. If it is still in **Ready**, the team has not chosen it for this iteration: ask your release manager before you build it.
+5. Check that the card is in the **In progress** column. If it is still in **Ready**, the team has not chosen it for this iteration: ask your project lead before you build it.
 
 Full instructions: [18 Take your first issue](18-take-your-first-issue.md) and [19 Use the requirements board](19-use-the-requirements-board.md).
 
@@ -166,6 +166,8 @@ It takes a minute, and it means that anyone (you, next week, included) can pick 
 3. Check that the latest commit shown above the file list is your last commit message, made a few minutes ago.
 
 This is exactly what your instructor sees. If it is there, your session's work is safe and visible.
+
+Notice that this shows one branch. To see the whole record your instructor assesses at the end of an iteration (all your commits, branches and issues), type `python3 docs/check-my-progress.py --login` followed by a space and your GitHub username, in the terminal, and press **Enter** or **Return**. Do it in your last session or two of each iteration; [21 Check your progress](21-check-your-progress.md) explains the report.
 
 ### Step 16: Close the connection
 
