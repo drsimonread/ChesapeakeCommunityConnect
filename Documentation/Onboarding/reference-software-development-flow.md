@@ -10,7 +10,7 @@ Both semesters are divided into two-week "iterations" (short, fixed periods of w
 
 | Weeks | COSC 401 (first semester) | COSC 402 (second semester) |
 |---|---|---|
-| 1 to 2 | Iteration 0: onboarding (the guides in `docs`), learn the inherited system, baseline the specification | Iteration 0: re-establish the environment, review the spring plan with the client, re-baseline the specification |
+| 1 to 2 | Iteration 0: onboarding (the guides in `Documentation/Onboarding`), learn the inherited system, baseline the specification | Iteration 0: re-establish the environment, review the spring plan with the client, re-baseline the specification |
 | 3 to 4 | Iteration 1 | Iteration 1 |
 | 5 to 6 | Iteration 2 | Iteration 2 |
 | 7 to 8 | Iteration 3, then the mid-semester release | Iteration 3, then the mid-semester release |

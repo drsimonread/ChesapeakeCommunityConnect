@@ -2,7 +2,7 @@
 
 **Onboarding stage 7 of 7: Working in the team.** When you finish this guide you will have seen the record of your own work that your instructor assesses, and finished onboarding.
 
-Each iteration, your instructor reads the record you have left in your team's repository: your commits on every branch, whether they have reached `development`, and the issues you opened, closed, were assigned or commented on. The script `check-my-progress.py`, in the `docs` folder beside these guides, shows you that same record, so you can check it at any time rather than finding out at the end of an iteration that something is missing.
+Each iteration, your instructor reads the record you have left in your team's repository: your commits on every branch, whether they have reached `development`, and the issues you opened, closed, were assigned or commented on. The script `check-my-progress.py`, in the `Documentation/Onboarding` folder, beside these guides, shows you that same record, so you can check it at any time rather than finding out at the end of an iteration that something is missing.
 
 Think of it as the bank statement for your work on the project. It lists what went in and when, and it flags anything that looks out of place; it does not say whether you spent wisely. Your instructor reads what the work is, not just how much of it there is, so a short list of solid, merged, well-described commits is worth more than a long one. Whether a piece of work was finished "on time" is never used in place of how difficult it actually was.
 
@@ -24,7 +24,7 @@ The terminal starts in the repository's top folder, which is where the script ex
 1. Type the following, with your own GitHub username in place of `sread`, and press **Enter** or **Return**:
 
 ```
-python3 docs/check-my-progress.py --login sread
+python3 Documentation/Onboarding/check-my-progress.py --login sread
 ```
 
 2. Wait while it fetches every branch from GitHub and reads the issues; it takes a few seconds.
@@ -38,7 +38,7 @@ To see one iteration, give its first and last dates, written year, month, day:
 1. Type the following, with your username and the iteration's dates, and press **Enter** or **Return**:
 
 ```
-python3 docs/check-my-progress.py --login sread --since 2027-02-01 --until 2027-02-14
+python3 Documentation/Onboarding/check-my-progress.py --login sread --since 2027-02-01 --until 2027-02-14
 ```
 
 Both dates are included. A commit counts on the day it was written, even if you pushed it later.
@@ -66,7 +66,7 @@ You cannot change a commit message once it is pushed, so a missing issue number 
 
 **`fatal: not a git repository`, then "Run this from inside your clone of the team repository".** The terminal is in the wrong folder. Type `cd` followed by a space and your repository's folder name (for example `cd ChesapeakeCommunityConnect`), press **Enter** or **Return**, and run the script again.
 
-**`python3: can't open file 'docs/check-my-progress.py'`.** Your clone does not have the script yet. Bring in the latest `development` (guide 17, Step 5), or type `git checkout origin/development -- docs/check-my-progress.py` and press **Enter** or **Return** to copy just the script.
+**`python3: can't open file 'Documentation/Onboarding/check-my-progress.py'`.** Your clone does not have the script yet. Bring in the latest `development` (guide 17, Step 5), or type `git checkout origin/development -- Documentation/Onboarding/check-my-progress.py` and press **Enter** or **Return** to copy just the script.
 
 **"No commits by this author in these dates", but you know you made some.** Check that the dates are right, and that you pushed the commits (the script reads what is on GitHub, after fetching it). If both are right, your commits were made under a different email address: type `git log -3 --format="%ae"` on your branch to see it, then run the script again with `--author` and that address, for example `--author sread@smcm.edu`.
 
