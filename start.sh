@@ -16,13 +16,10 @@ VENV_PYTHON="$SITE_DIR/.venv/bin/python"
 
 case "${1:-}" in
     -h|--help)
-        printf 'Usage: bash start.sh [--mariadb]\n'
-        printf 'Starts %s on port %s. Press Ctrl+C to stop.\n' "$PROJECT_NAME" "$PORT"
-        printf '  --mariadb  Run on MariaDB, as the finished site does (set it up first: bash setup.sh --mariadb).\n'
-        printf '             Without it, the database is the one SITE_MODE in %s chooses: the SQLite file, unless\n' "$SITE_FOLDER/.env"
-        printf '             that says production.\n'
+        printf 'Usage: bash start.sh\n'
+        printf 'Starts MariaDB if it is not running, then %s on port %s. Press Ctrl+C to stop.\n' "$PROJECT_NAME" "$PORT"
         exit 0 ;;
-    --mariadb) export SITE_MODE=production ;;
+    --mariadb) ;;  # accepted for older notes: MariaDB is now always used
     "") ;;
     *) printf 'Unknown option: %s\n' "$1" >&2; exit 2 ;;
 esac
@@ -42,7 +39,7 @@ fi
 
 cd -- "$SITE_DIR"
 
-# ask Django which database it is about to use; a MariaDB server on this machine must be running first
+# ask Django where its database is; a MariaDB server on this machine must be running first
 DATABASE_IN_USE="$("$VENV_PYTHON" manage.py shell -c 'from django.conf import settings
 database = settings.DATABASES["default"]
 print(database["ENGINE"].rsplit(".", 1)[-1], database.get("HOST") or "")' | tail -n 1)"

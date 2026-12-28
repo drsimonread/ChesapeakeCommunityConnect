@@ -70,7 +70,7 @@ The site continues work begun by the capstone class of Fall 2023 and carried on 
 
 ### 2.3 Operating environment
 
-- Developers run the site on their own Google Cloud virtual machines, with Python and Django and a SQLite database; a live site uses MariaDB (`CCCSetupInstructions.md`).
+- Developers run the site on their own Google Cloud virtual machines, with Python, Django and MariaDB, the database a live site uses too (the onboarding guides in `docs`).
 - Visitors need a phone or computer with a current browser (REQ-048, REQ-049) and an internet connection.
 - [Open question: where the live site is hosted. The repository holds settings for both Google App Engine and Azure.]
 

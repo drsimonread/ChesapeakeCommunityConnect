@@ -141,6 +141,9 @@ def main():
         # GRANT interprets underscores in database names as wildcards.
         grant_name = name.replace("_", r"\_")
         admin(prefix + f"GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX, DROP, REFERENCES ON `{grant_name}`.* TO {account};\n")
+        # Django's tests make, use and remove a database of their own, named test_ and then the real name.
+        test_grant_name = ("test_" + name).replace("_", r"\_")
+        admin(prefix + f"GRANT ALL PRIVILEGES ON `{test_grant_name}`.* TO {account};\n")
         login(config, name)
         print(f"Verified MariaDB application login to {name} at 127.0.0.1:3306.")
 

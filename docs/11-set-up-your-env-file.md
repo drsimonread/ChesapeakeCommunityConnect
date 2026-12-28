@@ -65,9 +65,9 @@ On ChesapeakeCommunityConnect, a `.env` made by `setup.sh` already has a key of 
 
 ### Step 4: Leave the database alone
 
-There is nothing to set for the database. For everyday development both projects keep their data in a single file on your VM (a "SQLite" database, `db.sqlite3`, beside `manage.py`), which Django makes by itself and which needs no password. The line `SITE_MODE=development` in `.env` is what chooses it.
+There is nothing for you to set for the database. Both projects keep their data in MariaDB, a database server that runs on your VM, and the finished site uses MariaDB too; developing on the same database means that what works on your VM works there. When you run `setup.sh` in guide 12, it installs MariaDB, makes the project's database and a user for Django to sign in as, chooses that user's password and writes all of it at the end of your `.env` (the lines begin `MARIADB_`).
 
-The finished site runs on a database server, MariaDB, instead. When your team wants to try that, `bash setup.sh --mariadb` sets it up and writes the lines it needs (they begin `MARIADB_`) in your `.env` for you; guide 12 says more.
+BEWARE: do not edit the `MARIADB_` lines once they are there. The password on them is the only copy; change it and Django can no longer open its database.
 
 ### Step 5: Check that git cannot see your `.env`
 
@@ -192,7 +192,7 @@ Notice that the lines beginning `# EMAIL_` in `.env.example` stay commented out 
 
 **`ModuleNotFoundError: No module named 'dotenv'`.** The package that reads `.env` is not installed in your virtual environment. Check that the prompt begins with `(.venv)`, then type `pip install -r requirements.txt` in the folder from Step 1 and press **Enter** or **Return**.
 
-**`Missing or empty MariaDB settings` when the site starts.** Your `.env` says `SITE_MODE=production`, but MariaDB has not been set up on your VM. Either change the line back to `SITE_MODE=development`, or run `bash setup.sh --mariadb` (guide 12).
+**`Missing or empty MariaDB settings` when the site starts.** Your `.env` has no `MARIADB_` lines yet, because the database has not been set up on your VM. Run `bash setup.sh` (guide 12), which makes the database and writes them.
 
 **The site runs but shows no map, or says address lookup is unavailable.** `GOOGLE_API_KEY` is missing, or Django has not read it yet. Check the line in `.env` (Step 10), then stop and restart the development server.
 

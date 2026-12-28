@@ -132,42 +132,39 @@ WSGI_APPLICATION = 'cccSite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-if CCCSITE_MODE == 'development':
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': os.getenv('CCCSITE_SQLITE_DB') or BASE_DIR / 'db.sqlite3',
-        }
-    }
-elif CCCSITE_MODE == 'production':
-    required_db_vars = ('MARIADB_HOST', 'MARIADB_NAME', 'MARIADB_USER', 'MARIADB_PASSWORD')
-    missing_db_vars = [name for name in required_db_vars if not os.getenv(name, '').strip()]
-    if missing_db_vars:
-        raise ImproperlyConfigured('Missing or empty MariaDB settings: ' + ', '.join(missing_db_vars))
-    if any(char.isspace() for char in os.environ['MARIADB_HOST']):
-        raise ImproperlyConfigured('MARIADB_HOST must not contain whitespace')
-
-    db_port = os.getenv('MARIADB_PORT', '3306')
-    if not db_port.isascii() or not db_port.isdecimal() or len(db_port) > 5 or not 1 <= int(db_port) <= 65535:
-        raise ImproperlyConfigured('MARIADB_PORT must be an integer between 1 and 65535')
-
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.mysql',
-            'HOST': os.environ['MARIADB_HOST'],
-            'PORT': int(db_port),
-            'NAME': os.environ['MARIADB_NAME'],
-            'USER': os.environ['MARIADB_USER'],
-            'PASSWORD': os.environ['MARIADB_PASSWORD'],
-            'OPTIONS': {
-                'charset': 'utf8mb4',
-                'connect_timeout': 5,
-                'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-            },
-        }
-    }
-else:
+# The database is MariaDB in development as on the live site, so that the two cannot differ.
+# "bash setup.sh" makes it and writes the MARIADB_ lines in .env. SITE_MODE now chooses only
+# whether Django's debug mode is on.
+if CCCSITE_MODE not in ('development', 'production'):
     raise ImproperlyConfigured('SITE_MODE must be development or production')
+
+required_db_vars = ('MARIADB_HOST', 'MARIADB_NAME', 'MARIADB_USER', 'MARIADB_PASSWORD')
+missing_db_vars = [name for name in required_db_vars if not os.getenv(name, '').strip()]
+if missing_db_vars:
+    raise ImproperlyConfigured('Missing or empty MariaDB settings: ' + ', '.join(missing_db_vars)
+                               + '. Run "bash setup.sh", which sets the database up and writes them in .env.')
+if any(char.isspace() for char in os.environ['MARIADB_HOST']):
+    raise ImproperlyConfigured('MARIADB_HOST must not contain whitespace')
+
+db_port = os.getenv('MARIADB_PORT', '3306')
+if not db_port.isascii() or not db_port.isdecimal() or len(db_port) > 5 or not 1 <= int(db_port) <= 65535:
+    raise ImproperlyConfigured('MARIADB_PORT must be an integer between 1 and 65535')
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'HOST': os.environ['MARIADB_HOST'],
+        'PORT': int(db_port),
+        'NAME': os.environ['MARIADB_NAME'],
+        'USER': os.environ['MARIADB_USER'],
+        'PASSWORD': os.environ['MARIADB_PASSWORD'],
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+            'connect_timeout': 5,
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
+    }
+}
 
 
 # Password validation
