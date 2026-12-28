@@ -167,6 +167,8 @@ It takes a minute, and it means that anyone (you, next week, included) can pick 
 
 This is exactly what your instructor sees. If it is there, your session's work is safe and visible.
 
+Notice that this shows one branch. To see the whole record your instructor assesses at the end of an iteration (all your commits, branches and issues), type `python3 docs/check-my-progress.py --login` followed by a space and your GitHub username, in the terminal, and press **Enter** or **Return**. Do it in your last session or two of each iteration; [21 Check your progress](21-check-your-progress.md) explains the report.
+
 ### Step 16: Close the connection
 
 1. In VS Code, click the coloured **SSH:** box in the bottom-left corner.

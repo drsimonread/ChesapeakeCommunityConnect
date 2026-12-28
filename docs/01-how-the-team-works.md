@@ -83,6 +83,20 @@ An issue is "done" when all of these are true:
 
 Everybody gets stuck. Simon says: say so early; a stall that is mentioned at a stand-up costs a day, and one that is hidden costs an iteration. If you cannot finish an issue, hand it on quietly: take your name off it and add a note saying where the work stands and which branch holds it (guide 18 shows how). Handing work on promptly is not a fault.
 
+## How your work is seen
+
+At the end of each iteration, your instructor assesses what you contributed to it, and starts from the record you have left in the repository: your commits on every branch, whether they have reached `development`, and the issues you opened, closed, were assigned or commented on. You can see that same record whenever you like. In a terminal on your VM, in the top folder of your team's repository, type the following, with your own GitHub username in place of `sread`, and press **Enter** or **Return**:
+
+```
+python3 docs/check-my-progress.py --login sread
+```
+
+It shows the last two weeks, changes nothing, and lists anything that does not follow the team's routine, such as finished work that has not been merged. [21 Check your progress](21-check-your-progress.md) explains how to choose an iteration's dates and how to read the report.
+
+Simon says: run it a day or two before each iteration ends, not on the last evening. Work that is missing from the report is missing from what your instructor sees, and a day is enough to put most of it right.
+
+Every four weeks, each member of the team also gives a "progress presentation" in class. It is assessed only on your presentation skills, not on how much progress you have to report; your progress is what the record above shows.
+
 ## What you write each week
 
 Each developer writes a short weekly report: what you did, what you will do next and what is in your way. The leads write their own. Your instructor will tell you where to hand it in.
