@@ -91,7 +91,7 @@ Everybody gets stuck, and sometimes the right thing is to pass the work on: you 
 
 Whoever takes the issue next makes their own branch, `issue_number-username`, starting from yours, so that both people's commits stay on record. Nothing is announced in class.
 
-Notice what counts as a stall: an issue whose owner has made no commits. Your release manager mentions every stall in their weekly report to your instructor, who steps in when one has lasted a week. The way to stay out of that report is not to hide: commit small and often, say so at stand-up when you are stuck, and hand the issue on if you must.
+Notice what counts as a stall: an issue whose owner has made no commits. Your release manager mentions every stall in their bi-weekly report to your instructor, who steps in when one has lasted a week. The way to stay out of that report is not to hide: commit small and often, say so at stand-up when you are stuck, and hand the issue on if you must.
 
 ## If something goes wrong
 
