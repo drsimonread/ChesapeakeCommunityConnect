@@ -24,7 +24,7 @@ BEWARE: check the branch every time, before you edit anything. Commits go onto w
 Your first change to the team's repository is a real one: an improvement to these onboarding guides. You have just worked through twelve of them with fresh eyes, which nobody on the team can do any more, so you are the best person to spot a step that was unclear, a button whose name has changed, or a problem that "If something goes wrong" does not list. Think of the visitors' book in a mountain hut, where each walker leaves a note about the path for the next one.
 
 1. Think back over guides 02 to 12 and choose one place where a guide could have served you better. (If nothing comes to mind, choose a problem you met and add it, with what fixed it, to that guide's "If something goes wrong".)
-2. In the Explorer, open the `docs` folder and click the guide's file to open it (the examples below use `docs/05-create-your-vm.md`).
+2. In the Explorer, open the `Documentation` folder, then `Onboarding`, and click the guide's file to open it (the examples below use `Documentation/Onboarding/05-create-your-vm.md`).
 3. Make your improvement. Keep it small: a sentence or two is plenty.
 4. Save the file (**Ctrl+S** or **Cmd+S**). Check that the filled circle on the file's tab has changed back to an **x**.
 
@@ -35,7 +35,7 @@ BEWARE: change only the guide you chose. Both team repositories carry the same g
 ## Step 3: See what changed
 
 1. Type `git status` and press **Enter** or **Return**.
-2. You should see your file (for example `docs/05-create-your-vm.md`) listed under `Changes not staged for commit`, in red.
+2. You should see your file (for example `Documentation/Onboarding/05-create-your-vm.md`) listed under `Changes not staged for commit`, in red.
 3. Type `git diff` and press **Enter** or **Return**.
 4. You should see the lines you added, each marked with a `+` at the start, and any you removed or changed, marked `-`. If the display fills the screen and shows a `:` at the bottom, press **q** to get the prompt back.
 
@@ -43,7 +43,7 @@ BEWARE: change only the guide you chose. Both team repositories carry the same g
 
 ## Step 4: Stage the change
 
-1. Type `git add` followed by a space and your file's path (for example `git add docs/05-create-your-vm.md`) and press **Enter** or **Return**. It prints nothing if it succeeds.
+1. Type `git add` followed by a space and your file's path (for example `git add Documentation/Onboarding/05-create-your-vm.md`) and press **Enter** or **Return**. It prints nothing if it succeeds.
 2. Type `git status` again. Your file should now be listed under `Changes to be committed`, in green.
 
 "Staging" picks which changes go into the next commit. That seems like an extra step when you have changed only one file, but it lets you change three files and commit them as two separate, sensible snapshots instead of one muddle. To stage every changed file at once, you can type `git add .` (the full stop means "everything in this folder"), but check `git status` first so you know what "everything" is.
@@ -80,7 +80,7 @@ The first time you push a new branch, you have to tell git where to send it.
 1. In a web browser, open your team's repository: [CDSpecCollab](https://github.com/drsimonread/CDSpecCollab) or [ChesapeakeCommunityConnect](https://github.com/drsimonread/ChesapeakeCommunityConnect).
 2. Click the branch menu near the top-left of the file list (it shows **main** or **development**).
 3. Choose your branch.
-4. Click `docs`, then your file, and check that your improvement is there.
+4. Click `Documentation`, then `Onboarding`, then your file, and check that your improvement is there.
 
 Notice that your change is on GitHub but only on your branch: `development` does not have it yet. Putting it there is guide 16's job.
 

@@ -17,7 +17,7 @@ The unit tests, which check small pieces of the code on their own, belong to the
 | Document | Where |
 |---|---|
 | Software requirements specification | [`Documentation/Requirements/srs.md`](../Requirements/srs.md) |
-| The requirements board | [19 Use the requirements board](../../docs/19-use-the-requirements-board.md) |
+| The requirements board | [19 Use the requirements board](../Onboarding/19-use-the-requirements-board.md) |
 | The acceptance tests | [`Tests/`](../../Tests) |
 | How to run and read them | [`Tests/readme.md`](../../Tests/readme.md) |
 | The manual checks | [`Tests/manual-checks.md`](../../Tests/manual-checks.md) |
@@ -25,7 +25,7 @@ The unit tests, which check small pieces of the code on their own, belong to the
 
 ## 3. Test items
 
-The Chesapeake Community Connect web application (a site that maps environmental work around the Chesapeake Bay), on the `development` branch, running on a team VM as the set-up guides in `docs` describe.
+The Chesapeake Community Connect web application (a site that maps environmental work around the Chesapeake Bay), on the `development` branch, running on a team VM as the set-up guides in `Documentation/Onboarding` describe.
 
 ## 4. Features to be tested
 
@@ -78,7 +78,7 @@ Testing stops if `development` does not start or its migrations fail. It starts 
 
 ## 11. Environment
 
-A team VM set up as the guides in `docs` describe, with the project's Python environment and database; for the browser tests, a browser and its driver (`Tests/requirements-browser.txt`). The tests make their own users and data, and never use a real person's account.
+A team VM set up as the guides in `Documentation/Onboarding` describe, with the project's Python environment and database; for the browser tests, a browser and its driver (`Tests/requirements-browser.txt`). The tests make their own users and data, and never use a real person's account.
 
 ## 12. Responsibilities
 

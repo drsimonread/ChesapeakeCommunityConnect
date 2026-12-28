@@ -95,7 +95,7 @@ class MakeForumForm(forms.Form):
     def clean(self): 
         cleaned_data = super().clean() #verify that all the other fields are ok
         if not cleaned_data['geoResult']: #if we don't have a geocode (first try or last try was invalid)
-            if not settings.GOOGLE_API_KEY: #the key comes from cccSite/.env (see docs/09a), never from this file
+            if not settings.GOOGLE_API_KEY: #the key comes from cccSite/.env (see Documentation/Onboarding/11-set-up-your-env-file.md), never from this file
                 raise ValidationError(_("Address lookup is unavailable."), code="adderr")
             gmaps = googlemaps.Client(key=settings.GOOGLE_API_KEY) #initialize maps
             geoResult=gmaps.geocode(address=self.cleaned_data['location']) #fetch geocode for provided address (API call)
