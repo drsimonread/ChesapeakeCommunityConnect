@@ -12,7 +12,7 @@ Run it from inside your clone of the team repository, on your VM:
     python3 docs/check-my-progress.py --login YOUR-GITHUB-USERNAME
 
 Add --since and --until (YYYY-MM-DD) for a particular iteration; by
-default it shows the last 14 days. See guide 16 for the details.
+default it shows the last 14 days. See guide 21 for the details.
 
 Prepared by Simon Read with help from Claude Opus 5.5, an AI model made by Anthropic.
 """
@@ -31,6 +31,8 @@ import urllib.request
 INTEGRATION_BRANCH = "origin/development"
 ISSUE_PREFIX = re.compile(r"^#\d+")
 BRANCH_NAME_RULE = re.compile(r"^[0-9]+-[a-z0-9-]+$")
+# the team's expectation: at least this many commits pushed in every week
+EXPECTED_COMMITS_EACH_WEEK = 2
 
 
 SHARED_BRANCHES = ("development", "main", "master")
@@ -64,6 +66,7 @@ class Commit:
         self.files_changed = 0
         self.branches = []
         self.in_development = False
+        self.on_github = False
 
     def is_merge(self):
         return self.parent_count > 1
@@ -174,10 +177,12 @@ class Repository:
                 if branch:
                     commit.branches = [branch]
                     break
+            commit.on_github = True
             return
         branch_output = self.git("branch", "-r", "--contains", commit.sha, "--format=%(refname:short)")
         commit.branches = sorted(name.replace("origin/", "", 1) for name in branch_output.split()
                                  if name.startswith("origin/") and not name.endswith("/HEAD"))
+        commit.on_github = bool(commit.branches)
 
 
 class GitHub:
@@ -297,7 +302,7 @@ class ProgressReport:
               + str(len(merges)) + " merges; " + str(added) + " lines added and " + str(removed) + " removed.")
         print()
         if not self.commits:
-            print("No commits by this author in these dates. If you know there are some, check --author (guide 16).")
+            print("No commits by this author in these dates. If you know there are some, check --author (guide 21).")
             print()
             return
         for commit in self.commits:
@@ -319,7 +324,7 @@ class ProgressReport:
         if not branch_names:
             print("None in these dates (or your work is only on development or main).")
         for name in branch_names:
-            rule = "" if BRANCH_NAME_RULE.match(name) else "  (not named issue_number-username in lowercase, guide 09)"
+            rule = "" if BRANCH_NAME_RULE.match(name) else "  (not named issue_number-username in lowercase, guide 10)"
             print("- " + name + rule)
         print()
 
@@ -348,7 +353,7 @@ class ProgressReport:
         except urllib.error.HTTPError as problem:
             if problem.code in (403, 429):
                 print("GitHub limits how often it answers without a sign-in. Wait a few minutes and try again, "
-                      "or see guide 16 for using a token.")
+                      "or see guide 21 for using a token.")
             else:
                 print("GitHub could not be read (" + str(problem) + ").")
             print()
@@ -368,7 +373,7 @@ class ProgressReport:
         print()
         if pull_requests:
             self.notes.append("You opened " + str(len(pull_requests)) + " pull request(s); the team merges its own "
-                              "branches instead (guide 12).")
+                              "branches instead (guide 16).")
         unassigned_open = [issue for issue in opened if not issue.get("assignees")]
         if unassigned_open:
             self.notes.append(str(len(unassigned_open)) + " issue(s) you opened have nobody assigned; assign an issue "
@@ -381,16 +386,41 @@ class ProgressReport:
             print("- #" + str(issue["number"]) + "  " + issue["title"] + state)
         print()
 
+    def thin_weeks(self, work):
+        """The complete weeks in the dates asked for that have fewer than two pushed commits.
+
+        Weeks are counted in sevens from the first date, so the usual two-week
+        iteration gives two of them. A week that has not finished is left out."""
+        thin = []
+        final_day = min(datetime.date.fromisoformat(self.options.until), datetime.date.today())
+        week_start = datetime.date.fromisoformat(self.options.since)
+        while week_start + datetime.timedelta(days=6) <= final_day:
+            week_end = week_start + datetime.timedelta(days=6)
+            pushed_count = sum(1 for commit in work if commit.on_github
+                               and week_start.isoformat() <= commit.author_date <= week_end.isoformat())
+            if pushed_count < EXPECTED_COMMITS_EACH_WEEK:
+                thin.append((week_start.isoformat(), week_end.isoformat(), pushed_count))
+            week_start = week_start + datetime.timedelta(days=7)
+        return thin
+
     def print_things_to_check(self):
         work = [commit for commit in self.commits if not commit.is_merge()]
         unlinked = [commit for commit in work if not commit.names_an_issue()]
         waiting = [commit for commit in work if not commit.in_development]
         if unlinked:
             self.notes.append(str(len(unlinked)) + " commit message(s) do not start with an issue number such as #45 "
-                              "(guide 10).")
+                              "(guide 13).")
         if waiting:
             self.notes.append(str(len(waiting)) + " commit(s) have not reached development yet; merge your branch when "
-                              "the work is ready (guide 12).")
+                              "the work is ready (guide 16).")
+        unpushed = [commit for commit in work if not commit.on_github]
+        if unpushed:
+            self.notes.append(str(len(unpushed)) + " commit(s) are not on GitHub yet, so nobody else can see them; "
+                              "push your branch (guide 13).")
+        for week_start, week_end, pushed_count in self.thin_weeks(work):
+            self.notes.append("Only " + str(pushed_count) + " commit(s) pushed in the week " + week_start + " to "
+                              + week_end + ". The team expects at least two commits pushed every week, even if one "
+                              "only records what you found out in Documentation/faq.md (guide 17).")
         print("## Things to check")
         print()
         if not self.notes:
@@ -436,7 +466,7 @@ def main():
         if not options.authors:
             default = report.repository.default_author()
             if not default:
-                parser.error("git does not know your email; give --author, or set it as in guide 07")
+                parser.error("git does not know your email; give --author, or set it as in guide 08")
             options.authors = [default]
             options.author_source = " (git's user.email on this machine)"
         report.run()

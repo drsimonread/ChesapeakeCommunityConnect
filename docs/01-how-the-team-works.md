@@ -93,11 +93,21 @@ At the end of each iteration, your instructor assesses what you contributed to i
 python3 docs/check-my-progress.py --login sread
 ```
 
-It shows the last two weeks, changes nothing, and lists anything that does not follow the team's routine, such as finished work that has not been merged. [21 Check your progress](21-check-your-progress.md) explains how to choose an iteration's dates and how to read the report.
+It shows the last two weeks, changes nothing, and lists anything that does not follow the team's routine, such as finished work that has not been merged, or a week with fewer than two commits pushed. [21 Check your progress](21-check-your-progress.md) explains how to choose an iteration's dates and how to read the report.
 
 Simon says: run it a day or two before each iteration ends, not on the last evening. Work that is missing from the report is missing from what your instructor sees, and a day is enough to put most of it right.
 
 Every four weeks, each member of the team also gives a "progress presentation" in class. It is assessed only on your presentation skills, not on how much progress you have to report; your progress is what the record above shows.
+
+## Two commits a week
+
+The team expects at least two commits, pushed to GitHub, from every member every week. That is a floor, not a target: most weeks you will make more.
+
+Why a rule at all? Because a commit that has been pushed is the only work the rest of the team can see, build on or take over. Think of a relay race: the baton only counts when it is handed on.
+
+Some weeks your work is finding something out, not writing code: reading documentation, trying a library, working out how a part of the system behaves. That is real work, and it still produces a commit. Write what you found in `Documentation/faq.md`, as a question and its answer, and commit and push that. The file's first page says how to add an entry and how to keep the file clean.
+
+BEWARE: `Documentation/faq.md` is a reference for the team, not a diary. "Looked at the map code today" is not an entry; "How does the map decide which posts to show?", with the answer, is.
 
 ## What you write each iteration
 

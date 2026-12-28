@@ -134,6 +134,8 @@ If your work is only half done, commit it anyway, and say so in the message (for
 
 That line is your proof that everything you committed is on GitHub. If it says `ahead of` instead, the push did not happen; read what `git push` said, and see "If something goes wrong".
 
+Notice that the team expects at least two commits pushed every week from each of you (guide 01, "Two commits a week"). If this session was spent finding something out, with no code to show for it, write what you found as a question and its answer in `Documentation/faq.md`, and commit and push that before you stop.
+
 ### Step 12: Merge into development (only if the issue is finished)
 
 If the work for your issue is finished, and both sets of tests say so (`bash Tests/run-and-summarise.sh` and `bash Tests/run-unit-tests.sh`), merge it into `development` now, so that the team gets it: [16 Merge your branch into development](16-merge-your-branch-into-development.md), Parts 1 and 2. Then go back to your branch (guide 16, Step 9).
