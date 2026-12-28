@@ -13,11 +13,11 @@ If anything does not go as this guide describes, look in **If something goes wro
 You need:
 
 - To have finished guides 02 to 17, with your onboarding branch merged and your onboarding issue closed ([16 Merge your branch into development](16-merge-your-branch-into-development.md)).
-- To know what the roles are ([01 How the team works](01-how-the-team-works.md)), because this guide tells you when to speak to your release manager or your QA lead.
+- To know what the roles are ([01 How the team works](01-how-the-team-works.md)), because this guide tells you when to speak to your project lead or your QA lead.
 
 ## Part 1: Find an issue
 
-Issues are normally taken at iteration planning, on the first day of each iteration, with the whole team in the room. If you are joining between planning days, ask your release manager which issue to take.
+Issues are normally taken at iteration planning, on the first day of each iteration, with the whole team in the room. If you are joining between planning days, ask your project lead which issue to take.
 
 1. Open your team's repository on GitHub and click **Projects**.
 2. Click your team's requirements board.
@@ -45,7 +45,7 @@ BEWARE: do not take an issue whose requirement is still in the **Draft** or **Ag
 2. Find the requirement it names (for example `REQ-012`) and read that requirement in `Documentation/Requirements/srs.md`, with its acceptance criteria. They are the definition of what you are about to build.
 3. Read the tests the issue says must pass.
 4. On the issue's page, find **Assignees** on the right, and click **assign yourself**.
-5. Agree a rough size for the issue with your release manager: small (about a class), medium (about a week) or large (the whole iteration). Add it to the issue as a comment (for example "Size: medium").
+5. Agree a rough size for the issue with your project lead: small (about a class), medium (about a week) or large (the whole iteration). Add it to the issue as a comment (for example "Size: medium").
 
 The size is for planning only. It is the team's guess at how much of the iteration the issue will take, so that the plan is realistic. Finishing "on time" is never used in place of how difficult the work actually was: a hard problem that overran may be the stronger contribution.
 
@@ -87,11 +87,11 @@ Everybody gets stuck, and sometimes the right thing is to pass the work on: you 
 1. Commit and push whatever you have, finished or not ([17 A typical development session](17-a-typical-development-session.md), Steps 10 and 11).
 2. On the issue, add a comment saying where the work stands: what is done, what is left, what you tried that did not work, and the name of your branch.
 3. Under **Assignees**, click the gear and untick your name.
-4. Tell your release manager.
+4. Tell your project lead.
 
 Whoever takes the issue next makes their own branch, `issue_number-username`, starting from yours, so that both people's commits stay on record. Nothing is announced in class.
 
-Notice what counts as a stall: an issue whose owner has made no commits. Your release manager mentions every stall in their bi-weekly report to your instructor, who steps in when one has lasted a week. The way to stay out of that report is not to hide: commit small and often, say so at stand-up when you are stuck, and hand the issue on if you must.
+Notice what counts as a stall: an issue whose owner has made no commits. Your project lead mentions every stall in their bi-weekly report to your instructor, and sends your instructor a message at once when one has lasted a week; your instructor then steps in. The way to stay out of that report is not to hide: commit small and often, say so at stand-up when you are stuck, and hand the issue on if you must.
 
 ## If something goes wrong
 
@@ -103,7 +103,7 @@ Notice what counts as a stall: an issue whose owner has made no commits. Your re
 
 **Two issues ask for opposite things.** They should carry the `conflict` label. Do not pick a side yourself: say so on both issues, and tell your QA lead, who takes it to the client.
 
-**I took an issue and then found it is much bigger than its size.** Say so on the issue and at the next stand-up. The release manager may split it or change the plan; that is their job, and telling them early is yours.
+**I took an issue and then found it is much bigger than its size.** Say so on the issue and at the next stand-up. The project lead may split it or change the plan; that is their job, and telling them early is yours.
 
 ## What to do next
 
