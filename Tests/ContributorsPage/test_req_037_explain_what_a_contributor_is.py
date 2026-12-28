@@ -17,7 +17,7 @@ class Req037ExplainWhatAContributorIs(support.RequirementTest):
     @support.not_yet_built
     def test_ac1_page_has_the_clients_two_headings(self):
         """AC 1: the page has the headings the client gave."""
-        response = self.client.get(reverse("account:account_list"))
+        response = self.client.get(reverse("users:account_list"))
 
         self.assertPageHas(response, "What is a contributor?")
         self.assertPageHas(response, "Why should my organization contribute?")

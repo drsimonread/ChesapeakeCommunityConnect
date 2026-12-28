@@ -48,7 +48,7 @@ class Req025ManageTheListOfTags(support.RequirementTest):
         """AC 2: a new tag appears in the forum form at once."""
         self.client.post(self.url, {"addTag": "", "name": "Kayaking"})
 
-        response = self.client.get(reverse("account:create_forum"))
+        response = self.client.get(reverse("users:create_forum"))
 
         self.assertPageHas(response, "Kayaking")
 

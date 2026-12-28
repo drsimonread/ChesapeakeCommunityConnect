@@ -15,7 +15,7 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 from django.contrib.auth import get_user_model
 from django.urls import reverse
 
-from account.models import AccountCreation
+from users.models import AccountCreation
 
 import support
 
@@ -34,7 +34,7 @@ class Req028AcceptOrRejectAccountRequests(support.RequirementTest):
         self.request.save()
         superuser = get_user_model().objects.create_superuser("site-admin", "admin@example.com", "a long password")
         self.client.force_login(superuser)
-        self.list_url = reverse("admin:account_accountcreation_changelist")
+        self.list_url = reverse("admin:users_accountcreation_changelist")
 
     def choose(self, action):
         """Tick the request in the list and apply one of the list's actions."""
@@ -43,7 +43,7 @@ class Req028AcceptOrRejectAccountRequests(support.RequirementTest):
     def try_to_sign_in(self):
         self.client.logout()
         self.client.post(
-            reverse("account:signin_form"), {"username": "ada", "password": "correct horse battery"}
+            reverse("users:signin_form"), {"username": "ada", "password": "correct horse battery"}
         )
         return "user" in self.client.session
 

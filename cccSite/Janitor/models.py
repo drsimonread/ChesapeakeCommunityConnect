@@ -1,6 +1,6 @@
 from django.db import models
 from mapViewer.models import MapPost, PostComment
-from account.models import Member
+from users.models import Member
 
 # Create your models here.
 class PostReport(models.Model):

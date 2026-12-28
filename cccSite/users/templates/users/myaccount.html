@@ -1,0 +1,95 @@
+{% extends "users/accountBase.html" %}
+{% load static %}
+
+{% block accHead %}
+<title>My account — Chesapeake Community Connect</title>
+{% endblock accHead %}
+
+{% block accountFunc %}
+<div class="contrib-page contrib-page--account" role="main" aria-labelledby="account-page-title">
+  <header class="contrib-hero">
+    <div class="contrib-hero__inner">
+      <div class="contrib-hero__mark" aria-hidden="true"><i class="bx bx-user"></i></div>
+      <div class="contrib-hero__text">
+        <span class="contrib-hero__kicker">Your account</span>
+        <h1 id="account-page-title" class="contrib-hero__title">My account</h1>
+        <p class="contrib-hero__lede">Manage your profile information and keep your contributor details up to date.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="account-profile__card" aria-labelledby="account-profile-title">
+    <div class="account-profile__header">
+      <div class="account-profile__header-icon" aria-hidden="true"><i class="bx bx-id-card"></i></div>
+      <div class="account-profile__header-text">
+        <h2 id="account-profile-title" class="account-profile__card-title">Profile details</h2>
+        <p class="account-profile__header-note">This information is shown with your contributor activity.</p>
+      </div>
+    </div>
+
+    <div class="account-profile__body">
+      <div class="account-profile__avatar-wrap">
+        <div class="account-profile__avatar-ring">
+          <img class="account-profile__avatar" src="{{ image.url }}" alt="Profile image for {{ name }}">
+        </div>
+      </div>
+
+      <div class="account-profile__details">
+        <dl class="account-profile__dl">
+          <div class="account-profile__dl-row">
+            <dt>Name</dt>
+            <dd>{{ name }}</dd>
+          </div>
+          <div class="account-profile__dl-row">
+            <dt>Email</dt>
+            <dd>{{ email }}</dd>
+          </div>
+        </dl>
+
+        {% if about %}
+        <h3 class="account-profile__about-title">About</h3>
+        <p class="account-profile__about-body">{{ about }}</p>
+        {% else %}
+        <p class="account-profile__about-body account-profile__about--empty">No about information has been added yet.</p>
+        {% endif %}
+
+        <div class="account-profile__actions">
+          <a class="account-btn account-btn--primary" href="{% url 'users:manage' %}">
+            <i class="bx bx-edit-alt" aria-hidden="true"></i>&nbsp; Edit account details
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="account-posts" aria-labelledby="account-posts-title">
+    <div class="account-posts__header">
+      <div>
+        <span class="account-posts__kicker">Community activity</span>
+        <h2 id="account-posts-title" class="account-posts__title">Visible forums</h2>
+      </div>
+    </div>
+    {% include "users/_visible_forum_filters.html" %}
+    {% if visible_posts %}
+    <ul class="account-posts__list">
+      {% for post in visible_posts %}
+      <li class="account-posts__item">
+        <div class="account-posts__body">
+          <h3 class="account-posts__post-title">{{ post.title }}</h3>
+          <p class="account-posts__description">{{ post.description }}</p>
+          <small class="account-posts__date">Posted {{ post.created|date:"F j, Y" }}</small>
+        </div>
+        <a class="account-posts__open" href="{{ post.get_absolute_url }}">Open forum <i class="bx bx-right-arrow-alt" aria-hidden="true"></i></a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      {% if has_forum_filters %}
+      <p class="account-posts__empty">No visible forums match these filters.</p>
+      {% else %}
+      <p class="account-posts__empty">Your visible forums will appear here.</p>
+      {% endif %}
+    {% endif %}
+  </section>
+</div>
+{% endblock accountFunc %}

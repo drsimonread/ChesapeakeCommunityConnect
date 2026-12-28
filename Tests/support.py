@@ -17,10 +17,10 @@ from django.core.cache import cache
 from django.test import TestCase
 from django.utils.html import escape
 
-from account.models import Member
+from users.models import Member
 from mapViewer.models import MapPost, MapTag
 
-# Member rankings, as account.models.Member stores them.
+# Member rankings, as users.models.Member stores them.
 BANNED = -1
 MEMBER = 1
 TRUSTED_MEMBER = 2

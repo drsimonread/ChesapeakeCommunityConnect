@@ -25,12 +25,12 @@ from django.views.static import serve
 
 urlpatterns = [
     #path("map/", include("mapViewer.urls")),
-    path("account/", include("account.urls")),
+    path("account/", include("users.urls")),
     # the link in a confirmation email, checked by django-allauth (the address is the one the site has always used)
     re_path(r"^account/verify-email/(?P<key>[-:\w]+)/$", confirm_email, name="account_confirm_email"),
     # django-allauth looks these two pages up by its own names for them; they are this site's own pages
-    path("account/signin/", RedirectView.as_view(pattern_name="account:signin"), name="account_login"),
-    path("account/signup/", RedirectView.as_view(pattern_name="account:signup"), name="account_signup"),
+    path("account/signin/", RedirectView.as_view(pattern_name="users:signin"), name="account_login"),
+    path("account/signup/", RedirectView.as_view(pattern_name="users:signup"), name="account_signup"),
     path('DJadmin/', admin.site.urls),
     path("", include("mapViewer.urls")),
     path("", include("boiler.urls")),

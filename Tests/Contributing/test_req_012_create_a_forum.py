@@ -29,13 +29,13 @@ class Req012CreateAForum(support.RequirementTest):
     def setUp(self):
         super().setUp()
         self.member = support.make_member("Ada Lovelace")
-        self.url = reverse("account:create_forum")
+        self.url = reverse("users:create_forum")
 
     def test_ac1_visitor_who_is_not_signed_in_is_sent_to_sign_in(self):
         """AC 1: the form is not offered to somebody who has not signed in."""
         response = self.client.get(self.url)
 
-        self.assertRedirects(response, reverse("account:signin"), fetch_redirect_response=False)
+        self.assertRedirects(response, reverse("users:signin"), fetch_redirect_response=False)
 
     def test_ac1_nothing_is_saved_for_a_visitor_who_is_not_signed_in(self):
         """AC 1: posting the form without signing in saves nothing."""
@@ -56,7 +56,7 @@ class Req012CreateAForum(support.RequirementTest):
         """AC 1: the contributor's account page links to the form."""
         support.sign_in(self.client, self.member)
 
-        response = self.client.get(reverse("account:default"))
+        response = self.client.get(reverse("users:default"))
 
         self.assertPageHas(response, 'href="%s"' % self.url)
 
@@ -101,7 +101,7 @@ class Req012CreateAForum(support.RequirementTest):
         support.sign_in(self.client, self.member)
 
         # We stand in for Google Maps, and make it find nothing.
-        with patch("account.forms.googlemaps.Client") as google_maps:
+        with patch("users.forms.googlemaps.Client") as google_maps:
             google_maps.return_value.geocode.return_value = []
             response = self.client.post(
                 self.url, support.forum_form(location="Nowhere at all", geoResult=None)

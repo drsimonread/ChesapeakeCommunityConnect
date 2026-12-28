@@ -11,7 +11,7 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 """
 from django.urls import reverse
 
-from account.models import AccountCreation
+from users.models import AccountCreation
 
 import support
 
@@ -33,12 +33,12 @@ class Req027SignIn(support.RequirementTest):
         super().setUp()
         self.member = support.make_member("Ada Lovelace")
         make_accepted_account("ada", "correct horse battery", self.member)
-        self.url = reverse("account:signin_form")
+        self.url = reverse("users:signin_form")
 
     @support.not_yet_built
     def test_ac1_contributors_page_has_the_login_button(self):
         """AC 1: the contributors page has a button labelled "Contributor Login"."""
-        response = self.client.get(reverse("account:account_list"))
+        response = self.client.get(reverse("users:account_list"))
 
         self.assertPageHas(response, "Contributor Login")
 
@@ -69,7 +69,7 @@ class Req027SignIn(support.RequirementTest):
             reverse("mapViewer:default"),
             reverse("boiler:about"),
             reverse("boiler:help"),
-            reverse("account:account_list"),
+            reverse("users:account_list"),
             forum.get_absolute_url,
         ]
 

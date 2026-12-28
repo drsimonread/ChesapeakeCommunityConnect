@@ -18,7 +18,7 @@ class Req033ListOfContributors(support.RequirementTest):
     def setUp(self):
         super().setUp()
         self.grace = support.make_member("Grace Hopper", about="We teach coding at the library.")
-        self.url = reverse("account:account_list")
+        self.url = reverse("users:account_list")
 
     # A visitor who has not signed in is told to sign in before the list is shown.
     @support.not_yet_built

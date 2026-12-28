@@ -41,7 +41,7 @@ Notice that `.env.example` begins with a dot, so it is "hidden": plain `ls` does
 
 ### Step 2: Copy the example file
 
-1. Look at the list from Step 1. If it already shows a file called exactly `.env`, skip to Step 3. (On ChesapeakeCommunityConnect, `setup.sh` makes one if it has been run; guide 12 runs it.)
+1. Look at the list from Step 1. If it already shows a file called exactly `.env`, skip to Step 3. (`setup.sh`, which guide 12 runs, makes one for you if you have none, and keeps yours if you have.)
 2. Type `cp .env.example .env` and press **Enter** or **Return**.
 3. Type `ls -a` again and check that `.env` is now listed.
 
@@ -68,8 +68,8 @@ On ChesapeakeCommunityConnect, a `.env` made by `setup.sh` already has a key of 
 CDSpecCollab keeps its data in a PostgreSQL database on your VM, and Django needs that database's password.
 
 1. In `.env`, find the line beginning `POSTGRES_PASSWORD=`.
-2. If the database is already set up on your VM, replace everything after the equals sign with the password you gave the `postgres` user, and save the file.
-3. If it is not set up yet, leave the line as it is: guide 12, Part 1 sets the database up and sends you back here.
+2. Leave the line as it is. When you run `setup.sh` in guide 12, it chooses a password for the database, gives it to PostgreSQL and writes it on this line for you.
+3. If your VM already has a PostgreSQL database with a password you chose yourself, type that password after the equals sign instead, and save the file; `setup.sh` then uses yours.
 
 ### Step 5: Check that git cannot see your `.env`
 

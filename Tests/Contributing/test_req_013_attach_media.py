@@ -32,7 +32,7 @@ class Req013AttachMedia(support.RequirementTest):
         super().setUp()
         self.member = support.make_member("Ada Lovelace")
         support.sign_in(self.client, self.member)
-        self.url = reverse("account:create_forum")
+        self.url = reverse("users:create_forum")
 
     def test_ac1_form_has_a_place_to_attach_a_file(self):
         """AC 1: the form lets the contributor choose a file."""

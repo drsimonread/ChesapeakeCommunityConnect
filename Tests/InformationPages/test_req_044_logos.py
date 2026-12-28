@@ -27,8 +27,8 @@ class Req044Logos(support.RequirementTest):
             reverse("mapViewer:default"),
             reverse("boiler:about"),
             reverse("boiler:help"),
-            reverse("account:account_list"),
-            reverse("account:signin"),
+            reverse("users:account_list"),
+            reverse("users:signin"),
         ]
 
         for page in pages:

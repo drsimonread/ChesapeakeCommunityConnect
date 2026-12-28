@@ -2,7 +2,7 @@
 
 **Onboarding stage 5 of 7: Run the project.** When you finish this guide you will have your team's site running on your VM and showing in your laptop's browser, and you will have run its tests and read what they say. This is the moment the project stops being a folder of files and becomes a thing you can use.
 
-In guide 07 you built a tiny Django site and ran it. Your team's site is the same kind of thing, grown large: a virtual environment holding its packages, a database, and a development server that you start, look at through a forwarded port and stop with **Ctrl+C**. The difference is that somebody has written a script to do the setting up, so most of this guide is one command and some waiting.
+In guide 07 you built a tiny Django site and ran it. Your team's site is the same kind of thing, grown large: a virtual environment holding its packages, a database, and a development server that you start, look at through a forwarded port and stop with **Ctrl+C**. The difference is that there is a script to do the setting up and another to start the site, the same two in both team repositories, so most of this guide is two commands and some waiting.
 
 Think of a test drive. Before you change anything under the bonnet, you find out that the car starts, and you learn what the dashboard looks like when all is well, so that later you can tell when a warning light is new.
 
@@ -20,36 +20,32 @@ You need:
 
 BEWARE: a running VM uses up your GCP Educational Credits by the hour. Stop it when you have finished ([05 Create your Google Cloud VM](05-create-your-vm.md), Part 6).
 
-## Part 1: Set the project up (once)
+## Part 1: Set the project up
 
-### If your team is ChesapeakeCommunityConnect
+Both team repositories are set up by the same script, `setup.sh`, in the top folder of the repository. (What differs between the two projects, such as which database each uses, is in the small file `project.conf` beside it.)
 
-1. In the terminal, type `cd ~/ChesapeakeCommunityConnect` and press **Enter** or **Return**.
+1. In the terminal, type `cd` followed by a space and your repository's folder (`~/ChesapeakeCommunityConnect` or `~/CDSpecCollab`), and press **Enter** or **Return**.
 2. Type `bash setup.sh` and press **Enter** or **Return**.
 3. If it asks for your password, type it and press **Enter** or **Return**. (It installs some system packages, which needs administrator rights.)
-4. Wait for the prompt to come back. The script installs what the site needs, makes a virtual environment in `cccSite/.venv`, installs the Python packages into it and prepares the database. It takes a few minutes the first time.
-5. Read the last few lines. If the script stopped with an error, look in **If something goes wrong**.
+4. Wait for the prompt to come back. It takes a few minutes the first time.
+5. Check that the last lines say `Set-up is complete.` If the script stopped with an error, look in **If something goes wrong**.
 
-### If your team is CDSpecCollab
+The script prints a numbered heading as it starts each of its six jobs:
 
-CDSpecCollab needs two things on your VM that its script checks for but does not install: Python 3.10.22 (managed by a tool called `pyenv`) and a PostgreSQL database.
+| Job | What it does |
+|---|---|
+| 1 | Installs the system packages the project needs |
+| 2 | Installs the version of Python the project runs on, and makes a virtual environment for it in the project folder (`cccSite/.venv` or `cd_spec_viewer_web/.venv`) |
+| 3 | Installs the Python packages listed in `requirements.txt` |
+| 4 | Makes your `.env` file if you have none (yours, from guide 11, is kept as it is) |
+| 5 | Sets up the database (for CDSpecCollab it also chooses the database's password and writes it in your `.env`) |
+| 6 | Applies the database migrations |
 
-1. In the terminal, type `cd ~/CDSpecCollab` and press **Enter** or **Return**.
-2. Type `bash start.sh` and press **Enter** or **Return**.
-3. Read what it prints, and continue to match:
-   - If it ends with `Starting development server at http://0.0.0.0:8000/`, everything it needs is there. Go to Part 2, Step 3.
-   - If it stops with `pyenv is not installed`, `Python 3.10.22 is required` or an error naming the database, your VM lacks one of the two things above. Continue with step 4.
-4. Ask your release manager (or, if you are the first on your team, your instructor) to set up `pyenv`, Python 3.10.22 and PostgreSQL on your VM with you.
-5. When the database exists, go back to [11 Set up your `.env` file](11-set-up-your-env-file.md), Part 1, Step 4 and put its password in your `.env`.
-6. Run `bash start.sh` again.
-
-Notice that step 4 is a person, not a command. This part of CDSpecCollab's set-up has not been written down as steps that are known to work on a fresh VM. If you are the one who works it out, write down exactly what you typed: turning those notes into a script and a guide is real, wanted work, and a good first issue (guide 18).
+Notice that the script is safe to run again, and that you should: run `bash setup.sh` whenever you pull changes that alter `requirements.txt`, the migrations or `project.conf`. If in doubt, run it; when nothing has changed it finishes in seconds.
 
 ## Part 2: Start the site and look at it
 
-1. Start the development server for your team:
-   - ChesapeakeCommunityConnect: type `bash runserver.sh` and press **Enter** or **Return** (in `~/ChesapeakeCommunityConnect`). It serves the site on port 8080.
-   - CDSpecCollab: type `bash start.sh` and press **Enter** or **Return** (in `~/CDSpecCollab`). It serves the site on port 8000.
+1. In your repository's folder, type `bash start.sh` and press **Enter** or **Return**. (ChesapeakeCommunityConnect serves its site on port 8080, and CDSpecCollab on port 8000.)
 2. Wait for a line beginning `Starting development server at`.
 3. A message should appear in the bottom-right corner of VS Code saying that your application on that port is available. Click **Open in Browser**.
 4. Your team's home page should appear in your laptop's browser.
@@ -112,9 +108,13 @@ Running everything takes a while. To run less, use the plain script and add `-k`
 
 ## If something goes wrong
 
-**`bash: setup.sh: No such file or directory`** (or the same for `start.sh` or `runserver.sh`). You are not in the top folder of your repository. Type `cd ~/ChesapeakeCommunityConnect` or `cd ~/CDSpecCollab` and try again.
+**`bash: setup.sh: No such file or directory`** (or the same for `start.sh`). You are not in the top folder of your repository. Type `cd ~/ChesapeakeCommunityConnect` or `cd ~/CDSpecCollab` and try again.
 
-**`Virtual environment not found. Run bash setup.sh first.`** (ChesapeakeCommunityConnect.) Part 1 has not been done, or did not finish. Run `bash setup.sh` and read its last lines.
+**`The virtual environment is missing. Run bash setup.sh first.`** Part 1 has not been done, or did not finish. Run `bash setup.sh` and read its last lines.
+
+**`The project now uses Python ... Run bash setup.sh to bring your VM up to date.`** The team has moved to a newer version of Python since you last set up. Run `bash setup.sh`; it installs the new version and makes the virtual environment again.
+
+**Set-up stops with `InconsistentMigrationHistory`.** The project's migrations have been rebuilt since your database was made. Ask at the next stand-up how the team is recreating its development databases; do not delete anything until you have.
 
 **`DJANGO_SECRET_KEY is not set`.** Django has not found your key. Go back to [11 Set up your `.env` file](11-set-up-your-env-file.md), Part 1, and check that `.env` is in the same folder as `manage.py` and has your key on the `DJANGO_SECRET_KEY=` line.
 

@@ -57,9 +57,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'account.apps.AccountConfig',
+    'users.apps.UsersConfig',
     'django.contrib.sites',
-    'cccSite.allauth_apps.AllauthAccountConfig',
+    'allauth',
+    'allauth.account',
     'allauth.socialaccount',
     'allauth.socialaccount.providers.google',
     'axes',
@@ -77,7 +78,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'allauth.account.middleware.AccountMiddleware',
-    'account.middleware.MemberSessionMiddleware',
+    'users.middleware.MemberSessionMiddleware',
     'axes.middleware.AxesMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -225,16 +226,16 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # django-axes locks the administration site after repeated wrong passwords.
 SITE_ID = 1
 
-# allauth's account app calls itself "account", as this project's own app does, so it is installed under
-# another label (cccSite/allauth_apps.py) and its migrations are kept in this project
-MIGRATION_MODULES = {'allauth_account': 'cccSite.allauth_account_migrations'}
+# the user model is this project's own (users/models.py): Django's user with one more field, and exactly
+# the model CDSpecCollab has, so that the two sites keep their accounts in tables of the same shape
+AUTH_USER_MODEL = 'users.User'
 
 AUTHENTICATION_BACKENDS = [
     'axes.backends.AxesStandaloneBackend',
     'django.contrib.auth.backends.ModelBackend',
 ]
 
-LOGIN_URL = 'account:signin'
+LOGIN_URL = 'users:signin'
 
 # passwords are hashed with bcrypt, as this site has always hashed them; the others are listed so that
 # Django can still check a password stored another way (a staff user's, say) and then re-hash it
@@ -246,7 +247,7 @@ PASSWORD_HASHERS = [
     'django.contrib.auth.hashers.ScryptPasswordHasher',
 ]
 
-ACCOUNT_ADAPTER = 'account.adapters.AccountAdapter'
+ACCOUNT_ADAPTER = 'users.adapters.AccountAdapter'
 ACCOUNT_SIGNUP_FIELDS = ['username*', 'email*', 'password1*', 'password2*']
 ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
 ACCOUNT_CONFIRM_EMAIL_ON_GET = True          # opening the link in the email confirms the address

@@ -1,7 +1,7 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from account.models import Member
+from users.models import Member
 from mapViewer.models import MapPost, PostComment, PostComment
 from .models import CommentReport, CommentReport, PostReport, UserReport
 

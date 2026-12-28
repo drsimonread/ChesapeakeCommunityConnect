@@ -54,7 +54,7 @@ The address usually changes each time the VM starts, and an out-of-date `HostNam
 2. Wait for the coloured **SSH:** box to appear in the bottom-left corner.
 3. Open the **File** menu, choose **Open Recent**, and click your repository's folder (`~/CDSpecCollab` or `~/ChesapeakeCommunityConnect`).
 4. Open the terminal with **Ctrl+`**. The prompt should end with your repository's name.
-5. Activate the project's virtual environment: type `source cccSite/.venv/bin/activate` (ChesapeakeCommunityConnect) or `source .venv/bin/activate` (CDSpecCollab) and press **Enter** or **Return**. Check that the prompt now begins with `(.venv)`.
+5. Activate the project's virtual environment: type `source cccSite/.venv/bin/activate` (ChesapeakeCommunityConnect) or `source cd_spec_viewer_web/.venv/bin/activate` (CDSpecCollab) and press **Enter** or **Return**. Check that the prompt now begins with `(.venv)`.
 
 Full instructions: [06 Use VS Code with your VM](06-use-vscode-with-your-vm.md), Steps 4 and 8.
 

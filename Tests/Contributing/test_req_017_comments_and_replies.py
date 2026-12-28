@@ -50,7 +50,7 @@ class Req017CommentsAndReplies(support.RequirementTest):
         response = self.client.post(self.url, {"action": "comment", "content": "Anonymous words"})
 
         self.assertEqual(PostComment.objects.count(), 0)
-        self.assertIn(reverse("account:signin"), response["Location"])
+        self.assertIn(reverse("users:signin"), response["Location"])
 
     def test_ac2_reply_records_the_comment_it_answers(self):
         """AC 2: a reply is linked to the comment it answers."""

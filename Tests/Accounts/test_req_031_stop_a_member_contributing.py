@@ -16,7 +16,7 @@ Acceptance criteria (from Documentation/Requirements/srs.md):
 """
 from django.urls import reverse
 
-from account.models import AccountCreation
+from users.models import AccountCreation
 from mapViewer.models import MapPost, PostComment
 
 import support
@@ -57,7 +57,7 @@ class Req031StopAMemberContributing(support.RequirementTest):
         """AC 2: a forum submitted by a banned member is not saved."""
         support.sign_in(self.client, self.banned)
 
-        self.client.post(reverse("account:create_forum"), support.forum_form())
+        self.client.post(reverse("users:create_forum"), support.forum_form())
 
         self.assertEqual(MapPost.objects.count(), 0)
 
@@ -73,7 +73,7 @@ class Req031StopAMemberContributing(support.RequirementTest):
 
     def test_ac3_banned_email_address_cannot_be_used_again(self):
         """AC 3: nobody can sign up with a banned member's email address."""
-        self.client.post(reverse("account:signup"), {
+        self.client.post(reverse("users:signup"), {
             "email": self.banned.email, "username": "newname", "displayname": "New Name",
             "password": "another long password", "confirmpassword": "another long password",
         })
@@ -82,7 +82,7 @@ class Req031StopAMemberContributing(support.RequirementTest):
 
     def test_ac3_banned_username_cannot_be_used_again(self):
         """AC 3: nobody can sign up with a banned member's username."""
-        self.client.post(reverse("account:signup"), {
+        self.client.post(reverse("users:signup"), {
             "email": "fresh@example.com", "username": "barred", "displayname": "New Name",
             "password": "another long password", "confirmpassword": "another long password",
         })

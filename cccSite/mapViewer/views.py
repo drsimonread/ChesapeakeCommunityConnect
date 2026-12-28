@@ -5,7 +5,7 @@ from django.http import Http404, HttpResponse, HttpResponseForbidden
 from django.http import JsonResponse
 from django.conf import settings
 from django.db.models import Q
-from account.models import Member
+from users.models import Member
 from .models import *
 from .forms import *
 from math import asin, cos, isfinite, radians, sin, sqrt
@@ -296,7 +296,7 @@ def edit_post(request, want):
 
     if not request.session.get("user"):
         return redirect(
-            f"{reverse('account:signin')}?next={request.path}"
+            f"{reverse('users:signin')}?next={request.path}"
         )
 
     if not _is_post_author(request, post):
@@ -347,7 +347,7 @@ def delete_post(request, want):
 
     if not request.session.get("user"):
         return redirect(
-            f"{reverse('account:signin')}?next={request.path}"
+            f"{reverse('users:signin')}?next={request.path}"
         )
 
     if not _is_post_author(request, post):
@@ -482,7 +482,7 @@ def post_detail(request, want):
         elif request.method == "POST" and request.POST.get("action") == "comment":
             if not request.session.get("user"):
                 return redirect(
-                    f"{reverse('account:signin')}?next={request.path}"
+                    f"{reverse('users:signin')}?next={request.path}"
                 )
 
             comment_form = PostCommentForm(request.POST)
@@ -633,7 +633,7 @@ def notifications(request):
 
     if not member_id:
         return redirect(
-            f"{reverse('account:signin')}?next={request.path}"
+            f"{reverse('users:signin')}?next={request.path}"
         )
 
     if request.method == "POST":
