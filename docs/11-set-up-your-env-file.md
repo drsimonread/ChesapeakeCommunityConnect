@@ -63,13 +63,11 @@ Django uses its "secret key" to sign cookies and password reset links. Each of y
 
 On ChesapeakeCommunityConnect, a `.env` made by `setup.sh` already has a key of its own on that line; you may leave it.
 
-### Step 4: Set the database password (CDSpecCollab only)
+### Step 4: Leave the database alone
 
-CDSpecCollab keeps its data in a PostgreSQL database on your VM, and Django needs that database's password.
+There is nothing to set for the database. For everyday development both projects keep their data in a single file on your VM (a "SQLite" database, `db.sqlite3`, beside `manage.py`), which Django makes by itself and which needs no password. The line `SITE_MODE=development` in `.env` is what chooses it.
 
-1. In `.env`, find the line beginning `POSTGRES_PASSWORD=`.
-2. Leave the line as it is. When you run `setup.sh` in guide 12, it chooses a password for the database, gives it to PostgreSQL and writes it on this line for you.
-3. If your VM already has a PostgreSQL database with a password you chose yourself, type that password after the equals sign instead, and save the file; `setup.sh` then uses yours.
+The finished site runs on a database server, MariaDB, instead. When your team wants to try that, `bash setup.sh --mariadb` sets it up and writes the lines it needs (they begin `MARIADB_`) in your `.env` for you; guide 12 says more.
 
 ### Step 5: Check that git cannot see your `.env`
 
@@ -194,7 +192,7 @@ Notice that the lines beginning `# EMAIL_` in `.env.example` stay commented out 
 
 **`ModuleNotFoundError: No module named 'dotenv'`.** The package that reads `.env` is not installed in your virtual environment. Check that the prompt begins with `(.venv)`, then type `pip install -r requirements.txt` in the folder from Step 1 and press **Enter** or **Return**.
 
-**`password authentication failed for user "postgres"` (CDSpecCollab).** The password in `.env` is not the one your database has. Correct the `POSTGRES_PASSWORD=` line (Step 4), save, and restart the server.
+**`Missing or empty MariaDB settings` when the site starts.** Your `.env` says `SITE_MODE=production`, but MariaDB has not been set up on your VM. Either change the line back to `SITE_MODE=development`, or run `bash setup.sh --mariadb` (guide 12).
 
 **The site runs but shows no map, or says address lookup is unavailable.** `GOOGLE_API_KEY` is missing, or Django has not read it yet. Check the line in `.env` (Step 10), then stop and restart the development server.
 

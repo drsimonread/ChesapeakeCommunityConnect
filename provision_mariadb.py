@@ -13,8 +13,11 @@ from dotenv import dotenv_values
 from dotenv.parser import parse_stream
 
 KEYS = ("MARIADB_HOST", "MARIADB_PORT", "MARIADB_NAME", "MARIADB_USER", "MARIADB_PASSWORD")
+# The database and the user to make when .env names none. setup.sh passes each project's own, from
+# project.conf, so that this file can be the same in both team repositories.
 DEFAULTS = {"MARIADB_HOST": "127.0.0.1", "MARIADB_PORT": "3306",
-            "MARIADB_NAME": "chesapeakeconnect", "MARIADB_USER": "cccapp"}
+            "MARIADB_NAME": os.environ.get("MARIADB_DEFAULT_NAME", "chesapeakeconnect"),
+            "MARIADB_USER": os.environ.get("MARIADB_DEFAULT_USER", "cccapp")}
 
 
 def fail(message):

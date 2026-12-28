@@ -1,14 +1,14 @@
-# The packages the site needs, each at the version the team has tested.
-# setup.sh installs them (and whatever they need in turn) into cccSite/.venv.
-bcrypt==5.1.0
-Django==6.1.4
-django-allauth[socialaccount]==65.23.4
-django-axes==9.1.1
-google-auth==2.63.7
-googlemaps==4.10.0
-mysqlclient==2.3.2
-pillow==13.0.0
-python-dotenv==1.2.5
-python-magic==0.4.27
-requests==2.34.2
-whitenoise==6.12.0
+# The packages the site needs. No versions are given, so setup.sh installs the
+# newest of each (and whatever they need in turn) into cccSite/.venv.
+bcrypt
+Django
+django-allauth[socialaccount]
+django-axes
+google-auth
+googlemaps
+mysqlclient
+pillow
+python-dotenv
+python-magic
+requests
+whitenoise

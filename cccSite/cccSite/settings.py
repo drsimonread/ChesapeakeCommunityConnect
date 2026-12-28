@@ -21,7 +21,8 @@ BASE_DIR =  Path(__file__).resolve().parent.parent
 
 # Load private environment variables from the local .env file
 load_dotenv(BASE_DIR / ".env")
-CCCSITE_MODE = os.getenv('CCCSITE_MODE', 'development')
+# SITE_MODE is the name both team projects use; CCCSITE_MODE is this project's older name for it, still read
+CCCSITE_MODE = os.getenv('SITE_MODE') or os.getenv('CCCSITE_MODE', 'development')
 
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups" 
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
@@ -166,7 +167,7 @@ elif CCCSITE_MODE == 'production':
         }
     }
 else:
-    raise ImproperlyConfigured('CCCSITE_MODE must be development or production')
+    raise ImproperlyConfigured('SITE_MODE must be development or production')
 
 
 # Password validation

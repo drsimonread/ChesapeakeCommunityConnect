@@ -38,8 +38,10 @@ The script prints a numbered heading as it starts each of its six jobs:
 | 2 | Installs the version of Python the project runs on, and makes a virtual environment for it in the project folder (`cccSite/.venv` or `cd_spec_viewer_web/.venv`) |
 | 3 | Installs the Python packages listed in `requirements.txt` |
 | 4 | Makes your `.env` file if you have none (yours, from guide 11, is kept as it is) |
-| 5 | Sets up the database (for CDSpecCollab it also chooses the database's password and writes it in your `.env`) |
+| 5 | Sets up the database (for development there is nothing to do: it is a single file, which Django makes) |
 | 6 | Applies the database migrations |
+
+Aside: the finished site keeps its data in a database server, MariaDB, not in a file. To run your copy the same way, type `bash setup.sh --mariadb` once (it installs MariaDB, makes the project's database and its user, and writes their details in your `.env`), and then start the site with `bash start.sh --mariadb`. You do not need this for onboarding; your release manager will say when the team wants it.
 
 Notice that the script is safe to run again, and that you should: run `bash setup.sh` whenever you pull changes that alter `requirements.txt`, the migrations or `project.conf`. If in doubt, run it; when nothing has changed it finishes in seconds.
 
@@ -60,7 +62,7 @@ Critical Thinking: you found some things that do not work. How would you find ou
 
 Your repository has two sets of tests ([01 How the team works](01-how-the-team-works.md) introduced them). "Acceptance tests" check that the site does what each requirement says; they live in `Tests/`. "Unit tests" check small pieces of the code on their own; they live beside the code, in each app.
 
-BEWARE (CDSpecCollab): the tests make a database of their own beside the real one, so PostgreSQL must be running. Neither set of tests touches the site's real data.
+Neither set of tests touches the site's real data: the tests make a database of their own, use it and throw it away.
 
 ### Step 1: Run the acceptance tests
 
@@ -122,7 +124,7 @@ Running everything takes a while. To run less, use the plain script and add `-k`
 
 **`Error: That port is already in use.`** A server is still running in another terminal. Find that terminal and press **Ctrl+C** in it.
 
-**The tests stop with `connection to server ... failed: Connection refused`.** (CDSpecCollab.) PostgreSQL is not running. Type `sudo service postgresql start`, press **Enter** or **Return**, and run the tests again.
+**The site or the tests stop with `Can't connect to server on '127.0.0.1'`.** Your `.env` says `SITE_MODE=production`, and MariaDB is not running. Start the site with `bash start.sh`, which starts MariaDB for you, or go back to the development database by changing the line to `SITE_MODE=development`.
 
 **The tests stop with `ModuleNotFoundError`.** The project's packages are not installed in its virtual environment. Do Part 1 again.
 

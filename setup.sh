@@ -10,7 +10,7 @@ set -euo pipefail
 
 usage() {
     cat <<'EOF'
-Usage: bash setup.sh [--skip-system-packages]
+Usage: bash setup.sh [--mariadb] [--skip-system-packages]
 
   1. installs the system packages the project needs (asks for your password);
   2. installs the project's version of Python, and makes a virtual environment;
@@ -19,14 +19,21 @@ Usage: bash setup.sh [--skip-system-packages]
   5. sets up the database;
   6. applies the database migrations.
 
+For everyday development the database is a single file (SQLite), which needs
+no setting up. The finished site runs on MariaDB:
+
+  --mariadb               Also install MariaDB, make the project's database and
+                          its user in it, and write their details in your .env.
   --skip-system-packages  Leave out step 1 (the packages must already be there).
   -h, --help              Show this help and change nothing.
 EOF
 }
 
 SKIP_SYSTEM_PACKAGES=false
+WITH_MARIADB=false
 for argument in "$@"; do
     case "$argument" in
+        --mariadb) WITH_MARIADB=true ;;
         --skip-system-packages) SKIP_SYSTEM_PACKAGES=true ;;
         -h|--help) usage; exit 0 ;;
         *) printf 'Unknown option: %s\n' "$argument" >&2; usage >&2; exit 2 ;;
@@ -53,20 +60,6 @@ if (( EUID != 0 )); then
     SUDO=(sudo)
 fi
 
-# Run a command as the database's own administrator, the system user "postgres".
-as_postgres() {
-    if (( EUID == 0 )); then
-        runuser -u postgres -- "$@"
-    else
-        sudo -u postgres "$@"
-    fi
-}
-
-# Read one value from the .env file (the text after NAME=).
-env_value() {
-    grep -E "^$1=" "$SITE_DIR/.env" | tail -n 1 | cut -d= -f2- || true
-}
-
 # Write one value into the .env file, replacing the line that starts NAME=.
 set_env_value() {
     if grep -qE "^$1=" "$SITE_DIR/.env"; then
@@ -82,8 +75,8 @@ printf 'Setting up %s.\n' "$PROJECT_NAME"
 if [[ "$SKIP_SYSTEM_PACKAGES" == false ]]; then
     printf '\n1. Installing system packages...\n'
     PACKAGES=(git curl ca-certificates $SYSTEM_PACKAGES)
-    if [[ "$DATABASE" == postgresql ]]; then
-        PACKAGES+=(postgresql)
+    if [[ "$WITH_MARIADB" == true ]]; then
+        PACKAGES+=(mariadb-server)
     fi
     "${SUDO[@]}" apt-get update
     "${SUDO[@]}" apt-get install -y "${PACKAGES[@]}"
@@ -126,22 +119,18 @@ else
 fi
 
 # ---- 5. the database -------------------------------------------------------
-if [[ "$DATABASE" == postgresql ]]; then
-    printf '\n5. Setting up the PostgreSQL database...\n'
-    if ! pg_isready --quiet; then
-        "${SUDO[@]}" service postgresql start
+if [[ "$WITH_MARIADB" == true ]]; then
+    printf '\n5. Setting up the MariaDB database...\n'
+    if ! "${SUDO[@]}" mariadb-admin ping --silent >/dev/null 2>&1; then
+        "${SUDO[@]}" service mariadb start
         sleep 3
     fi
-    DATABASE_PASSWORD="$(env_value POSTGRES_PASSWORD)"
-    if [[ -z "$DATABASE_PASSWORD" || "$DATABASE_PASSWORD" == "$DATABASE_PASSWORD_PLACEHOLDER" ]]; then
-        # no password chosen yet: make one, and keep it in .env, where Django reads it
-        DATABASE_PASSWORD="$("$VENV_PYTHON" -c 'import secrets; print(secrets.token_urlsafe(24))')"
-        set_env_value POSTGRES_PASSWORD "$DATABASE_PASSWORD"
-    fi
-    # give the database's own administrator the password that Django will use
-    as_postgres psql --quiet -c "ALTER USER postgres WITH PASSWORD '$DATABASE_PASSWORD';"
+    # provision_mariadb.py makes the database and its user, chooses the user's password and writes
+    # all of it in .env; the name and the user to make come from project.conf
+    MARIADB_DEFAULT_NAME="$MARIADB_DATABASE_NAME" MARIADB_DEFAULT_USER="$MARIADB_DATABASE_USER" \
+        "$VENV_PYTHON" "$ROOT_DIR/provision_mariadb.py" "$SITE_DIR/.env"
 else
-    printf '\n5. The database is a single file (SQLite), which Django makes by itself.\n'
+    printf '\n5. The development database is a single file (SQLite), which Django makes by itself.\n'
 fi
 
 # ---- 6. migrations ---------------------------------------------------------
@@ -155,5 +144,13 @@ if ! "$VENV_PYTHON" manage.py migrate --noinput; then
     exit 1
 fi
 
+if [[ "$WITH_MARIADB" == true ]]; then
+    printf '\nApplying the database migrations to MariaDB as well...\n'
+    SITE_MODE=production "$VENV_PYTHON" manage.py migrate --noinput
+fi
+
 printf '\nSet-up is complete. Start the site with: bash start.sh\n'
+if [[ "$WITH_MARIADB" == true ]]; then
+    printf 'To run it on MariaDB: bash start.sh --mariadb (or put SITE_MODE=production in %s).\n' "$SITE_FOLDER/.env"
+fi
 printf 'Then open http://127.0.0.1:%s/ in your browser.\n' "$PORT"

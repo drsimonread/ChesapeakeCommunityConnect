@@ -187,7 +187,7 @@ Copilot is good at writing tests, and it is welcome here. Two cautions. First, r
 
 **The run says `NOT OK` and lists a test as "built early".** Somebody built the feature (perhaps you). Delete the `@support.not_yet_built` line above that test.
 
-**Every test fails with a database error.** (CDSpecCollab.) PostgreSQL is not running: see guide 12, "If something goes wrong".
+**Every test fails with a database error.** Your `.env` probably says `SITE_MODE=production` while MariaDB is not running: see guide 12, "If something goes wrong".
 
 ## What to do next
 
