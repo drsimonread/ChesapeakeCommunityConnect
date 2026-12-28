@@ -31,7 +31,7 @@ Every student is a developer. On top of that, each team has three leads, and the
 |---|---|
 | Requirements lead | Writes the requirements and keeps the specification consistent |
 | QA lead | Is the team's liaison with the client. Keeps the acceptance test plan, writes the acceptance tests before a requirement is built and checks it after |
-| Release manager | Leads the development work: runs iteration planning, checks that work is progressing, keeps `development` working and makes each release |
+| Project lead | Leads the development work: runs iteration planning, checks that work is progressing, keeps `development` working and makes each release |
 | Developer (everyone) | Takes issues, builds them on a branch, merges into `development`, and keeps the unit tests for their own code |
 
 "QA" is quality assurance: the people whose job is to find out whether the software does what was asked.
@@ -48,7 +48,7 @@ Here is the journey of one piece of work, and the guide that covers each step.
 6. You make a branch named for the issue, build the change with its unit tests, commit and push (guides 13 and 17).
 7. You merge your branch into `development` yourself (guide 16). The rule is "You break it, you fix it."
 8. The acceptance tests now pass, and the QA lead moves the card on.
-9. At a release, the release manager merges `development` into `main`, and the QA lead shows the release to the client.
+9. At a release, the project lead merges `development` into `main`, and the QA lead shows the release to the client.
 
 ## The ground rules
 

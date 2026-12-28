@@ -53,11 +53,11 @@ A test for a requirement that nobody has built yet is marked "not yet built". It
 - **A requirement passes** when every one of its test cases passes.
 - **A run is `OK`** when no test fails, none ends in an error, and no test marked "not yet built" passes unnoticed.
 
-These criteria guide the decision to release; they do not forbid one. The release manager may release a version that does not yet meet every requirement, provided it is secure and runs, and the release notes then list what is missing.
+These criteria guide the decision to release; they do not forbid one. The project lead may release a version that does not yet meet every requirement, provided it is secure and runs, and the release notes then list what is missing.
 
 ## 8. Suspension and resumption
 
-Testing stops if `development` does not start or its migrations fail. It starts again, from the beginning of the suite, once the release manager confirms that `development` runs.
+Testing stops if `development` does not start or its migrations fail. It starts again, from the beginning of the suite, once the project lead confirms that `development` runs.
 
 ## 9. Test deliverables
 
@@ -86,7 +86,7 @@ A team VM set up as the guides in `docs` describe, with the project's Python env
 |---|---|
 | QA lead | This plan, the acceptance tests, the summary of each run, and showing each release to the client |
 | Developers | The unit tests and their notes; fixing what the acceptance tests find |
-| Release manager | Deciding when to release, with section 7 as the guide, and telling the QA lead when it is done |
+| Project lead | Deciding when to release, with section 7 as the guide, and telling the QA lead when it is done |
 | Client | Accepting or rejecting each requirement |
 
 ## 13. Risks
@@ -362,7 +362,7 @@ Result: `OK`.
 | Role | Name | Date |
 |---|---|---|
 | QA lead | | |
-| Release manager | | |
+| Project lead | | |
 | Client | | |
 
 ---

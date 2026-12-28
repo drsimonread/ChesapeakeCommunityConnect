@@ -33,10 +33,10 @@ Every student is a developer. On top of that, each team fills four roles. Roles 
 | Client (the instructor, or the project's sponsor) | Says what the software is for; agrees requirements; accepts or rejects each release |
 | Requirements lead | Runs the requirements track: gathers the client's needs (through the QA lead, who is the team's liaison with the client), writes requirements, keeps the specification consistent |
 | QA lead | Is the team's liaison with the client: arranges the meetings, sends what is to be agreed, shows each release and collects the response, and approves issues on the client's behalf. Keeps the acceptance test plan. Turns each requirement's acceptance criteria into tests before it is built, and verifies it after. Finds work for the students working in QA. Writes a bi-weekly report on what the tests show |
-| Release manager (who is also the development lead) | Runs the development track: leads the team in choosing which Ready requirements to build, and checks in with developers to see that their work is progressing. Reports every stall, any action taken on it and any change of plan to the instructor in a bi-weekly report. Keeps `development` working, prepares each release and its notes, and merges `development` into `main` to make it |
+| Project lead (who is also the development lead) | Runs the development track: leads the team in choosing which Ready requirements to build, and checks in with developers to see that their work is progressing. Reports every stall, any action taken on it and any change of plan to the instructor in a bi-weekly report. Keeps `development` working, prepares each release and its notes, and merges `development` into `main` to make it |
 | Developers (everyone) | Take issues, build on their own branches, merge into `development` under "You break it, you fix it." Keep the unit tests and the notes on them. Each writes a short bi-weekly report |
 
-The release manager merges `development` into `main`, on their own initiative. They tell the QA lead, so that QA can ask the client for a response, and report the release to the instructor in their bi-weekly report, which nobody but the instructor sees.
+The project lead merges `development` into `main`, on their own initiative. They tell the QA lead, so that QA can ask the client for a response, and report the release to the instructor in their bi-weekly report, which nobody but the instructor sees.
 
 ## 3. The two tracks
 
@@ -54,9 +54,9 @@ During each iteration, the requirements lead and anyone not fully occupied with 
 
 During the same iteration, the developers build the requirements made Ready in the previous one:
 
-1. At iteration planning, the team, led by the release manager, chooses which Ready requirements to build. Each developer takes an issue and agrees a rough size for it with the release manager: small (about a class), medium (about a week) or large (the whole iteration). The size is written on the issue.
+1. At iteration planning, the team, led by the project lead, chooses which Ready requirements to build. Each developer takes an issue and agrees a rough size for it with the project lead: small (about a class), medium (about a week) or large (the whole iteration). The size is written on the issue.
 2. Each developer makes a branch `issue_number-username` from `development`, builds, commits with the issue number and requirement identifier in the message, and merges into `development` once the work is functional and secure (onboarding guides 13 to 17).
-3. Throughout the iteration, the release manager checks in with the developers to see that progress is being made, and at the end of each iteration sends the instructor a short report: every stall (an issue whose owner has made no commits), and what was done about it. The instructor acts on any stall that lasts a week. The release manager may move work between people, or back to Ready for a later iteration, whenever the check-ins show it is needed, and says so in the same report.
+3. Throughout the iteration, the project lead checks in with the developers to see that progress is being made, and at the end of each iteration sends the instructor a short report: every stall (an issue whose owner has made no commits), and what was done about it. When a stall has lasted a week, the project lead sends the instructor a message at once, without waiting for the report, and the instructor acts on it. The project lead may move work between people, or back to Ready for a later iteration, whenever the check-ins show it is needed, and says so in the same report.
 4. The QA lead runs the acceptance tests against `development`, and moves a requirement's card to **Verified** when they pass.
 5. At the iteration review, the team demonstrates the Verified requirements to the client.
 
@@ -66,11 +66,11 @@ The sizes are for planning and for the retrospective, where comparing them with 
 
 Sooner or later somebody will not get round to a piece of work that matters. Passing it on is ordinary, not an admission, and it is done quietly:
 
-1. The owner (or the release manager, after asking them) removes their name from the issue.
+1. The owner (or the project lead, after asking them) removes their name from the issue.
 2. They add one line to the issue: where the work stands, and which branch holds it.
 3. Whoever takes it makes their own `issue_number-username` branch from that branch, so that both people's commits stay on record.
 
-There is no label and no announcement in class. The reassignment appears only in the release manager's bi-weekly report to the instructor.
+There is no label and no announcement in class. The reassignment appears only in the project lead's bi-weekly report to the instructor.
 
 ### What developers do while requirements are not ready
 
@@ -86,7 +86,7 @@ A developer who still has nothing to do (it should be rare) joins QA, and helps 
 
 ### What QA does while nothing is waiting to be tested
 
-The QA lead finds work for the students working in QA; it is not the release manager's job. Work that never waits for a requirement to be built includes:
+The QA lead finds work for the students working in QA; it is not the project lead's job. Work that never waits for a requirement to be built includes:
 
 - writing the tests still missing for known faults (the issues under "Tests to write for the faults" in each repository);
 - doing the manual checks, and writing new ones;
@@ -203,16 +203,16 @@ The branch rules stay as they are:
 
 Requirements work follows exactly the same rules: a requirements change is an issue, a branch and a merge into `development`, like any other change. The specification on `main` is therefore always the specification of the released software, and the one on `development` is the specification being worked towards.
 
-The acceptance tests guide a release; they do not gate it. For flexibility, the release manager may release a version that does not meet every known requirement, provided it is secure and runs; the release notes list what is missing as known problems. The same condition governs every merge into `development`.
+The acceptance tests guide a release; they do not gate it. For flexibility, the project lead may release a version that does not meet every known requirement, provided it is secure and runs; the release notes list what is missing as known problems. The same condition governs every merge into `development`.
 
 At each release (mid-semester and end of semester):
 
-1. The release manager announces a freeze: only fixes are merged into `development` until the release is done.
+1. The project lead announces a freeze: only fixes are merged into `development` until the release is done.
 2. The QA lead runs every acceptance test and the traceability script.
-3. The release manager, on their own initiative, merges `development` into `main` and tags the merge commit (`v2026.1`, `v2026.2` and so on). Nobody's permission is needed.
-4. The release manager writes release notes (the requirements in the release, and any known problems) in `Documentation/Releases/`, and tells the QA lead that the release is made.
+3. The project lead, on their own initiative, merges `development` into `main` and tags the merge commit (`v2026.1`, `v2026.2` and so on). Nobody's permission is needed.
+4. The project lead writes release notes (the requirements in the release, and any known problems) in `Documentation/Releases/`, and tells the QA lead that the release is made.
 5. QA shows the release to the client (by email, with the working software to look at, if a meeting cannot be had) and asks for a response. As the client accepts each requirement, its card moves to Accepted.
-6. The release manager reports the release to the instructor in that week's report.
+6. The project lead reports the release to the instructor in that week's report.
 
 ## 7. Meetings in each iteration
 
@@ -244,7 +244,7 @@ Because everything goes through issues, branches and commits, each student's con
 - issues they closed, and the requirements those served;
 - tests they wrote;
 - their own bi-weekly reports;
-- their role's duties for each iteration (planning notes, the release manager's and the QA lead's bi-weekly reports, release notes, retrospectives).
+- their role's duties for each iteration (planning notes, the project lead's and the QA lead's bi-weekly reports, release notes, retrospectives).
 
 Your instructor supplies a template and a filled-in example of each of these documents.
 

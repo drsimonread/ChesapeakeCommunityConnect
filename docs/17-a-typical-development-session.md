@@ -85,7 +85,7 @@ Code is only half of where the team's work lives. The other half is on GitHub: t
 2. Open the issue you are working on, and read anything added since your last session. A teammate may have answered a question or changed what is wanted.
 3. Click **Projects**, then your team's requirements board.
 4. Find the card for the requirement your issue serves (the issue's description names it, for example `REQ-012`).
-5. Check that the card is in the **In progress** column. If it is still in **Ready**, the team has not chosen it for this iteration: ask your release manager before you build it.
+5. Check that the card is in the **In progress** column. If it is still in **Ready**, the team has not chosen it for this iteration: ask your project lead before you build it.
 
 Full instructions: [18 Take your first issue](18-take-your-first-issue.md) and [19 Use the requirements board](19-use-the-requirements-board.md).
 

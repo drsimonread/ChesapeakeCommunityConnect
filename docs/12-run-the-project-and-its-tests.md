@@ -39,7 +39,7 @@ CDSpecCollab needs two things on your VM that its script checks for but does not
 3. Read what it prints, and continue to match:
    - If it ends with `Starting development server at http://0.0.0.0:8000/`, everything it needs is there. Go to Part 2, Step 3.
    - If it stops with `pyenv is not installed`, `Python 3.10.22 is required` or an error naming the database, your VM lacks one of the two things above. Continue with step 4.
-4. Ask your release manager (or, if you are the first on your team, your instructor) to set up `pyenv`, Python 3.10.22 and PostgreSQL on your VM with you.
+4. Ask your project lead (or, if you are the first on your team, your instructor) to set up `pyenv`, Python 3.10.22 and PostgreSQL on your VM with you.
 5. When the database exists, go back to [11 Set up your `.env` file](11-set-up-your-env-file.md), Part 1, Step 4 and put its password in your `.env`.
 6. Run `bash start.sh` again.
 
