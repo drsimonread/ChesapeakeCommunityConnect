@@ -50,7 +50,7 @@ The report has four parts.
 - **Commits** lists each of your commits: its date, its short code, its message, whether it has reached `development`, how many files and lines it changed, and the branch it was made on. "Merge" marks the merges you made, such as bringing `development` into your branch.
 - **Branches your work can be traced to** lists your branches, and flags any not named `issue_number-username` in lowercase.
 - **Issues** lists the issues you opened and closed in those dates, every issue assigned to you (open or closed), and your comments on issues.
-- **Things to check** lists anything that does not follow the team's routine: commit messages that do not start with an issue number, work not yet merged into `development`, issues you opened with nobody assigned, and any pull requests.
+- **Things to check** lists anything that does not follow the team's routine (including commits that are not on GitHub yet, and any complete week in the dates with fewer than two commits pushed): commit messages that do not start with an issue number, work not yet merged into `development`, issues you opened with nobody assigned, and any pull requests.
 
 Notice that the line counts include files you deleted or moved. Removing 30,000 lines of copied library files is useful work, but it is not 30,000 lines of effort, and nobody reads it as if it were.
 

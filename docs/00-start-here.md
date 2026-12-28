@@ -100,7 +100,7 @@ You have finished onboarding when all of these are true:
 - you have resolved a merge conflict (on the practice repository);
 - you can find your team's requirements board and say what each column means;
 - you have taken an issue;
-- `check-my-progress.py` shows your commits.
+- `check-my-progress.py` shows your commits, at least two of them pushed in each week.
 
 Nobody checks these off for you, and there is no deadline for the guides themselves. What your instructor does see is your record in the repository (guide 21), and what the first iteration asks of you is the skill quizzes and a first contribution.
 
