@@ -10,7 +10,9 @@ Writing a full specification before anyone writes code wastes most of a semester
 
 ## Iterations
 
-The semester is divided into two-week "iterations": short, fixed periods of work that each end with something that runs. Both teams keep the same calendar.
+The semester is divided into two-week "iterations": short, fixed periods of work that each end with something that runs. Both teams keep the same calendar, and each iteration runs from a Monday to a Monday.
+
+Class time is the team's "core hours": the only time the whole team is in one room. It is for what needs the team (planning, stand-ups, reviews, untangling a merge). Most of your building, testing and writing happens outside class, in your own time.
 
 | When in the iteration | What happens |
 |---|---|
@@ -97,9 +99,9 @@ Simon says: run it a day or two before each iteration ends, not on the last even
 
 Every four weeks, each member of the team also gives a "progress presentation" in class. It is assessed only on your presentation skills, not on how much progress you have to report; your progress is what the record above shows.
 
-## What you write each week
+## What you write each iteration
 
-Each developer writes a short weekly report: what you did, what you will do next and what is in your way. The leads write their own. Your instructor will tell you where to hand it in.
+Each developer writes a short bi-weekly report, due on the Monday an iteration ends: what you did in the iteration, what you will do next and what is in your way. The leads write their own. Your instructor will tell you where to hand it in.
 
 ## What to do next
 
