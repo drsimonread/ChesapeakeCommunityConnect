@@ -90,7 +90,7 @@ Everybody gets stuck. Simon says: say so early; a stall that is mentioned at a s
 At the end of each iteration, your instructor assesses what you contributed to it, and starts from the record you have left in the repository: your commits on every branch, whether they have reached `development`, and the issues you opened, closed, were assigned or commented on. You can see that same record whenever you like. In a terminal on your VM, in the top folder of your team's repository, type the following, with your own GitHub username in place of `sread`, and press **Enter** or **Return**:
 
 ```
-python3 docs/check-my-progress.py --login sread
+python3 Documentation/Onboarding/check-my-progress.py --login sread
 ```
 
 It shows the last two weeks, changes nothing, and lists anything that does not follow the team's routine, such as finished work that has not been merged, or a week with fewer than two commits pushed. [21 Check your progress](21-check-your-progress.md) explains how to choose an iteration's dates and how to read the report.

@@ -9,7 +9,7 @@ repository or on GitHub.
 
 Run it from inside your clone of the team repository, on your VM:
 
-    python3 docs/check-my-progress.py --login YOUR-GITHUB-USERNAME
+    python3 Documentation/Onboarding/check-my-progress.py --login YOUR-GITHUB-USERNAME
 
 Add --since and --until (YYYY-MM-DD) for a particular iteration; by
 default it shows the last 14 days. See guide 21 for the details.

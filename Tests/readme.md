@@ -28,7 +28,7 @@ To run less than everything, add `-k` and part of a name:
 
 Notice that the tests never touch the site's real data: Django makes a separate, empty database for them and removes it afterwards.
 
-Before the first run, the site needs its `.env` file (see `docs/11-set-up-your-env-file.md`); without one, Django stops with a message about `DJANGO_SECRET_KEY`. The tests need no Google Maps key: where the site would ask Google to find an address, the tests stand in for Google and answer themselves, so no test uses the network.
+Before the first run, the site needs its `.env` file (see `Documentation/Onboarding/11-set-up-your-env-file.md`); without one, Django stops with a message about `DJANGO_SECRET_KEY`. The tests need no Google Maps key: where the site would ask Google to find an address, the tests stand in for Google and answer themselves, so no test uses the network.
 
 ## Getting a summary
 

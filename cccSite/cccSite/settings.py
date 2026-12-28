@@ -35,12 +35,12 @@ SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-# the key lives in cccSite/.env, which git ignores, and never in this file: see docs/11-set-up-your-env-file.md
+# the key lives in cccSite/.env, which git ignores, and never in this file: see Documentation/Onboarding/11-set-up-your-env-file.md
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "").strip()
 if not SECRET_KEY or SECRET_KEY == "your_django_secret_key_here":
     raise ImproperlyConfigured(
         "DJANGO_SECRET_KEY is not set. Copy cccSite/.env.example to cccSite/.env and put a key of your own in it; "
-        "docs/11-set-up-your-env-file.md shows how."
+        "Documentation/Onboarding/11-set-up-your-env-file.md shows how."
     )
 
 GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID") or "316865720473-94ccs1oka6ev4kmlv5ii261dirvjkja0.apps.googleusercontent.com"
