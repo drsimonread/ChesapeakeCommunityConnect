@@ -10,9 +10,9 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 **Are you eligible?** You generally qualify if you are at least 13 years old and currently enrolled in a degree-granting programme (a college or university, for example).
 
-**You need a GitHub account.** If you do not have one, create it at the [GitHub sign-up page](https://github.com/signup). Choose your username with care: it appears in the address of every repository you own, and changing it later breaks links to them.
+**You need a GitHub account.** If you do not have one, create it at the [GitHub sign-up page](https://github.com/signup), using your College email address. Choose your username with care: it appears in the address of every repository you own, and changing it later breaks links to them.
 
-**Use your college email address on that account.** This is the single most important detail. Verification is fastest and most reliable when your GitHub account carries your college email address, because GitHub recognises the college's email domain automatically.
+**Use your College email address on that account.** This is the single most important detail: it is how GitHub knows you are a student, and so how you get GitHub Copilot's student plan, which you will use throughout the project. If you already have a GitHub account under a personal address, keep the account and add your College address to it (Step 1). Verification is fastest and most reliable when your GitHub account carries your college email address, because GitHub recognises the college's email domain automatically.
 
 ## Step 1: Add your college email to your GitHub account
 
