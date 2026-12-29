@@ -8,6 +8,8 @@ The Chesapeake Community Connection website serves as a hub for improving connec
 
 Some [training documents](Documentation/Onboarding/00-start-here.md) for developers are available.
 
+The [software development flow](Documentation/Onboarding/reference-software-development-flow.md) explains how the team works as a whole: issues, branches, merging, testing, releases and who does what.
+
 ## Important Links
 
 [STP Testing Track](Documentation/Sorted%20Documents%20(SP25)/SP25%20Documentation/STP_Testing_Tracking.md) 
