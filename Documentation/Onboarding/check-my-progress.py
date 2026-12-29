@@ -415,8 +415,8 @@ class ProgressReport:
                               "the work is ready (guide 16).")
         unpushed = [commit for commit in work if not commit.on_github]
         if unpushed:
-            self.notes.append(str(len(unpushed)) + " commit(s) are not on GitHub yet, so nobody else can see them; "
-                              "push your branch (guide 13).")
+            self.notes.append(str(len(unpushed)) + " commit(s) are not on GitHub yet, so nobody else (including Simon) "
+                              "can see them. Do a git push (guide 13).")
         for week_start, week_end, pushed_count in self.thin_weeks(work):
             self.notes.append("Only " + str(pushed_count) + " commit(s) pushed in the week " + week_start + " to "
                               + week_end + ". The team expects at least two commits pushed every week, even if one "
