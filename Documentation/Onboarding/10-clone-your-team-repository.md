@@ -18,7 +18,7 @@ If anything does not go as this guide describes, look in **If something goes wro
 You need:
 
 - Git installed, configured and connected to GitHub on your VM: [08 Install git on your VM](08-install-git-on-your-vm.md) and [09 Connect git to GitHub](09-connect-git-to-github.md).
-- To have accepted the invitation to collaborate on your team's repository. GitHub emails it to you, and it also appears at the top of your [GitHub notifications](https://github.com/notifications). Without it, you can copy the repository but not send changes back. If you have not had an invitation, ask your instructor.
+- To be a "collaborator" on your team's repository (someone allowed to push to it). Your instructor adds you: send your instructor an email, from your College address, giving your GitHub username and the name of your team, and do it as soon as you have a GitHub account, since nothing in this guide works until you are added. Then accept the invitation to collaborate on your team's repository. GitHub emails it to you, and it also appears at the top of your [GitHub notifications](https://github.com/notifications). Without it, you can copy the repository but not send changes back. If you have not had an invitation, ask your instructor.
 - To have read [01 How the team works](01-how-the-team-works.md), which explains why every piece of work starts as an issue. In Step 5 you raise an issue of your own, for your onboarding, and name your first branch after it.
 
 ## A word about branches
