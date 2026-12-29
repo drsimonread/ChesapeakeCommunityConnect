@@ -83,6 +83,7 @@ These are not steps on the path. Reach for them when you need them.
 | Guide | When you need it |
 |---|---|
 | [Training resources](reference-training-resources.md) | Tutorials for HTML, CSS, JavaScript, Python, Django and git. Start them in your first week: the skill quizzes on these fall in the first iteration |
+| [What to wear when you present](reference-business-casual-dress.md) | Before your first progress presentation. Business casual dress is required for every formal presentation and is part of your grade |
 | [Fix repeated VS Code Server downloads](reference-fix-vscode-server-repeated-downloads.md) | Only if connecting to your VM never finishes |
 | [Software development flow](reference-software-development-flow.md) | The full account of how the teams work, of which guide 01 is the short version |
 
@@ -138,4 +139,4 @@ Read [01 How the team works](01-how-the-team-works.md).
 
 ---
 
-*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2 and Claude Opus 5.6, AI models made by Anthropic.*
