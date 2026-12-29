@@ -4,7 +4,7 @@
 
 The onboarding guides give you working tools and a routine; they do not teach you the languages you will write with them. This page lists the tutorials that do. Work through them in roughly the order given, because each builds on the ones before it: HTML before CSS (you cannot style a page that does not exist), Python before Django (Django is a Python package), and so on.
 
-The skill quizzes in the first iteration are on exactly these: HTML, CSS, Python, JavaScript and git. You do not have to finish the tutorials before starting on the project. Start them alongside the onboarding guides, and come back to them whenever you meet something in the project that you do not yet understand.
+The skill quizzes in the first iteration are on exactly these: HTML, CSS, JavaScript, Python, Django and git. Each quiz has a study guide, on Blackboard, that lists the topics it may ask about. You do not have to finish the tutorials before starting on the project. Start them alongside the onboarding guides, and come back to them whenever you meet something in the project that you do not yet understand.
 
 If a link does not work, or a tutorial does not match what you see, look in **If something goes wrong** at the bottom of this page.
 
