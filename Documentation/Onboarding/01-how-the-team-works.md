@@ -99,6 +99,8 @@ Simon says: run it a day or two before each iteration ends, not on the last even
 
 Every four weeks, each member of the team also gives a "progress presentation" in class. It is assessed only on your presentation skills, not on how much progress you have to report; your progress is what the record above shows.
 
+**Business casual dress is required for every formal presentation, and it is part of your grade:** it has its own row in the presentation rubric. [What to wear when you present](reference-business-casual-dress.md) says what counts and where to find it cheaply nearby. Look at it now, not the night before.
+
 ## Two commits a week
 
 The team expects at least two commits, pushed to GitHub, from every member every week. That is a floor, not a target: most weeks you will make more.
@@ -119,4 +121,4 @@ Start [02 Apply for the GitHub Student Developer Pack](02-apply-for-github-stude
 
 ---
 
-*Prepared by Simon Read with help from Claude Fable 5.2, an AI model made by Anthropic.*
+*Prepared by Simon Read with help from Claude Fable 5.2 and Claude Opus 5.6, AI models made by Anthropic.*
