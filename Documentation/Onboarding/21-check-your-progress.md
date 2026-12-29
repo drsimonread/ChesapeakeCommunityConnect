@@ -43,6 +43,8 @@ python3 Documentation/Onboarding/check-my-progress.py --login sread --since 2027
 
 Both dates are included. A commit counts on the day it was written, even if you pushed it later.
 
+BEWARE: an iteration is two working weeks, so one with a recess in the middle covers three weeks on the calendar; give the script all three (for spring 2027, `--since 2027-03-01 --until 2027-03-21`). The script does not know about recesses, so under **Things to check** it reports the recess as a week with fewer than two commits pushed. Ignore that line: nothing is expected of you during a recess.
+
 ## Step 4: Read the report
 
 The report has four parts.
