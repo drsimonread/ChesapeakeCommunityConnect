@@ -86,6 +86,7 @@ These are not steps on the path. Reach for them when you need them.
 | [What to wear when you present](reference-business-casual-dress.md) | Before your first progress presentation. Business casual dress is required for every formal presentation and is part of your grade |
 | [Fix repeated VS Code Server downloads](reference-fix-vscode-server-repeated-downloads.md) | Only if connecting to your VM never finishes |
 | [Software development flow](reference-software-development-flow.md) | The full account of how the teams work, of which guide 01 is the short version |
+| [AI use statement](reference-ai-use-statement.md) | Whenever you hand in work for which AI is allowed and must be disclosed (the syllabus says which). Copy it, fill it in and submit it with the work |
 
 Start guide 02 as soon as you have read guide 01, even though nothing depends on it for a while: GitHub's student verification can take several days, and you can carry on with the other guides while you wait.
 
