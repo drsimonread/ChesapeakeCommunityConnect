@@ -10,15 +10,15 @@ Both semesters are divided into two-week "iterations" (short, fixed periods of w
 
 | Weeks | COSC 401 (first semester) | COSC 402 (second semester) |
 |---|---|---|
-| 1 to 2 | Iteration 0: onboarding (the guides in `Documentation/Onboarding`), learn the inherited system, baseline the specification | Iteration 0: re-establish the environment, review the spring plan with the client, re-baseline the specification |
-| 3 to 4 | Iteration 1 | Iteration 1 |
-| 5 to 6 | Iteration 2 | Iteration 2 |
-| 7 to 8 | Iteration 3, then the mid-semester release | Iteration 3, then the mid-semester release |
-| 9 to 10 | Iteration 4 | Iteration 4 |
-| 11 to 12 | Iteration 5 | Iteration 5 (feature freeze at its end) |
-| 13 to 14 | Iteration 6, then the end-of-semester release | Iteration 6: stabilise, final release and handover to next year's teams |
+| 1 to 2 | Iteration 1: onboarding (the guides in `Documentation/Onboarding`), learn the inherited system, baseline the specification | Iteration 1: re-establish the environment, review the spring plan with the client, re-baseline the specification |
+| 3 to 4 | Iteration 2 | Iteration 2 |
+| 5 to 6 | Iteration 3 | Iteration 3 |
+| 7 to 8 | Iteration 4, then the mid-semester release | Iteration 4, then the mid-semester release |
+| 9 to 10 | Iteration 5 | Iteration 5 |
+| 11 to 12 | Iteration 6 | Iteration 6 (feature freeze at its end) |
+| 13 to 14 | Iteration 7, then the end-of-semester release | Iteration 7: stabilise, final release and handover to next year's teams |
 
-Iteration 0 has no separate deadline for the onboarding guides and no checklist. Instead, every student takes multiple-choice quizzes on the main skills the projects need: HTML, CSS, Python, JavaScript, git and perhaps Django. Setting up VS Code and the Google Cloud VM is assumed, not quizzed. The quizzes count towards the grade, and every student takes them in both semesters.
+The first iteration has no separate deadline for the onboarding guides and no checklist. Instead, every student takes multiple-choice quizzes on the main skills the projects need: HTML, CSS, JavaScript, Python, Django and git. Setting up VS Code and the Google Cloud VM is assumed, not quizzed. The quizzes count towards the grade, and every student takes them in both semesters.
 
 Students write requirements from the start; there are no ready-made requirements to build first. They work from the specification already in the repository and from the guides, examples and analogies their instructor supplies. The instructor reviews each team's first requirements with them after the first iteration.
 
@@ -77,7 +77,7 @@ There is no label and no announcement in class. The reassignment appears only in
 The danger in any flow like this is developers standing idle because the requirements track is behind. Three kinds of work never wait for a Ready requirement:
 
 - **Maintenance:** fixing bugs and broken builds in what already exists (for example the conflict markers and deleted files of issues #53 and #28).
-- **Reverse-engineering:** documenting what the inherited system already does as requirements, so that the specification describes the real software. This is ideal work in Iteration 0 and early in COSC 401.
+- **Reverse-engineering:** documenting what the inherited system already does as requirements, so that the specification describes the real software. This is ideal work in the first iteration and early in COSC 401.
 - **Spikes:** short, time-limited experiments that answer a technical question the requirements track needs answered (such as "can the Google Maps API show 500 markers quickly enough?"). A spike ends with a written answer on its issue, and its code is thrown away or kept only if a later requirement needs it.
 
 Label these issues `maintenance`, `requirement-capture` and `spike`, so that they are easy to find and do not need a requirement identifier.
@@ -121,7 +121,7 @@ most know their county rather than a postcode.
 3. Choosing "All counties" shows every organisation again.
 **Source:** Client meeting, Week 3
 **Issues:** #118, #119
-**Tests:** tests/test_map_filter.py
+**Tests:** `Tests/Map/test_req_014_filter_by_county.py`
 ```
 
 Identifiers are never reused or renumbered, even when a requirement is withdrawn, because issues, commits and tests refer to them.
@@ -139,8 +139,8 @@ Each requirement has one card: an issue labelled `requirement`, whose title is t
 | Ready | Has acceptance criteria and tests, and issues to build it | The team, by choosing it at iteration planning |
 | In progress | Chosen for this iteration and being built | Its developers, when all its issues are merged into `development` |
 | Built | Merged into `development` | QA lead, when its tests pass |
-| Verified | Its acceptance tests pass on `development` | Client, at the iteration review |
-| Accepted | The client has seen it working in a release, and said so | QA lead, when the client responds |
+| Verified | Its acceptance tests pass on `development` | QA lead, when the client has seen it in a release and accepted it |
+| Accepted | The client has seen it working in a release, and said so | Nobody: it has arrived |
 
 A requirement the client no longer wants is "withdrawn": its card is closed, and the requirement stays in the specification, in the section for withdrawn requirements, with the reason.
 
@@ -178,7 +178,7 @@ A "traceability matrix" answers the question "which code and which tests exist b
 - every commit message starts with the issue number and names the requirement (`#118 REQ-014 Add the county filter`);
 - every acceptance test names its requirement in its docstring or test name.
 
-A short script (a good spike for Iteration 0) can then search the issues, the git log and the tests for each identifier and write `Documentation/Requirements/traceability.md`. The QA lead runs it before each release.
+A short script (a good spike for the first iteration) can then search the issues, the git log and the tests for each identifier and write `Documentation/Requirements/traceability.md`. The QA lead runs it before each release.
 
 ### Two kinds of testing
 
@@ -189,7 +189,7 @@ The teams keep two sets of tests, each with its own document and its own script.
 | What they check | That the site does what each requirement says | That each small piece of the code works on its own |
 | Kept by | QA | The developers |
 | Their document | An acceptance test plan in the traditional format, which refers to the requirements and to the actual tests | Notes on the unit tests: what is covered, what is not, and the rules the team keeps |
-| Their script | Runs every acceptance test and writes a summary, requirement by requirement | Runs every unit test and writes a summary, app by app, with statement and branch coverage from `coverage.py` (reported; there is no target) |
+| Their script | Runs every acceptance test and writes a summary, requirement by requirement | Runs every unit test and writes a summary, app by app |
 
 Your instructor supplies a template and an example of each. The summaries go into the acceptance test plan, the notes on the unit tests and the QA lead's bi-weekly report.
 
@@ -232,8 +232,8 @@ A client's time varies, and a client is not always able to come to class. Client
 
 The year has a different emphasis in each half:
 
-- **COSC 401** puts more weight on the requirements track: in Iterations 0 and 1, roughly half of each team captures the existing system as requirements while the rest fix what is broken and get the environment working. By the end of the semester, the specification should describe the real software, and the backlog of Ready requirements should cover at least the first iteration of COSC 402.
-- **COSC 402** puts more weight on the development track: requirements work continues, but most of it is refining and splitting requirements already agreed. Iteration 5 ends with a feature freeze, and Iteration 6 is for fixing, documenting and handing over.
+- **COSC 401** puts more weight on the requirements track: in Iterations 1 and 2, roughly half of each team captures the existing system as requirements while the rest fix what is broken and get the environment working. By the end of the semester, the specification should describe the real software, and the backlog of Ready requirements should cover at least the first iteration of COSC 402.
+- **COSC 402** puts more weight on the development track: requirements work continues, but most of it is refining and splitting requirements already agreed. Iteration 6 ends with a feature freeze, and Iteration 7 is for fixing, documenting and handing over.
 - **The handover** at the end of COSC 402 is a release like any other, plus a short `Documentation/handover.md` for next year's teams: what works, what is half-built (and on which branches), which requirements are Ready but unbuilt, and what the team would do next.
 
 ## 9. Evidence for assessment

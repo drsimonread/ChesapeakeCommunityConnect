@@ -61,7 +61,7 @@ Django uses its "secret key" to sign cookies and password reset links. Each of y
 5. Replace everything after the equals sign with the line you copied, with no spaces and no quotation marks.
 6. Save the file.
 
-On ChesapeakeCommunityConnect, a `.env` made by `setup.sh` already has a key of its own on that line; you may leave it.
+A `.env` made by `setup.sh` already has a key of its own on that line; you may leave it.
 
 ### Step 4: Leave the database alone
 
@@ -128,8 +128,8 @@ Notice that we leave the application restriction off. The site uses the one key 
 2. Find the line beginning `GOOGLE_API_KEY=`.
 3. Replace everything after the equals sign with your key, with no spaces and no quotation marks.
 4. Save the file.
-5. In the terminal running the development server, press **Ctrl+C** to stop it, then start it again (Step 6). Django reads `.env` only when it starts.
-6. Open the map page of the site and check that the map appears.
+
+You see the map for the first time in [12 Run the project and its tests](12-run-the-project-and-its-tests.md), Part 2, once the site is running. If you change the key later while the site is running, stop the server with **Ctrl+C** and start it again with `bash start.sh`: Django reads `.env` only when it starts.
 
 Notice that Maps use is charged to the same project as your VM. Google allows each project some free use every month, and one developer's testing normally stays inside it; anything beyond that comes out of your educational credits.
 
@@ -190,7 +190,7 @@ Notice that the lines beginning `# EMAIL_` in `.env.example` stay commented out 
 
 **`cp: cannot stat '.env.example'`.** You are in the wrong folder, or your branch is out of date. Repeat Step 1; if `.env.example` is still missing, bring your branch up to date with `development` ([16 Merge your branch into development](16-merge-your-branch-into-development.md)).
 
-**`ModuleNotFoundError: No module named 'dotenv'`.** The package that reads `.env` is not installed in your virtual environment. Check that the prompt begins with `(.venv)`, then type `pip install -r requirements.txt` in the folder from Step 1 and press **Enter** or **Return**.
+**`ModuleNotFoundError: No module named 'dotenv'`.** The package that reads `.env` is not installed in the project's virtual environment. Run `bash setup.sh` in the top folder of your repository (guide 12, Part 1), which installs the project's packages.
 
 **`Missing or empty MariaDB settings` when the site starts.** Your `.env` has no `MARIADB_` lines yet, because the database has not been set up on your VM. Run `bash setup.sh` (guide 12), which makes the database and writes them.
 

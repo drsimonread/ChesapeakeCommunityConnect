@@ -203,7 +203,7 @@ Keep it if you want to practise again; it does no harm. To remove it:
 
 ## If something goes wrong
 
-**No conflict appeared in Step 12.** `feature-b` was probably made after `feature-a` had been merged, so it already contained the change. Type `git checkout development`, then `git branch -D feature-a feature-b`, then repeat from Step 8, making both branches back to back before editing either.
+**No conflict appeared in Step 12.** `feature-b` was probably made after `feature-a` had been merged, so it already contained the change. Repeating the same steps would not help, because `development` now has that change too. Start again from Step 8 with two new branch names (`feature-c` and `feature-d`, wherever the steps say `feature-a` and `feature-b`) and two new messages on the `print` line (for example `Status: testing` and `Status: on hold`), making both branches back to back before editing either.
 
 **The Accept Current Change links do not appear.** Close the file's tab and open it again. If they still do not appear, edit the file by hand: keep the lines you want, and delete the three marker lines.
 

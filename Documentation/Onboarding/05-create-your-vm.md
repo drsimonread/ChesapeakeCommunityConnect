@@ -52,7 +52,7 @@ First, choose your Linux username for the VM. Use lowercase letters and digits o
 
 1. Type `cat ~/.ssh/id_ed25519.pub` and press **Enter** or **Return**.
 2. One long line appears, starting with `ssh-ed25519` and ending with the comment, your username. It may wrap across several lines on screen, but it is one line.
-3. Check the word at the end. That is the username you will have on the VM; write it down.
+3. Check the word at the end. That is the username you will have on the VM; write it down. If it is not a plain username (an existing key is often labelled something like `name@laptop`), your username is whatever Google Cloud shows beside the key in Step 10; write that down then.
 4. Leave this window open. You will copy the line in Step 10.
 
 BEWARE: only ever copy the file ending in `.pub`. The file without `.pub` is your private key; anyone who has it can log in to your VM as you.
@@ -109,12 +109,12 @@ The page has a list of sections down the left-hand side (**Machine configuration
 ### Step 10: Allow web traffic and add your key
 
 1. Click **Networking** in the list on the left.
-2. Under **Firewall**, tick **Allow HTTP traffic** and **Allow HTTPS traffic**. These let web browsers reach the web application on your VM later on.
+2. Under **Firewall**, tick **Allow HTTP traffic** and **Allow HTTPS traffic**. These would let web browsers reach a site served straight from your VM. You do not need them while you develop, because VS Code carries the site to your laptop's browser through your SSH connection (guide 07), but it is worth knowing where they are.
 3. Click **Security** in the list on the left.
 4. Find **Manage access** and, under it, **Add manually generated SSH keys**. Click **Add item**.
 5. Go back to your terminal window from Step 4, select the whole `ssh-ed25519` line with the mouse and copy it (**Ctrl+C** on Windows, **Cmd+C** on macOS).
 6. Click in the new key box on the Google Cloud page and paste (**Ctrl+V** or **Cmd+V**).
-7. Check that the username Google Cloud shows beside the key matches the comment you wrote down in Step 4.
+7. Check that the username Google Cloud shows beside the key matches the one you wrote down in Step 4. (If your key's label was not a plain username, write down the username shown here, and use it wherever the guides say "your username".)
 
 ### Step 11: Create it
 
