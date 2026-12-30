@@ -26,7 +26,7 @@ Notice that the first semester does not end the project: it ends a release. Ever
 
 ## 2. Roles
 
-Every student is a developer. On top of that, each team fills four roles. Roles rotate at the end of each semester (or at the mid-semester release, if the team prefers), so that everyone writes requirements and everyone tests.
+Every student is a developer. On top of that, each team fills four roles. Roles are assigned for the whole semester, so that the team has continuity, and change at the end of it, so that over the two semesters of the course a student holds more than one.
 
 | Role | Responsibility |
 |---|---|
