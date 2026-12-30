@@ -60,7 +60,7 @@ During the same iteration, the developers build the requirements made Ready in t
 4. The QA lead runs the acceptance tests against `development`, and moves a requirement's card to **Verified** when they pass.
 5. At the iteration review, the team demonstrates the Verified requirements to the client.
 
-The sizes are for planning and for the retrospective, where comparing them with what happened shows the team how well it judges its own work. They play no part in grading (section 9).
+The sizes are for planning and for the team's iteration report, where comparing them with what happened shows the team how well it judges its own work. They play no part in grading (section 9).
 
 ### Handing work on
 
@@ -222,7 +222,6 @@ At each release (mid-semester and end of semester):
 | Each class | Stand-up | 10 minutes | Each person: what I finished, what I am doing next, what is blocking me |
 | Mid-iteration | Requirements check-in with the client | 20 minutes | Agree the drafts for next iteration |
 | Last day | Review | 30 minutes | Demonstrate Verified requirements to the client |
-| Last day | Retrospective | 20 minutes | What went well, what to change next iteration (recorded on an issue labelled `retrospective`) |
 
 At the end of each iteration the team's report says plainly which of the iteration's goals were met and which were not. The instructor does not grade the team's overall progress (section 9), so there is nothing to gain by overstating it, and an honest report is what makes the next plan realistic.
 
@@ -244,7 +243,7 @@ Because everything goes through issues, branches and commits, each student's con
 - issues they closed, and the requirements those served;
 - tests they wrote;
 - their own bi-weekly reports;
-- their role's duties for each iteration (planning notes, the project lead's and the QA lead's bi-weekly reports, release notes, retrospectives).
+- their role's duties for each iteration (planning notes, the project lead's and the QA lead's bi-weekly reports, release notes).
 
 Your instructor supplies a template and a filled-in example of each of these documents.
 
