@@ -113,7 +113,9 @@ BEWARE: `Documentation/faq.md` is a reference for the team, not a diary. "Looked
 
 ## What you write each iteration
 
-Each developer writes a short bi-weekly report, due on the Monday an iteration ends: what you did in the iteration, what you will do next and what is in your way. The leads write their own. Your instructor will tell you where to hand it in.
+Each developer writes a short bi-weekly report, due on the Monday an iteration ends: what you did in the iteration, what you will do next and what is in your way. The leads write their own. You hand it in through Blackboard. [`Documentation/Reports`](../Reports/readme.md) has a template to copy for each kind of report, a filled-in example of each, and the steps for writing and handing in yours.
+
+BEWARE: a filled-in report never goes into the repository, which is public: a report names people and says how their work is going. Write yours on your laptop, as that page describes, and never commit it.
 
 ## What to do next
 
