@@ -223,7 +223,7 @@ At each release (mid-semester and end of semester):
 | Mid-iteration | Requirements check-in with the client | 20 minutes | Agree the drafts for next iteration |
 | Last day | Review | 30 minutes | Demonstrate Verified requirements to the client |
 
-At the end of each iteration the team's report says plainly which of the iteration's goals were met and which were not. The instructor does not grade the team's overall progress (section 9), so there is nothing to gain by overstating it, and an honest report is what makes the next plan realistic.
+At the end of each iteration the team's report says plainly which of the iteration's goals were met and which were not ([template](../Reports/iteration-report-template.md) and [example](../Reports/iteration-report-example.md); the reports themselves are kept in [`Documentation/IterationReports`](../IterationReports/readme.md)). The instructor does not grade the team's overall progress (section 9), so there is nothing to gain by overstating it, and an honest report is what makes the next plan realistic.
 
 A client's time varies, and a client is not always able to come to class. Clients will usually answer email, especially when there is a prototype that is visibly making progress. So the check-in and the review may be held by email: send the client what is to be agreed, with the working software to look at, and record the reply on the requirement's card. Showing progress is also how a team keeps its client's interest.
 
