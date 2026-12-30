@@ -19,7 +19,7 @@ Class time is the team's "core hours": the only time the whole team is in one ro
 | First day | Iteration planning: the team chooses which requirements to build, and each developer takes an issue |
 | Every class | Stand-up, 10 minutes: what I finished, what I am doing next, what is blocking me |
 | Middle | The requirements for the *next* iteration are agreed with the client |
-| Last day | Review (the working software is shown) and retrospective (what went well, what to change) |
+| Last day | Review: the working software is shown |
 
 Your first iteration is mostly these onboarding guides (if you are new to the project), learning the system you have inherited, and the skill quizzes (HTML, CSS, JavaScript, Python, Django and git; see the [training resources](reference-training-resources.md)).
 
