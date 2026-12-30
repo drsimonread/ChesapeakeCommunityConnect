@@ -191,7 +191,7 @@ The teams keep two sets of tests, each with its own document and its own script.
 | Their document | An acceptance test plan in the traditional format, which refers to the requirements and to the actual tests | Notes on the unit tests: what is covered, what is not, and the rules the team keeps |
 | Their script | Runs every acceptance test and writes a summary, requirement by requirement | Runs every unit test and writes a summary, app by app, with statement and branch coverage from `coverage.py` (reported; there is no target) |
 
-Your instructor supplies a template and an example of each. The summaries go into the acceptance test plan, the notes on the unit tests and the QA lead's bi-weekly report.
+Both scripts are run before every merge into `development`, by whoever is merging, on their own branch with `development` already merged into it: no test that passed before may fail. Your instructor supplies a template and an example of each. The summaries go into the acceptance test plan, the notes on the unit tests and the QA lead's bi-weekly report.
 
 ## 6. Branches and releases
 

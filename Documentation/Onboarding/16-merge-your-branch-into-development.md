@@ -66,7 +66,7 @@ If you are unsure what a teammate's change was for, ask them before you choose b
 
 ### Step 6: Check that the project still works
 
-Your branch now contains everyone's latest work as well as yours, so this is the moment to find out whether they work together.
+Your branch now contains everyone's latest work as well as yours, so this is the moment to find out whether they work together. The rule is short: nothing is merged into `development` until every test has been run on the branch that is about to be merged.
 
 1. Start the site as in [12 Run the project and its tests](12-run-the-project-and-its-tests.md), Part 2.
 2. Try the part you changed, and at least glance at the parts your teammates changed.
@@ -85,7 +85,7 @@ A teammate may have merged into `development` while you were busy with Part 1.
 1. Type `git checkout development` and press **Enter** or **Return**.
 2. Type `git pull` and press **Enter** or **Return**.
 3. If it says `Already up to date.`, continue with Step 8.
-4. If new commits arrive, go back to Step 3 and bring them into your branch first, then return here.
+4. If new commits arrive, go back to Step 3, bring them into your branch and run the tests again (Step 6), then return here.
 
 ### Step 8: Merge your branch
 
