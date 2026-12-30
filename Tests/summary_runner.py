@@ -148,14 +148,15 @@ def write_summary(kind):
     bad = totals["failed"] + totals["error"] + totals["built early"]
     verdict = "OK" if bad == 0 else "NOT OK"
     title = "Acceptance tests" if kind == "acceptance" else "Unit tests"
-    header = [
-        "# " + title + ": summary of the last run",
-        "",
-        "Run on " + datetime.date.today().isoformat()
-        + ", branch `" + (git_answer("rev-parse", "--abbrev-ref", "HEAD") or "unknown")
-        + "`, commit `" + (git_answer("rev-parse", "--short", "HEAD") or "unknown") + "`.",
-        "",
-    ]
+    header = ["# " + title + ": summary of the last run", ""]
+    if kind == "acceptance":
+        # The unit summary is pasted into the notes on the unit tests, which
+        # are committed, so it leaves the date, branch and commit to git.
+        header.append(
+            "Run on " + datetime.date.today().isoformat()
+            + ", branch `" + (git_answer("rev-parse", "--abbrev-ref", "HEAD") or "unknown")
+            + "`, commit `" + (git_answer("rev-parse", "--short", "HEAD") or "unknown") + "`.")
+        header.append("")
     footer = ["", "Result: `" + verdict + "`."]
     if kind == "acceptance":
         footer.append("")
