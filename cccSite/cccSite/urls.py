@@ -14,18 +14,28 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+import re
+
+from allauth.account.views import confirm_email
 from django.contrib import admin
-from django.urls import path, include
+from django.urls import path, include, re_path
 from django.conf import settings
-from django.conf.urls.static import static
+from django.views.generic import RedirectView
+from django.views.static import serve
 
 urlpatterns = [
     #path("map/", include("mapViewer.urls")),
-    path("account/", include("account.urls")),
+    path("account/", include("users.urls")),
+    # the link in a confirmation email, checked by django-allauth (the address is the one the site has always used)
+    re_path(r"^account/verify-email/(?P<key>[-:\w]+)/$", confirm_email, name="account_confirm_email"),
+    # django-allauth looks these two pages up by its own names for them; they are this site's own pages
+    path("account/signin/", RedirectView.as_view(pattern_name="users:signin"), name="account_login"),
+    path("account/signup/", RedirectView.as_view(pattern_name="users:signup"), name="account_signup"),
     path('DJadmin/', admin.site.urls),
     path("", include("mapViewer.urls")),
     path("", include("boiler.urls")),
-    path("admin/", include("Janitor.urls")),
-] 
-urlpatterns += static(settings.MEDIA_URL,
-                      document_root=settings.MEDIA_ROOT)
+    path("moderator/", include("Janitor.urls")),
+    # django.conf.urls.static.static() adds no route when DEBUG is False.
+    re_path(rf"^{re.escape(settings.MEDIA_URL.lstrip('/'))}(?P<path>.*)$", serve,
+            {"document_root": settings.MEDIA_ROOT}),
+]

@@ -1,0 +1,41 @@
+{% extends "Janitor/AdminBase.html" %}
+
+{% block moderation_title %}Pending posts{% endblock %}
+
+{% block adminFunc %}
+<h1>Posts awaiting review</h1>
+{% if status_message %}
+  <p role="status">{{ status_message }}</p>
+{% endif %}
+
+{% for post in pending_posts %}
+  <article class="pending-post">
+    <h2>{{ post.title }}</h2>
+    {% if post.description %}
+      <p>{{ post.description|linebreaksbr }}</p>
+    {% endif %}
+    {% if post.content and post.content != post.description %}
+      <details>
+        <summary>Read full submission</summary>
+        <p>{{ post.content|linebreaksbr }}</p>
+      </details>
+    {% endif %}
+    <p>
+      Submitted by:
+      {{ post.author_label }}
+    </p>
+    {% if post.guest_email %}
+      <p>Guest email: <a href="mailto:{{ post.guest_email }}">{{ post.guest_email }}</a></p>
+    {% endif %}
+    <form action="{% url 'Janitor:pending_posts' %}" method="post">
+      {% csrf_token %}
+      {% include "privacy_notice_links.html" %}
+      <input type="hidden" name="pk" value="{{ post.pk }}">
+      <button type="submit" name="action" value="approve">Approve</button>
+      <button type="submit" name="action" value="reject">Reject</button>
+    </form>
+  </article>
+{% empty %}
+  <p>No posts are waiting for review.</p>
+{% endfor %}
+{% endblock adminFunc %}

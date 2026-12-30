@@ -1,0 +1,42 @@
+{% extends "base/base.html" %}
+
+{% block head %}
+<title>Notifications - Chesapeake Community Connect</title>
+{% endblock head %}
+
+{% block content %}
+<main class="body">
+    <h1>Notifications</h1>
+    {% for notification in notifications %}
+    <article class="notification{% if not notification.is_read %} notification--unread{% endif %}">
+        <p>
+            {% if notification.actor_id == notification.recipient_id %}
+                You
+            {% elif notification.actor %}
+                {{ notification.actor.name }}
+            {% else %}
+                A former member
+            {% endif %}
+            {% if notification.notification_type == "post_comment" %}
+                commented on your post
+            {% else %}
+                replied to your comment on
+            {% endif %}
+            <a href="{{ notification.post.get_absolute_url }}{% if notification.comment_id %}#comment-{{ notification.comment_id }}{% endif %}">
+                {{ notification.post.title }}
+            </a>
+            <time datetime="{{ notification.created|date:'c' }}">{{ notification.created|date:"F j, Y" }}</time>
+        </p>
+        {% if not notification.is_read %}
+        <form action="{% url 'mapViewer:notifications' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="notification" value="{{ notification.pk }}">
+            <button type="submit" class="post-action-button">Mark as read</button>
+        </form>
+        {% endif %}
+    </article>
+    {% empty %}
+    <p>You have no notifications.</p>
+    {% endfor %}
+</main>
+{% endblock content %}

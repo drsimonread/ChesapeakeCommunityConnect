@@ -12,33 +12,39 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 
 from pathlib import Path
 import os
+from datetime import timedelta
+from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
 from django.conf.global_settings import SECURE_CROSS_ORIGIN_OPENER_POLICY, SECURE_REFERRER_POLICY
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE_DIR =  Path(__file__).resolve().parent.parent
 
-# Add or modify the STATIC_URL setting to specify the URL for static files
-STATIC_URL = '/static/'
-STATIC_ROOT = 'static'
-
-STATICFILES_DIRS = [
-    os.path.join(BASE_DIR, 'static'),
-]
+# Load private environment variables from the local .env file
+load_dotenv(BASE_DIR / ".env")
+# SITE_MODE is the name both team projects use; CCCSITE_MODE is this project's older name for it, still read
+CCCSITE_MODE = os.getenv('SITE_MODE') or os.getenv('CCCSITE_MODE', 'development')
 
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups" 
-SECURE_REFERRER_POLICY = "same-origin-no-downgrade" # this
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
+#BASE_DIR = Path(__file__).resolve().parent.parent
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-rak*1&oe)cu7moh&u+(bq62$&taj$7gdx9-^48-4zs)v*v#_1f'
+# the key lives in cccSite/.env, which git ignores, and never in this file: see Documentation/Onboarding/11-set-up-your-env-file.md
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "").strip()
+if not SECRET_KEY or SECRET_KEY == "your_django_secret_key_here":
+    raise ImproperlyConfigured(
+        "DJANGO_SECRET_KEY is not set. Copy cccSite/.env.example to cccSite/.env and put a key of your own in it; "
+        "Documentation/Onboarding/11-set-up-your-env-file.md shows how."
+    )
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+GOOGLE_CLIENT_ID = os.getenv("GOOGLE_CLIENT_ID") or "316865720473-94ccs1oka6ev4kmlv5ii261dirvjkja0.apps.googleusercontent.com"
+DEBUG = CCCSITE_MODE == 'development'
 
 ALLOWED_HOSTS = ['smcm-map-project.ue.r.appspot.com','localhost','127.0.0.1']
 
@@ -52,7 +58,13 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'account.apps.AccountConfig',
+    'users.apps.UsersConfig',
+    'django.contrib.sites',
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
+    'axes',
     'mapViewer.apps.MapviewerConfig',
     'boiler.apps.BoilerConfig', 
     'Janitor.apps.JanitorConfig',
@@ -60,13 +72,22 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
+    'users.middleware.MemberSessionMiddleware',
+    'axes.middleware.AxesMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
+
+# sessions (issue #115): signed-in visitors are signed out after this long without opening a page.
+# SESSION_SAVE_EVERY_REQUEST restarts the clock on every page, which makes it an idle time-out
+SESSION_COOKIE_AGE = 2 * 60 * 60  # two hours
+SESSION_SAVE_EVERY_REQUEST = True
 
 ROOT_URLCONF = 'cccSite.urls'
 
@@ -81,12 +102,28 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'mapViewer.context_processors.unread_notification_count',
             ],
         },
     },
 ]
 
-GOOGLE_API_KEY = 'AIzaSyDObg89VOn66Pt_0l03pHwKWBdGmPdTX9A'
+# the Google Maps key also comes from cccSite/.env; with none, the site runs but shows no maps
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "").strip()
+if GOOGLE_API_KEY == "your_google_api_key_here":
+    GOOGLE_API_KEY = ""
+
+# email, used for password reset links (issue #71).
+# by default emails are printed in the runserver terminal instead of being sent, so this works with no setup.
+# to really send email (e.g. on the live site), set these in .env; see .env.example
+EMAIL_BACKEND = os.getenv("EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend")
+EMAIL_HOST = os.getenv("EMAIL_HOST", "localhost")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "true").lower() == "true"
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL", "Chesapeake Community Connect <noreply@localhost>")
+PASSWORD_RESET_TIMEOUT = 60 * 60  # password reset links expire after 1 hour
 
 
 WSGI_APPLICATION = 'cccSite.wsgi.application'
@@ -95,10 +132,37 @@ WSGI_APPLICATION = 'cccSite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
+# The database is MariaDB in development as on the live site, so that the two cannot differ.
+# "bash setup.sh" makes it and writes the MARIADB_ lines in .env. SITE_MODE now chooses only
+# whether Django's debug mode is on.
+if CCCSITE_MODE not in ('development', 'production'):
+    raise ImproperlyConfigured('SITE_MODE must be development or production')
+
+required_db_vars = ('MARIADB_HOST', 'MARIADB_NAME', 'MARIADB_USER', 'MARIADB_PASSWORD')
+missing_db_vars = [name for name in required_db_vars if not os.getenv(name, '').strip()]
+if missing_db_vars:
+    raise ImproperlyConfigured('Missing or empty MariaDB settings: ' + ', '.join(missing_db_vars)
+                               + '. Run "bash setup.sh", which sets the database up and writes them in .env.')
+if any(char.isspace() for char in os.environ['MARIADB_HOST']):
+    raise ImproperlyConfigured('MARIADB_HOST must not contain whitespace')
+
+db_port = os.getenv('MARIADB_PORT', '3306')
+if not db_port.isascii() or not db_port.isdecimal() or len(db_port) > 5 or not 1 <= int(db_port) <= 65535:
+    raise ImproperlyConfigured('MARIADB_PORT must be an integer between 1 and 65535')
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'HOST': os.environ['MARIADB_HOST'],
+        'PORT': int(db_port),
+        'NAME': os.environ['MARIADB_NAME'],
+        'USER': os.environ['MARIADB_USER'],
+        'PASSWORD': os.environ['MARIADB_PASSWORD'],
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+            'connect_timeout': 5,
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
 }
 
@@ -138,9 +202,11 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
-STATICFILES_DIRS = [BASE_DIR/'cccSite'/'static']
-
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATIC_ROOT = BASE_DIR / 'static'
+STATICFILES_DIRS = [BASE_DIR / 'cccSite' / 'static']
+# Serve the current source assets without requiring a separate collection step.
+WHITENOISE_USE_FINDERS = True
 
 # media files (user uploaded images and files)
 
@@ -151,3 +217,43 @@ MEDIA_URL = 'media/'
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# ---- signing in: Django's users, django-allauth and django-axes, as in CDSpecCollab ----
+# Django's own users hold each account's password and the signed-in session. django-allauth keeps each
+# account's email address, confirms it through a link, and keeps the link to a Google account.
+# django-axes locks the administration site after repeated wrong passwords.
+SITE_ID = 1
+
+# the user model is this project's own (users/models.py): Django's user with one more field, and exactly
+# the model CDSpecCollab has, so that the two sites keep their accounts in tables of the same shape
+AUTH_USER_MODEL = 'users.User'
+
+AUTHENTICATION_BACKENDS = [
+    'axes.backends.AxesStandaloneBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+
+LOGIN_URL = 'users:signin'
+
+# passwords are hashed with bcrypt, as this site has always hashed them; the others are listed so that
+# Django can still check a password stored another way (a staff user's, say) and then re-hash it
+PASSWORD_HASHERS = [
+    'django.contrib.auth.hashers.BCryptSHA256PasswordHasher',
+    'django.contrib.auth.hashers.PBKDF2PasswordHasher',
+    'django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher',
+    'django.contrib.auth.hashers.Argon2PasswordHasher',
+    'django.contrib.auth.hashers.ScryptPasswordHasher',
+]
+
+ACCOUNT_ADAPTER = 'users.adapters.AccountAdapter'
+ACCOUNT_SIGNUP_FIELDS = ['username*', 'email*', 'password1*', 'password2*']
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
+ACCOUNT_CONFIRM_EMAIL_ON_GET = True          # opening the link in the email confirms the address
+ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 1   # the link works for 24 hours
+ACCOUNT_EMAIL_SUBJECT_PREFIX = ''
+
+# the same limits as CDSpecCollab: five wrong passwords lock the administration site for 30 minutes.
+# The contributors' own sign-in page has its limits in cccSite/spam_protection.py
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = timedelta(minutes=30)
+AXES_ONLY_ADMIN_SITE = True

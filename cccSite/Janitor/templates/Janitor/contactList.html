@@ -1,10 +1,16 @@
-{%extends "Janitor/AdminBase.html"%}
+{% extends "Janitor/AdminBase.html" %}
+
+{% block moderation_title %}Contact requests{% endblock %}
 
 {% block adminFunc %}
-{%for item in messages %}
-<button class="accordion">{{item.created}} - {{item.subject}} from {{item.sender}} | {{item.email}}</button>
-<div class="panel">
-    <p>{{item.message}}</p>
-</div>
-{%endfor%}
-{% endblock adminFunc %}
+<h1>Contact requests</h1>
+{% for item in messages %}
+  <details class="moderation-item">
+    <summary>{{ item.subject }} from {{ item.sender }}</summary>
+    <p>{{ item.created }} · <a href="mailto:{{ item.email }}">{{ item.email }}</a></p>
+    <p>{{ item.message|linebreaksbr }}</p>
+  </details>
+{% empty %}
+  <p>No contact requests.</p>
+{% endfor %}
+{% endblock %}

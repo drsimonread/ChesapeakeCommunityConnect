@@ -209,7 +209,7 @@ At each release (mid-semester and end of semester):
 
 1. The project lead announces a freeze: only fixes are merged into `development` until the release is done.
 2. The QA lead runs every acceptance test and the traceability script.
-3. The project lead, on their own initiative, merges `development` into `main` and tags the merge commit (`v2026.1`, `v2026.2` and so on). Nobody's permission is needed.
+3. The project lead, on their own initiative, merges `development` into `main` and tags the merge commit with the release's number (`v0.0.1`, `v0.0.2` and so on: three parts with a `v` in front, the usual form on GitHub). Nobody's permission is needed.
 4. The project lead writes release notes (the requirements in the release, and any known problems) in `Documentation/Releases/`, and tells the QA lead that the release is made.
 5. QA shows the release to the client (by email, with the working software to look at, if a meeting cannot be had) and asks for a response. As the client accepts each requirement, its card moves to Accepted.
 6. The project lead reports the release to the instructor in that week's report.

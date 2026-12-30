@@ -1,6 +1,6 @@
 from django.forms import Form, ModelForm
 from django import forms
-from account.models import Member
+from users.models import Member
 from mapViewer.models import MapTag
 from .models import *
 
@@ -26,6 +26,14 @@ class PostRepForm(ModelForm):
         fields = ['reason', 'post']
         widgets = {
             'post' : forms.HiddenInput,
+        }
+
+class CommentRepForm(ModelForm):
+    class Meta:
+        model = CommentReport
+        fields = ['reason', 'comment']
+        widgets = {
+            'comment' : forms.HiddenInput,
         }
 
 class MemberManager(ModelForm):

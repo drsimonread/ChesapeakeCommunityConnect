@@ -1,0 +1,169 @@
+{% extends "users/accountBase.html" %}
+{% load static %}
+
+{% block accHead %}
+<title>Search contributors — Chesapeake Community Connect</title>
+<link rel="stylesheet" type="text/css" href="{% static 'base/signinStyling.css' %}?v=20261209a">
+{% endblock accHead %}
+{% block accountFunc %}
+<div id="content" class="body" role="main" aria-labelledby="page-title">
+    <h1 id="page-title">Chesapeake Community Connect</h1>
+
+{% if not is_signed_in %}
+  <div class="dir-search__shell">
+    <section class="dir-search__results" aria-labelledby="contributors-signin-heading">
+       <div class="containerS1 contributors-signin-prompt">
+          <div class="wrapperS1">
+          
+          <h2 class="heading" id="contributors-signin-heading">
+            <span aria-hidden="true">⚠️</span> Sign in to view contributors <span aria-hidden="true">⚠️</span>
+          </h2>
+          <p class="contributors-signin-message">You need to sign in to view the contributors page.</p>
+          <a class="button contributors-signin-link" href="{% url 'users:signin' %}">Sign In</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dir-search__results" aria-labelledby="contributor-info-heading">
+      <div class="containerS2">
+          <div class="wrapperS1">
+               <h2 class="heading" id="contributor-info-heading">What it means to be a Contributor</h2>
+<p>
+    Contributors are essential to the Chesapeake Community Connect mission. By creating an account, contributors can
+    share stories, projects, and updates that help build resilience across the Chesapeake region. They can create
+    forums and posts, comment on other contributors' work, and help neighbors learn from one another. Every
+    contribution strengthens community knowledge, supports local action, and brings people together around
+    environmental solutions and shared opportunities for change.
+</p>
+          </div>
+         
+     </div>
+    </section>
+  </div>
+</div>
+{% else %}
+
+<div class="contrib-page contrib-page--search dir-search" role="main">
+  <header class="contrib-hero">
+    <div class="contrib-hero__inner">
+      <div class="contrib-hero__mark" aria-hidden="true"><i class="bx bx-group"></i></div>
+      <div class="contrib-hero__text">
+        <span class="contrib-hero__kicker">Community directory</span>
+        <h1 id="dir-search-title" class="contrib-hero__title">Contributors</h1>
+        <p class="contrib-hero__lede">All contributors, including people who haven’t posted yet. Search by username or change sort to explore the list.</p>
+      </div>
+    </div>
+  </header>
+
+ 
+  <div class="dir-search__shell">
+    <nav class="dir-search__alphabet" aria-label="Browse contributors by first letter">
+      <span class="dir-search__alphabet-label">Browse by letter</span>
+      <div class="dir-search__alphabet-links">
+        <a href="{% url 'users:account_list' %}{{ qs_reset }}" class="dir-search__alphabet-link{% if not selected_letter %} is-active{% endif %}">All</a>
+        {% for item in letter_links %}
+        <a href="{% url 'users:account_list' %}{{ item.url }}" class="dir-search__alphabet-link{% if selected_letter == item.letter %} is-active{% endif %}"{% if selected_letter == item.letter %} aria-current="true"{% endif %}>{{ item.letter }}</a>
+        {% endfor %}
+      </div>
+    </nav>
+
+    {% if search_query %}
+    <div class="dir-search__filter-note" role="status">
+      <span class="dir-search__filter-icon" aria-hidden="true"><i class="bx bx-filter-alt"></i></span>
+      <span class="dir-search__filter-body">
+        Showing results for <strong>“{{ search_query }}”</strong>.
+        <span class="dir-search__filter-actions">
+          <a href="{% url 'users:account_list' %}{{ qs_clear_search }}">Clear search</a>
+          <span class="dir-search__sep" aria-hidden="true">·</span>
+          <a href="{% url 'users:account_list' %}{{ qs_reset }}">Reset directory</a>
+        </span>
+      </span>
+    </div>
+    {% endif %}
+
+    <div class="dir-search__panel">
+      <form class="dir-search__bar" method="get" action="{% url 'users:account_list' %}" role="search" aria-label="Search contributors by username">
+        {% include "privacy_notice_links.html" %}
+        <div class="dir-search__field-block">
+          <label class="dir-search__label" for="id_q">Username</label>
+          <div class="dir-search__field">
+            <i class="bx bx-search dir-search__field-icon" aria-hidden="true"></i>
+            {{ search.q }}
+            <input type="hidden" name="letter" value="{{ selected_letter }}">
+            <input type="hidden" name="page" value="1">
+          </div>
+          {% if search.q.errors %}
+          <div class="dir-search__field-errors">{{ search.q.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="dir-search__field-block dir-search__sort-field">
+          <label class="dir-search__label" for="id_s">Sort by</label>
+          <div class="dir-search__field">
+            {{ search.s }}
+          </div>
+          {% if search.s.errors %}
+          <div class="dir-search__field-errors">{{ search.s.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="dir-search__submit-wrap">
+          <button type="submit" class="dir-search__submit">
+            <span>Search</span>
+            <i class="bx bx-right-arrow-alt" aria-hidden="true"></i>
+          </button>
+        </div>
+      </form>
+
+    <!-- Users List -->
+    <section aria-labelledby="users-list-heading" class="users-section">
+        <h2 id="users-list-heading" class="visually-hidden">User List</h2>
+        {% if users %}
+            <ul role="list" class="user-list">
+                {% for item in users %}
+                <li role="listitem" class="user-item">
+                    <div class="user-details">
+                        {% if current_user_id == item.pk %}
+                        <a class="user-link" href="{% url 'users:default' %}">{{ item.name }}</a>
+                        {% else %}
+                        <a class="user-link" href="{{ item.get_absolute_url }}">{{ item.name }}</a>
+                        {% endif %}
+                        {% if item.about %}
+                        <p class="user-about">{{ item.about }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="user-actions">
+                        <span class="forum-count">{{ item.num_forums }} forum{{ item.num_forums|pluralize }}</span>
+                        {% if current_user_id == item.pk %}
+                        <a class="account-btn account-btn--primary account-btn--compact" href="{% url 'users:default' %}">View more</a>
+                        {% else %}
+                        <a class="account-btn account-btn--primary account-btn--compact" href="{{ item.get_absolute_url }}">View more</a>
+                        {% endif %}
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No users found.</p>
+        {% endif %}
+    </section>
+    {% if page_obj.paginator.num_pages > 1 %}
+    <nav class="dir-search__pager" aria-label="Contributor pages">
+        {% if page_obj.has_previous %}
+        <a class="dir-search__pager-link" href="{% url 'users:account_list' %}{{ qs_prev }}">Previous</a>
+        {% else %}
+        <span class="dir-search__pager-link is-disabled" aria-disabled="true">Previous</span>
+        {% endif %}
+        <span class="dir-search__pager-pos">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+        <a class="dir-search__pager-link" href="{% url 'users:account_list' %}{{ qs_next }}">Next</a>
+        {% else %}
+        <span class="dir-search__pager-link is-disabled" aria-disabled="true">Next</span>
+        {% endif %}
+    </nav>
+    {% endif %}
+</div>
+</div>
+</div>
+
+{% endif %}
+</div>
+{% endblock accountFunc %}

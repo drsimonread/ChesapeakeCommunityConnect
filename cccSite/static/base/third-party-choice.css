@@ -1,0 +1,26 @@
+.third-party-choice {
+    display: inline-block;
+    margin: 0.5rem 0;
+    padding: 0.75rem 1rem;
+    border: 2px solid #00205c;
+    border-radius: 0.5rem;
+    background: #f3c10d;
+    color: #00205c;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.third-party-choice:focus-visible {
+    outline: 3px solid #00205c;
+    outline-offset: 3px;
+}
+
+.third-party-choice:disabled {
+    cursor: wait;
+    opacity: 0.75;
+}
+
+.third-party-choice-status {
+    margin: 0.5rem 0;
+}

@@ -1,0 +1,44 @@
+{% extends "Janitor/AdminBase.html" %}
+
+{% block adminFunc %}
+<h1>Manage comments</h1>
+{% if deleted %}
+  <p role="status">Comment deleted.</p>
+{% endif %}
+
+{% for comment in comments %}
+  <article class="moderation-comment" id="comment-{{ comment.pk }}">
+    <h2>
+      Comment on
+      <a href="{{ comment.post.get_absolute_url }}">{{ comment.post.title }}</a>
+    </h2>
+    <p>
+      By {{ comment.author_label }}
+      - {{ comment.created|date:"F j, Y, g:i a" }}
+    </p>
+    {% if comment.parent %}
+      <p>Reply to comment #{{ comment.parent_id }}</p>
+    {% endif %}
+    <p>{{ comment.content|linebreaksbr }}</p>
+
+    <h3>Reports</h3>
+    <ul>
+      {% for report in comment.commentreport_set.all %}
+        <li>{{ report.reason }}</li>
+      {% empty %}
+        <li>No reports for this comment.</li>
+      {% endfor %}
+    </ul>
+
+    <form action="{% url 'Janitor:comment_list' %}#comment-{{ comment.pk }}" method="post">
+      {% csrf_token %}
+      {% include "privacy_notice_links.html" %}
+      <input type="hidden" name="action" value="delete_comment">
+      <input type="hidden" name="comment" value="{{ comment.pk }}">
+      <button type="submit">Delete comment</button>
+    </form>
+  </article>
+{% empty %}
+  <p>No comments have been posted.</p>
+{% endfor %}
+{% endblock adminFunc %}

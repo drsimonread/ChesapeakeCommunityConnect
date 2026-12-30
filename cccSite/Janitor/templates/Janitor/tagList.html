@@ -1,15 +1,20 @@
 {%extends "Janitor/AdminBase.html"%}
 
+{% block moderation_title %}Manage tags{% endblock %}
+
 {% block adminFunc %}
+<h1>Manage tags</h1>
 {{msg}}
 <form action="{% url 'Janitor:tagList'%}"  method="post">
     {% csrf_token %}
+    {% include "privacy_notice_links.html" %}
     {{addForm.as_p}}
     <input type="hidden" name= "addTag" value="">
     <input type="submit" value="Add Tag">
 </form>
 <form action="{% url 'Janitor:tagList'%}"  method="post">
     {% csrf_token %}
+    {% include "privacy_notice_links.html" %}
     {{delForm.as_p}}
     <input type="hidden" name= "delTag" value="">
     <input type="submit" value="Delete Selected">

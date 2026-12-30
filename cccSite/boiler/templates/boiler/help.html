@@ -2,86 +2,213 @@
 {% load static %}
 
 {% block head %}
-<link rel="stylesheet" type="text/css" href="{% static 'boiler/helpstyle.css' %}">
+<link rel="stylesheet" href="{% static 'boiler/helpstyle.css' %}?v=8">
 <title>Chesapeake Community Connect - Help/FAQs</title>
 {% endblock head %}
 
+{% block content %}
+<div id="content">
 
-{% block content%}
-<div class="body" id="content">
-    <div id="FAQ">
-        <h2 style="text-align: center">Frequently Asked Questions (FAQ)</h2>
+    <!-- FAQ -->
+    <div id="FAQ" class="section">
+        <h2 class="center-title">Frequently Asked Questions (FAQ)</h2>
 
-        <button class="accordion">What is this website?</button>
-        <div class="panel">
-            <p>Chesapeake Community Connect is an interactive map webapp that aims to showcase the resilience of the
-                Chesapeake region through a user-friendly platform, where community members can share information on a
-                spectrum of initiatives, each contributing to our collective ability to thrive amidst change. From
-                ecological restoration to placemaking and racial healing, our platform serves as a dynamic hub for
-                collaborative learning. We aim to inspire innovation and cultivate a deeper understanding of the diverse
-                resilience work contributed within our communities.</p>
-        </div>
+        <div class="faq-card">
+            <button class="accordion">
+                What is this website?
+                <span class="icon">+</span>
+            </button>
+            <div class="panel">
+                <p>Chesapeake Community Connect is an interactive map that helps people explore resilience initiatives across the Chesapeake region. It brings together projects and resources so community members can learn about the work happening in the region and discover ways to connect with it.</p>
+            </div>
 
-        <button class="accordion">How do I contribute?</button>
-        <div class="panel">
-            <p>Under the map tab, select the "Create a Post" button. A couple fields will pop up asking for a title,
-                description, address, city, state, and ZIP for the Pin you want to put on the map.</p>
-        </div>
+            <button class="accordion">
+                How do I contribute?
+                <span class="icon">+</span>
+            </button>
+            <div class="panel">
+                <p>Sign in with Google or your contributor account, then select your account in the top-right corner and choose Create Post. You will go directly to the contributor post form.</p>
+                <p>Alternatively, on the Map tab choose Continue as guest, provide your email and post details, and submit the post for review. Your email is only visible to moderators.</p>
+            </div>
 
-        <button class="accordion">Why does this exist?</button>
-        <div class="panel">
-            <p>On August 2023, St. Mary's College of Maryland was approached by Parisa Rinaldi to complete a website
-                used for positive environmental justice and information. In her vision, Chesapeake Community Connect
-                came to be with the assistance of SMCM's computer science students, split into the Research &
-                Development Team and the Quality Assurance Team.</p>
+            <button class="accordion">
+                Why does this website exist?
+                <span class="icon">+</span>
+            </button>
+            <div class="panel">
+                <p>Chesapeake Community Connect was created to help people discover and share information about initiatives that support resilience in the Chesapeake region. The project was developed with assistance from SMCM's computer science students.</p>
+            </div>
+
+            <button class="accordion">
+                How do I explore initiatives on the map?
+                <span class="icon">+</span>
+            </button>
+            <div class="panel">
+                <p>Use the map to browse initiatives across the Chesapeake region by zooming in and out, selecting a map pin to view more information about an initiative, and using the available filters to narrow down what’s displayed. You can also click on nearby projects to read summaries and learn how each initiative connects to the broader community.</p>
+            </div>
+
+            <button class="accordion">
+                What should I do if I have a question or need help?
+                <span class="icon">+</span>
+            </button>
+            <div class="panel">
+                <p>If you have a question, need help using the website, or want to share feedback, use the Contact Us form on this page to reach the team.</p>
+            </div>
         </div>
     </div>
 
-    <div class="video-container" id="map-tutorial">
-        <div class="subcontainerR">
-            <div class="button" id="show-contact-form-button" onclick="showContactForm()" style="display: block;">Contact Us</div>
-            {% include 'boiler/contact_form.html' %}
-        </div>
-        <div class="subcontainerL">
-            <h2>Map Tutorial: Video Explanation</h2>
-            <p>Demonstrates use of filters and opening pin descriptions.</p>
+    <!-- VIDEO + CONTACT -->
+    <div class="section split">
 
-            <video id="tutorial-video" controls>
-                <source src="{% static 'base/assets/tutorial-video.mp4' %}" type="video/mp4">
-                Your browser does not support the video tag.
-        </div>
-       
+        <!-- VIDEO -->
+        <div class="card">
+            <h2>Map Tutorial</h2>
+            <p class="subtitle">Learn how to use filters and explore map pins.</p>
 
-        </video>
+            <div class="video-wrapper">
+                <video controls>
+                    <source src="{% static 'base/assets/tutorial-video.mp4' %}" type="video/mp4">
+                </video>
+            </div>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="card center-card">
+            <h2>Need Help?</h2>
+            <p class="subtitle">Have questions or want to contribute?</p>
+
+            <button
+                type="button"
+                class="button"
+                id="show-contact-form-button"
+                aria-controls="contact-modal"
+                aria-expanded="{% if form.is_bound %}true{% else %}false{% endif %}"
+            >
+                Contact Us
+            </button>
+        </div>
     </div>
-
 </div>
 
+<!-- CONTACT FORM MODAL -->
+<div id="contact-modal" class="contact-modal" {% if not form.is_bound %}hidden{% endif %}>
+    <div class="contact-modal__backdrop" data-close-contact></div>
+    <section
+        class="contact-modal__panel"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Contact Us form"
+        tabindex="-1"
+    >
+        <button
+            type="button"
+            class="contact-modal__close"
+            aria-label="Close contact form"
+            data-close-contact
+        >&times;</button>
+
+        {% include 'boiler/contact_form.html' %}
+    </section>
 </div>
 
 <script>
-    function showContactForm() {
-        const contactForm = document.getElementById("contact-form");
-        contactForm.style.display = "block";
-        const contactButton = document.getElementById("show-contact-form-button");
-        contactButton.style.display = "none";
+(function () {
+    const modal = document.getElementById("contact-modal");
+    const openButton = document.getElementById("show-contact-form-button");
+    const closeButtons = modal.querySelectorAll("[data-close-contact]");
+
+    function openContactModal() {
+        modal.hidden = false;
+        openButton.setAttribute("aria-expanded", "true");
+        document.body.style.overflow = "hidden";
+
+        const firstField = modal.querySelector(
+            "input:not([type=hidden]), textarea, select"
+        );
+
+        if (firstField) {
+            firstField.focus();
+        } else {
+            modal.querySelector(".contact-modal__panel").focus();
+        }
     }
-    // Script for smooth accordions in FAQ section
-    var acc = document.getElementsByClassName("accordion");
-    var i;
-    for (i = 0; i < acc.length; i++) {
-        acc[i].addEventListener("click", function () {
-            this.classList.toggle("active");
-            var panel = this.nextElementSibling;
-            if (panel.style.maxHeight) {
-                panel.style.maxHeight = null;
-            } else {
-                panel.style.maxHeight = panel.scrollHeight + "px";
+
+    function closeContactModal() {
+        modal.hidden = true;
+        openButton.setAttribute("aria-expanded", "false");
+        document.body.style.overflow = "";
+        openButton.focus();
+    }
+
+    openButton.addEventListener("click", openContactModal);
+
+    closeButtons.forEach(function (button) {
+        button.addEventListener("click", closeContactModal);
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !modal.hidden) {
+            closeContactModal();
+        }
+    });
+
+    // Keep a validation-error response open and restore the page scroll.
+    if (!modal.hidden) {
+        document.body.style.overflow = "hidden";
+    }
+})();
+
+// FAQ accordion: only one section is open at a time.
+const accordions = document.getElementsByClassName("accordion");
+
+function closeSection(button) {
+    button.classList.remove("active");
+    button.setAttribute("aria-expanded", "false");
+
+    const icon = button.querySelector(".icon");
+    if (icon) icon.textContent = "+";
+
+    const panel = button.nextElementSibling;
+    panel.style.maxHeight = null;
+
+    panel.querySelectorAll("video, audio").forEach(function (media) {
+        media.pause();
+        media.currentTime = 0;
+    });
+}
+
+function openSection(button) {
+    button.classList.add("active");
+    button.setAttribute("aria-expanded", "true");
+
+    const icon = button.querySelector(".icon");
+    if (icon) icon.textContent = "−";
+
+    const panel = button.nextElementSibling;
+    panel.style.maxHeight = panel.scrollHeight + "px";
+}
+
+for (let i = 0; i < accordions.length; i++) {
+    accordions[i].setAttribute("aria-expanded", "false");
+
+    // link each question to its answer so screen readers announce what the button opens
+    const panel = accordions[i].nextElementSibling;
+    panel.id = panel.id || `faq-answer-${i + 1}`;
+    accordions[i].setAttribute("aria-controls", panel.id);
+
+    accordions[i].addEventListener("click", function () {
+        const wasOpen = this.classList.contains("active");
+
+        for (let j = 0; j < accordions.length; j++) {
+            if (accordions[j].classList.contains("active")) {
+                closeSection(accordions[j]);
             }
-        });
-    }
+        }
 
+        if (!wasOpen) {
+            openSection(this);
+        }
+    });
+}
 </script>
-
-
 {% endblock content %}
