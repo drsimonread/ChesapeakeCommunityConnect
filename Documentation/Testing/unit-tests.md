@@ -25,7 +25,19 @@ It runs every unit test, prints one row for each app, and saves the same table i
 
 ## Coverage
 
-[Paste the coverage table here once `coverage.py` is in place. Coverage is reported, not targeted: use it to find code nobody has tested, and never write a test only to raise the figure.]
+`bash Tests/run-unit-tests.sh` prints this table under its summary, from `coverage.py`: how much of each app's code the unit tests ran. "Statements" are the lines that do something; "branches" are the places where the code can go one way or another. Migrations and the tests themselves are left out. This is the table from the run that this first draft was written from; paste a new one in whenever you bring this document up to date.
+
+| App | Statements | Run by the tests | Branches | Run by the tests |
+|---|---|---|---|---|
+| (project folder) | 7 | 71% | 2 | 100% |
+| Janitor | 208 | 84% | 46 | 54% |
+| boiler | 57 | 95% | 6 | 83% |
+| cccSite | 129 | 89% | 18 | 67% |
+| mapViewer | 526 | 86% | 162 | 67% |
+| users | 893 | 87% | 280 | 74% |
+| **All** | **1820** | **87%** | **514** | **70%** |
+
+Coverage is reported, not targeted: use it to find code nobody has tested, and never write a test only to raise the figure.
 
 ## What is not covered, and why
 

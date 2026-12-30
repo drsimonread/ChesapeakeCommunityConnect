@@ -12,6 +12,19 @@ Hand this in through Blackboard on the Monday the iteration ends, and email a co
 |---|---|
 | `bash Tests/run-tests.sh` | `Ran 68 tests ... OK (skipped=9, expected failures=13)` |
 | `bash Tests/run-browser-tests.sh` | `Ran 11 tests ... OK (expected failures=2)` |
+| `bash Tests/run-unit-tests.sh` | `Result: OK`. 44 tests, all passed |
+
+## Coverage of the unit tests
+
+| App | Statements | Run by the tests | Branches | Run by the tests |
+|---|---|---|---|---|
+| accounts | 212 | 88% | 54 | 70% |
+| catalogue | 340 | 91% | 96 | 78% |
+| loans | 298 | 74% | 88 | 52% |
+| shelfmark | 61 | 84% | 8 | 75% |
+| **All** | **911** | **84%** | **246** | **67%** |
+
+Statements run are up from 81 percent last iteration, mostly because of the tests that came with the due-date fix (#38). The loans app is the thinnest: the tests run only about half of its branches, and the renewal rules (REQ-007) are where most of the rest are. I have raised #53 for unit tests of a refused renewal, because that code matters, not to raise the figure.
 
 ## Tests written this iteration
 

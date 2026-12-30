@@ -102,6 +102,10 @@ if [[ -f "$ROOT_DIR/Tests/requirements-browser.txt" ]]; then
     # what the tests in Tests/Browser need, beyond what the site itself needs
     "$VENV_PYTHON" -m pip install --quiet -r "$ROOT_DIR/Tests/requirements-browser.txt"
 fi
+if [[ -f "$ROOT_DIR/Tests/requirements-tests.txt" ]]; then
+    # what the test scripts need, beyond what the site itself needs
+    "$VENV_PYTHON" -m pip install --quiet -r "$ROOT_DIR/Tests/requirements-tests.txt"
+fi
 
 # ---- 4. your .env file -----------------------------------------------------
 if [[ ! -e "$SITE_DIR/.env" ]]; then

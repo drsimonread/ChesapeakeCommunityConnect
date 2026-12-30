@@ -189,7 +189,7 @@ The teams keep two sets of tests, each with its own document and its own script.
 | What they check | That the site does what each requirement says | That each small piece of the code works on its own |
 | Kept by | QA | The developers |
 | Their document | An acceptance test plan in the traditional format, which refers to the requirements and to the actual tests | Notes on the unit tests: what is covered, what is not, and the rules the team keeps |
-| Their script | Runs every acceptance test and writes a summary, requirement by requirement | Runs every unit test and writes a summary, app by app |
+| Their script | Runs every acceptance test and writes a summary, requirement by requirement | Runs every unit test and writes a summary, app by app, with statement and branch coverage from `coverage.py` (reported; there is no target) |
 
 Your instructor supplies a template and an example of each. The summaries go into the acceptance test plan, the notes on the unit tests and the QA lead's bi-weekly report.
 
