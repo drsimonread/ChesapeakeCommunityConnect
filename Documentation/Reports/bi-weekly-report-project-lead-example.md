@@ -10,7 +10,7 @@ Hand this in through Blackboard on the Monday the iteration ends. It goes to the
 
 - **Does it run?** Yes. It was broken for about two hours on Tuesday, Feb. 2 by a missing migration; the developer who merged it fixed it the same afternoon.
 - **The tests:** `Ran 68 tests ... OK (skipped=9, expected failures=13)`
-- **Secure?** Nothing worrying. One branch had a key in a settings file; it was caught before it was merged and moved to `.env`.
+- **Secure?** One thing, dealt with. A branch pushed on Wednesday, Feb. 3 had a Google Maps key in a settings file. The branch was never merged, but a pushed key is public, so I told the instructor the same day, and the key was revoked and replaced that afternoon (onboarding guide 14, Part 5). The new key is in `.env`, and the settings file now reads it from there.
 
 ## How the iteration's goals turned out
 
