@@ -37,7 +37,7 @@ Two more scripts run tests and then write a table of the results, which is easie
 | To get | Type | The table is saved in |
 | --- | --- | --- |
 | The acceptance tests (the ones in this directory), one row for each requirement | `bash Tests/run-and-summarise.sh` | `Tests/Results/acceptance-summary.md` |
-| The unit tests (the ones the developers keep beside the code, in each app), one row for each app | `bash Tests/run-unit-tests.sh` | `Tests/Results/unit-summary.md` |
+| The unit tests (the ones the developers keep beside the code, in each app), one row for each app, with a second table of how much of each app's code the tests ran (its "coverage", from `coverage.py`; reported, with no figure to reach) | `bash Tests/run-unit-tests.sh` | `Tests/Results/unit-summary.md` |
 
 Each row counts the tests that passed, failed, ended in an error, were "not yet built", were "built early" (marked "not yet built" but passing: take the mark off) or were skipped (checked by hand or in a browser). The last line says `OK` or `NOT OK`.
 

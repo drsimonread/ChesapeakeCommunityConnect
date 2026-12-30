@@ -1,0 +1,4 @@
+# What the test scripts need, beyond what the site itself needs.
+# setup.sh installs it; by hand: pip install -r Tests/requirements-tests.txt
+# coverage.py notes which lines and branches the unit tests run (Tests/run-unit-tests.sh).
+coverage>=7.6

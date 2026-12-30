@@ -12,6 +12,13 @@ Hand this in through Blackboard on the Monday the iteration ends, and email a co
 |---|---|
 | `bash Tests/run-tests.sh` | [the last line it prints] |
 | `bash Tests/run-browser-tests.sh` | [the last line it prints, or "not run" and why] |
+| `bash Tests/run-unit-tests.sh` | [its "Result" line, and the totals from the "All" row of its table] |
+
+## Coverage of the unit tests
+
+[Paste the coverage table that `bash Tests/run-unit-tests.sh` prints under its summary. It is also at the end of `Tests/Results/unit-summary.md`.]
+
+[One or two sentences on what the table shows: what has changed since the last iteration, and any app whose code the tests barely run. Coverage is reported, not targeted, so say what it shows and never ask for a test written only to raise a figure.]
 
 ## Tests written this iteration
 

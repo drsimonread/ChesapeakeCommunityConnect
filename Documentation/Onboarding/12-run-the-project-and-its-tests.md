@@ -105,6 +105,7 @@ Notice how many tests are "not yet built". That column answers part of the quest
 
 1. Type `bash Tests/run-unit-tests.sh` and press **Enter** or **Return**.
 2. Read the table. This one has a row for each app (each part of the site's code).
+3. Read the second table, headed **Coverage**. It says how much of each app's code the tests ran: its "statements" (the lines that do something) and its "branches" (the places where the code can go one way or another). There is no figure to reach; the table is there to show you code that no test runs.
 
 It may well say `NOT OK`. Some of the unit tests you have inherited are themselves broken, and putting them right is work the team has still to do. What matters to you is the same as before: note the totals now, so that you can tell later whether a change of yours made them worse.
 
