@@ -80,7 +80,7 @@ The site continues work begun by the capstone class of Fall 2023 and carried on 
 - Nothing is published without approval (REQ-021 to REQ-023).
 - The site holds personal data (names, email addresses, places linked to people), so the privacy documents in `Documentation/Privacy` apply.
 - The site is written in Python with Django, and uses Google Maps.
-- Keys and passwords are never kept in the repository (student guide 09a).
+- Keys and passwords are never kept in the repository (onboarding guides 11 and 14).
 
 ### 2.5 Assumptions and dependencies
 

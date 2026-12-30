@@ -6,8 +6,8 @@ resume, cover letter and interview preparation, project documents, bi-weekly rep
 presentation slides and the reflective essay), and hand it in with the work. Copy this
 file; do not fill in the copy in the repository. Delete these comments when you have
 filled it in. Code you write for the project is green, so it needs no statement, but you
-check it and remain completely responsible for it. Red work (the skill quizzes and the
-Brooks discussion posts) allows no AI at all.
+check it and remain completely responsible for it. Red work (the syllabus quiz, the
+skill quizzes and the Brooks discussion posts) allows no AI at all.
 -->
 
 ## Contributors

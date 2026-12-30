@@ -43,14 +43,28 @@ The script prints a numbered heading as it starts each of its six jobs:
 
 Notice that the script is safe to run again, and that you should: run `bash setup.sh` whenever you pull changes that alter `requirements.txt`, the migrations or `project.conf`. If in doubt, run it; when nothing has changed it finishes in seconds.
 
+### Tell VS Code which Python the project uses
+
+`setup.sh` made the project's virtual environment, but the Python extension does not know about it yet (as in guide 06, Step 20). Until it does, every line that mentions Django gets a wavy underline, although the code is correct.
+
+1. In the Explorer, open `manage.py` (in `cccSite` or `cd_spec_viewer_web`). Opening a Python file wakes the Python extension up.
+2. Open the Command Palette and run **Python: Select Interpreter**.
+3. If the list has an entry whose path mentions your project's `.venv`, choose it and go to instruction 6.
+4. Otherwise, choose **Enter interpreter path...**
+5. Type `/home/`, your username and the rest of the path for your team (`/ChesapeakeCommunityConnect/cccSite/.venv/bin/python` or `/CDSpecCollab/cd_spec_viewer_web/.venv/bin/python`), for example `/home/jdoe/ChesapeakeCommunityConnect/cccSite/.venv/bin/python`, and press **Enter** or **Return**.
+6. Look at the bottom-right of the window. You should see a Python version followed by `.venv`.
+
+You do this once: VS Code remembers the choice for this folder.
+
 ## Part 2: Start the site and look at it
 
 1. In your repository's folder, type `bash start.sh` and press **Enter** or **Return**. (ChesapeakeCommunityConnect serves its site on port 8080, and CDSpecCollab on port 8000.)
 2. Wait for a line beginning `Starting development server at`.
 3. A message should appear in the bottom-right corner of VS Code saying that your application on that port is available. Click **Open in Browser**.
 4. Your team's home page should appear in your laptop's browser.
-5. Spend ten minutes using the site as a visitor would. Follow every link in the menu. Notice what works, what is missing and what looks unfinished: you are seeing the project as the client sees it.
-6. Go back to the VS Code terminal and press **Ctrl+C** to stop the server.
+5. On ChesapeakeCommunityConnect, check that a map appears on the home page. If the space for it is empty, see "The site runs but shows no map" in guide 11's **If something goes wrong**.
+6. Spend ten minutes using the site as a visitor would. Follow every link in the menu. Notice what works, what is missing and what looks unfinished: you are seeing the project as the client sees it.
+7. Go back to the VS Code terminal and press **Ctrl+C** to stop the server.
 
 As in guide 07, the site is running on the VM, and VS Code "forwards the port" so that your laptop's browser can reach it. If no message appears, open the **Ports** tab beside the terminal, click **Forward a Port** and type the port number (8080 or 8000).
 

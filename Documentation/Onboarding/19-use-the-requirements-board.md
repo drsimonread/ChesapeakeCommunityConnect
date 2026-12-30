@@ -12,7 +12,7 @@ If anything does not go as this guide describes, look in **If something goes wro
 
 ## Before you start
 
-You need a GitHub account that is a collaborator on this repository ([09 Connect git to GitHub](09-connect-git-to-github.md)). Everything in this guide is done in a web browser; nothing is typed on your VM.
+You need a GitHub account that is a collaborator on this repository ([10 Clone your team repository](10-clone-your-team-repository.md), "Before you start"). Everything in this guide is done in a web browser; nothing is typed on your VM.
 
 Part 1 is done once, by whoever owns the repository. If the board already exists (it will, unless you are setting up a new project), start at Part 2.
 
@@ -108,7 +108,7 @@ The QA lead is the team's liaison with the client, so every answer from the clie
 3. Click the card's title to open it.
 4. Add a comment saying why it moved (for example "Agreed with the client at the check-in").
 
-A card moves one column at a time, and only forwards. If a requirement has to change after it is Built, do not drag its card back: write a new requirement that replaces it (the specification's guide says how).
+A card moves one column at a time, and only forwards. If a requirement has to change after it is Built, do not drag its card back: write a new requirement that replaces it (the [software development flow](reference-software-development-flow.md), section 4, "Changing a requirement", says how).
 
 ### Add a card for a new requirement
 

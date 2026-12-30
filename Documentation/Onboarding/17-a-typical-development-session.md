@@ -196,7 +196,7 @@ Do not close the browser tab until the icon has changed; a VM left half-way thro
 
 **`git pull` on `development` says "Your local changes would be overwritten".** You edited files while on `development`. Do not commit them there: type `git stash` and press **Enter** or **Return** to put the changes aside, switch to your branch (`git checkout 101-sread`), then type `git stash pop` to bring them back on your branch.
 
-**The VM will not start, saying resources are not available.** Wait and try again later. If it keeps failing, you may need a new VM in a different region (guide 05, "If something goes wrong"); anything you pushed is safe on GitHub and can be cloned on to the new VM, which is the best argument there is for Step 10.
+**The VM will not start, saying resources are not available.** Wait and try again later. If it keeps failing, you may need a new VM in a different region (guide 05, "If something goes wrong"); anything you pushed is safe on GitHub and can be cloned on to the new VM, which is the best argument there is for Step 11.
 
 ## What to do next
 

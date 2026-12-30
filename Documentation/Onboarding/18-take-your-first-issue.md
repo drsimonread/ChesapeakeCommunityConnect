@@ -31,6 +31,8 @@ For a first issue, choose a small one. These labels help:
 | Label | What it means |
 |---|---|
 | `good first issue` | Somebody thought a newcomer could do this |
+| `difficulty: easy`, `difficulty: moderate`, `difficulty: hard` | How hard somebody judged the work to be; for a first issue, look for `difficulty: easy` |
+| `HTML`, `CSS`, `JavaScript`, `Python`, `Django`, `git`, `database` | The skill the issue mostly needs |
 | `urgent` | It matters more than the others; ask before taking one as your first |
 | `non-pressing` | Nobody is waiting for it |
 | `bug` | Something that is wrong, as against something that is missing |

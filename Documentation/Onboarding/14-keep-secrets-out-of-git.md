@@ -11,7 +11,7 @@ If anything does not go as this guide describes, look in **If something goes wro
 You need:
 
 - Your team repository cloned on your VM, with your own branch checked out ([10 Clone your team repository](10-clone-your-team-repository.md)), and your `.env` file set up ([11 Set up your `.env` file](11-set-up-your-env-file.md)).
-- The project's virtual environment activated in the VS Code terminal (the prompt begins with `(.venv)`; see [07 Get started with Django](07-get-started-with-django.md), Step 2).
+- The project's virtual environment activated in the VS Code terminal, so that the prompt begins with `(.venv)`. In the top folder of your repository, type `source cccSite/.venv/bin/activate` (ChesapeakeCommunityConnect) or `source cd_spec_viewer_web/.venv/bin/activate` (CDSpecCollab) and press **Enter** or **Return**.
 - The routine for committing and pushing ([13 Commit and push your changes](13-commit-and-push-your-changes.md)).
 
 ## Part 1: Why secrets need special treatment
@@ -38,7 +38,7 @@ Both team repositories are already set up this way, and [11 Set up your `.env` f
 1. In the VS Code terminal, check that the prompt begins with `(.venv)`.
 2. Type `pip install python-dotenv` and press **Enter** (Windows) or **Return** (macOS).
 3. Wait for the line beginning `Successfully installed`.
-4. If your team's repository has a requirements file (usually `requirements.txt`, or a file in a `requirements` folder), add a line `python-dotenv` to it and save, so that your teammates get the package too.
+4. If your team's repository has a requirements file (in the team projects, `requirements.txt`, beside `manage.py`), add a line `python-dotenv` to it and save, so that your teammates get the package too.
 
 ### Step 2: Tell git to ignore `.env`
 
@@ -197,7 +197,7 @@ Aside: GitHub's "push protection" is switched on by default for public repositor
 
 **`KeyError: 'DJANGO_SECRET_KEY'` when Django starts.** Django cannot find the setting. Check that `.env` is in the folder named in `load_dotenv(...)` (Step 6, instruction 3), that the name in `.env` is spelt exactly as in `settings.py`, and that there are no spaces around the equals sign.
 
-**`ModuleNotFoundError: No module named 'dotenv'`.** The virtual environment is not active, or `python-dotenv` is not installed in it. Check for `(.venv)` at the start of the prompt, then repeat Step 1.
+**`ModuleNotFoundError: No module named 'dotenv'`.** The virtual environment is not active, or `python-dotenv` is not installed in it. Check for `(.venv)` at the start of the prompt (see "Before you start"), then repeat Step 1; in a team project, run `bash setup.sh` instead.
 
 **`git status` lists `.env`.** The ignore rule is missing or misspelt, or the file was committed before the rule existed. Check `.gitignore` (Step 2); if `.env` was ever committed, follow Part 5.
 

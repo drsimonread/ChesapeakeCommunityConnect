@@ -196,9 +196,13 @@ If you see `command not found`, see "If something goes wrong".
 A "virtual environment" is a private set of Python packages for one project. Without one, every project on the VM shares the same packages, and upgrading a package for one project can quietly break another; think of it as each project having its own toolbox rather than everyone borrowing from the same drawer.
 
 1. In the terminal, make sure you are in your practice folder: type `cd ~/VsCodePractice` and press **Enter** or **Return**.
-2. Type `python3 -m venv .venv` and press **Enter** or **Return**. This makes the virtual environment in a folder called `.venv`. The terminal prints nothing if it succeeds.
-3. Type `source .venv/bin/activate` and press **Enter** or **Return**. This "activates" the environment for this terminal.
-4. Look at the start of the command prompt. It should now begin with `(.venv)`, which is the terminal's way of reminding you which toolbox you are using.
+2. Type `sudo apt update` and press **Enter** or **Return**, and wait for the prompt to come back. This refreshes the VM's list of available software.
+3. Type `sudo apt install python3-venv` and press **Enter** or **Return**. If asked `Do you want to continue? [Y/n]`, type `Y` and press **Enter** or **Return**.
+4. Type `python3 -m venv .venv` and press **Enter** or **Return**. This makes the virtual environment in a folder called `.venv`. The terminal prints nothing if it succeeds.
+5. Type `source .venv/bin/activate` and press **Enter** or **Return**. This "activates" the environment for this terminal.
+6. Look at the start of the command prompt. It should now begin with `(.venv)`, which is the terminal's way of reminding you which toolbox you are using.
+
+Instructions 2 and 3 are needed only once on each VM. Ubuntu keeps the part of Python that makes virtual environments in a separate package, `python3-venv`, which a new VM may not have; if it is already there, `apt` says so and changes nothing. (`sudo` means "do this as the administrator", which installing software requires; guide 08 says more about it.)
 
 Notice the dot at the start of `.venv`. On Linux, a name beginning with a dot is "hidden", so `ls` does not show it unless you type `ls -a`. VS Code looks for a folder called `.venv` by convention, which is why we use that name.
 
@@ -306,7 +310,7 @@ Keep `VsCodePractice` if you want to experiment further. To delete it, connect t
 
 **"python3: command not found".** Your VM's operating system image does not include Python. In the terminal, type `sudo apt update` and press **Enter** or **Return**, then `sudo apt install python3` and press **Enter** or **Return**.
 
-**"The virtual environment was not created successfully because ensurepip is not available".** Debian and Ubuntu keep part of Python in a separate package. Type `sudo apt install python3-venv` and press **Enter** or **Return**, then repeat Step 19.
+**"The virtual environment was not created successfully because ensurepip is not available".** The `python3-venv` package is missing. Do Step 19, instructions 2 and 3, then carry on from instruction 4.
 
 **Python: Select Interpreter does not list `.venv`.** The Python extension starts only once a `.py` file is open, so open `hello.py` first. If `.venv` is still missing, choose **Enter interpreter path...** and type `~/VsCodePractice/.venv/bin/python`. If the command itself is missing, the Python extension is not on the VM yet; repeat Step 6.
 
