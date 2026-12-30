@@ -49,12 +49,12 @@ Coverage is reported, not targeted: use it to find code nobody has tested, and n
 2. A fault that is fixed gets a test that fails without the fix.
 3. A test never depends on another test having run first.
 4. No test uses a real account, a real key or the network.
+5. A test's name says what should happen: `test_second_renewal_is_refused`, not `test_renew_2`.
+6. Before any branch is merged into `development`, every test is run, the acceptance tests as well as these (`bash Tests/run-and-summarise.sh`, then `bash Tests/run-unit-tests.sh`), and no test that passed before may fail.
 
 ## Last run
 
 From `bash Tests/run-unit-tests.sh`:
-
-Run on 2026-12-27, branch `development`, commit `2ba5d352`.
 
 | App | Tests | Passed | Failed | Error | Not yet built | Built early | Skipped |
 |---|---|---|---|---|---|---|---|
