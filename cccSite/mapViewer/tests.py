@@ -9,7 +9,7 @@ from django.contrib.staticfiles import finders
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.urls import reverse
 
-from account.models import Member
+from users.models import Member
 from Janitor.models import CommentReport
 from .models import MapPost, MapTag, Notification, PostComment
 
@@ -539,10 +539,10 @@ class PostCommentTests(TestCase):
 
         self.assertContains(
             response,
-            f'href="{reverse("account:account_view", args=[self.commenter.pk])}"',
+            f'href="{reverse("users:account_view", args=[self.commenter.pk])}"',
         )
         profile_response = self.client.get(
-            reverse("account:account_view", args=[comment.author.pk])
+            reverse("users:account_view", args=[comment.author.pk])
         )
         self.assertEqual(profile_response.status_code, 200)
         self.assertContains(profile_response, self.commenter.name)
@@ -718,7 +718,7 @@ class GuestPostTests(TestCase):
         self.assertContains(response, "Continue as guest")
         self.assertContains(
             response,
-            reverse("account:signin") + "?next=/account/create-forum/",
+            reverse("users:signin") + "?next=/account/create-forum/",
         )
         self.assertContains(response, 'id="post-form" hidden')
 
@@ -971,14 +971,14 @@ class PostManagementTests(TestCase):
         )
 
         self.assertEqual(edit_response.status_code, 302)
-        self.assertIn(reverse("account:signin"), edit_response.url)
+        self.assertIn(reverse("users:signin"), edit_response.url)
 
         delete_response = self.client.post(
             reverse("mapViewer:delete_post", args=[self.post.pk])
         )
 
         self.assertEqual(delete_response.status_code, 302)
-        self.assertIn(reverse("account:signin"), delete_response.url)
+        self.assertIn(reverse("users:signin"), delete_response.url)
         self.assertTrue(MapPost.objects.filter(pk=self.post.pk).exists())
 
     def test_signed_in_user_cannot_edit_guest_post(self):

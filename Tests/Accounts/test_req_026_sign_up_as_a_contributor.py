@@ -15,7 +15,7 @@ import re
 from django.core import mail
 from django.urls import reverse
 
-from account.models import AccountCreation
+from users.models import AccountCreation
 
 import support
 
@@ -43,12 +43,12 @@ class Req026SignUpAsAContributor(support.RequirementTest):
 
     def setUp(self):
         super().setUp()
-        self.url = reverse("account:signup")
+        self.url = reverse("users:signup")
 
     @support.not_yet_built
     def test_ac1_contributors_page_has_the_sign_up_button_and_explanation(self):
         """AC 1: the contributors page has "Contributor Sign Up" under "Do you want to contribute?"."""
-        response = self.client.get(reverse("account:account_list"))
+        response = self.client.get(reverse("users:account_list"))
 
         self.assertPageHas(response, "Contributor Sign Up")
         self.assertPageHas(response, "Do you want to contribute?")
@@ -103,6 +103,6 @@ class Req026SignUpAsAContributor(support.RequirementTest):
         self.assertEqual(request.status, "pending")
 
         self.client.post(
-            reverse("account:signin_form"), {"username": "ada", "password": "correct horse battery"}
+            reverse("users:signin_form"), {"username": "ada", "password": "correct horse battery"}
         )
         self.assertNotIn("user", self.client.session)

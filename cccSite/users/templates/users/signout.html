@@ -1,0 +1,31 @@
+{%extends "base/base.html"%}
+{%block head%} 
+<title>Chesapeake Community Connect - Account</title>
+{%endblock head%}
+{% block content %}
+<div id="content">
+    You have been signed out.
+</div>
+<div id="g_id_onload"
+     data-client_id="{{ google_client_id }}"
+     data-context="signin"
+     data-ux_mode="popup"
+     data-login_uri="{% url 'users:authG' %}"
+     data-auto_prompt="false">
+</div>
+
+<div class="g_id_signin"
+     data-type="standard"
+     data-shape="rectangular"
+     data-theme="outline"
+     data-text="signin"
+     data-size="large"
+     data-logo_alignment="left">
+</div>
+<button type="button" class="third-party-choice"
+        data-google-identity-choice data-google-choice-status="google-signin-status">
+    Sign in with Google
+</button>
+<p id="google-signin-status" class="third-party-choice-status" role="status" hidden></p>
+
+{% endblock content %}

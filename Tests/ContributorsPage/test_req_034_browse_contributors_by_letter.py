@@ -24,7 +24,7 @@ class Req034BrowseContributorsByLetter(support.RequirementTest):
         support.make_member("Gordon Moore")
         support.make_member("Hedy Lamarr")
         support.sign_in(self.client, support.make_member("Ada Lovelace"))
-        self.url = reverse("account:account_list")
+        self.url = reverse("users:account_list")
 
     def test_ac1_whole_alphabet_is_shown(self):
         """AC 1: the page has a link for each of the 26 letters."""

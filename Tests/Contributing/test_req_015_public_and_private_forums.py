@@ -25,7 +25,7 @@ class Req015PublicAndPrivateForums(support.RequirementTest):
     def setUp(self):
         super().setUp()
         self.creator = support.make_member("Ada Lovelace")
-        self.url = reverse("account:create_forum")
+        self.url = reverse("users:create_forum")
 
     def make_private_forum(self):
         """Create a private forum through the form, approve it, and give it a comment."""

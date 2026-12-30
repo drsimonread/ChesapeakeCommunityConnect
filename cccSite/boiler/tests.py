@@ -11,7 +11,7 @@ from django.utils import timezone
 from django.core.exceptions import ValidationError
 from django.urls import reverse
 
-from account.models import Member
+from users.models import Member
 from mapViewer.models import MapPost, PostComment
 from Janitor.models import CommentReport, PostReport, UserReport
 
@@ -128,7 +128,7 @@ class PrivacyNoticeTests(TestCase):
 
     @override_settings(GOOGLE_API_KEY="test-google-key")
     def test_third_party_resources_are_absent_until_a_user_choice(self):
-        signin_response = self.client.get(reverse("account:signin"))
+        signin_response = self.client.get(reverse("users:signin"))
         map_response = self.client.get(reverse("mapViewer:default"))
         posts_response = self.client.get(reverse("mapViewer:post_list"))
         self.assertContains(signin_response, "data-google-identity-choice")
@@ -151,8 +151,8 @@ class PrivacyNoticeTests(TestCase):
         session["user"] = member.pk
         session["rank"] = member.ranking
         session.save()
-        manage_response = self.client.get(reverse("account:manage"))
-        create_forum_response = self.client.get(reverse("account:create_forum"))
+        manage_response = self.client.get(reverse("users:manage"))
+        create_forum_response = self.client.get(reverse("users:create_forum"))
         self.assertContains(create_forum_response, "google_maps_consent")
         self.assertContains(create_forum_response, "Enable Google Maps address suggestions")
 
@@ -172,10 +172,10 @@ class PrivacyNoticeTests(TestCase):
 
     def test_personal_data_forms_link_to_notices(self):
         urls = (
-            reverse("account:signup"),
-            reverse("account:signin"),
-            reverse("account:signin_form"),
-            reverse("account:forgot_password"),
+            reverse("users:signup"),
+            reverse("users:signin"),
+            reverse("users:signin_form"),
+            reverse("users:forgot_password"),
             reverse("boiler:help"),
             reverse("mapViewer:post_list"),
             reverse("mapViewer:default") + "?guest_post=open",
@@ -231,9 +231,9 @@ class PrivacyNoticeTests(TestCase):
         session.save()
 
         urls = (
-            reverse("account:manage"),
-            reverse("account:create_forum"),
-            reverse("account:account_list"),
+            reverse("users:manage"),
+            reverse("users:create_forum"),
+            reverse("users:account_list"),
             reverse("mapViewer:post_detail", args=[post.pk]),
             reverse("Janitor:pending_posts"),
             reverse("Janitor:manage_user", args=[member.pk]),

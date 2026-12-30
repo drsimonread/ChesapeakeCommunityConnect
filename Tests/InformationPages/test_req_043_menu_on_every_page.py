@@ -28,14 +28,14 @@ class Req043MenuOnEveryPage(support.RequirementTest):
         self.destinations = {
             "Home": reverse("mapViewer:default"),
             "About": reverse("boiler:about"),
-            "Contributors": reverse("account:account_list"),
+            "Contributors": reverse("users:account_list"),
             "Help/Tutorial": reverse("boiler:help"),
         }
         forum = support.make_forum("Reef restoration")
         self.pages = list(self.destinations.values()) + [
             forum.get_absolute_url,
-            reverse("account:signin"),
-            reverse("account:signup"),
+            reverse("users:signin"),
+            reverse("users:signup"),
             reverse("boiler:privacy_notice"),
         ]
 

@@ -22,7 +22,7 @@
                 <li><a class="nav-link" href="{% url 'boiler:about'%}" {%if '/about/' in request.path%} style="background-color: var(--color-focus); color: var(--color-brand);"{%endif%}>About Us</a><!--<link rel="stylesheet" type="text/css" href="{% static 'base/aboutstyle.css' %}"></li> -->
                 {% comment %} <li><a class="nav-link" href="{% url 'boiler:contact'%}" {%if '/contact/' in request.path%}style="background-color: var(--color-focus); color: var(--color-brand);" {%endif%}>Contact</a></li> {% endcomment %}
                 <li><a class="nav-link" href="{% url 'boiler:help'%}" {%if '/help/' in request.path%}style="background-color: var(--color-focus); color: var(--color-brand);" {%endif%}>Help/FAQs</a></li>
-                <li><a class="nav-link" href="{%url 'account:account_list'%}" {%if request.resolver_match.url_name == 'account_list'%}style="background-color: var(--color-focus); color: var(--color-brand);" {%endif%}>Contributors</a></li>
+                <li><a class="nav-link" href="{%url 'users:account_list'%}" {%if request.resolver_match.url_name == 'account_list'%}style="background-color: var(--color-focus); color: var(--color-brand);" {%endif%}>Contributors</a></li>
                 {% if rank == 98 or rank == 99 or request.moderation_rank %}
                 <li><a class="nav-link" href="{% url 'Janitor:default' %}"{% if request.resolver_match.namespace == 'Janitor' %} style="background-color: var(--color-focus); color: var(--color-brand);"{% endif %}>Moderation</a></li>
                 {% endif %}
@@ -31,14 +31,14 @@
                     <details>
                         <summary class="nav-link nav-auth__link">Account</summary>
                         <div class="nav-account-dropdown">
-                            <a class="nav-link" href="{% url 'account:default' %}">My Account</a>
-                            <a class="nav-link" href="{% url 'account:manage' %}">Edit Account</a>
-                            <a class="nav-link" href="{% url 'account:create_forum' %}">Create Post</a>
-                            <a class="nav-link" href="{% url 'account:my_forums' %}">My Forums</a>
+                            <a class="nav-link" href="{% url 'users:default' %}">My Account</a>
+                            <a class="nav-link" href="{% url 'users:manage' %}">Edit Account</a>
+                            <a class="nav-link" href="{% url 'users:create_forum' %}">Create Post</a>
+                            <a class="nav-link" href="{% url 'users:my_forums' %}">My Forums</a>
                             <a class="nav-link" href="{% url 'mapViewer:notifications' %}">
                                 Notifications{% if unread_notification_count %} ({{ unread_notification_count }}){% endif %}
                             </a>
-                            <form class="nav-account-form" action="{% url 'account:signout' %}" method="post">
+                            <form class="nav-account-form" action="{% url 'users:signout' %}" method="post">
                                 {% csrf_token %}
                                 <button class="nav-link nav-account__button" type="submit">Sign Out</button>
                             </form>
@@ -47,7 +47,7 @@
                 </li>
                 {%endif%}
                 {%if rank == 0 %}
-                <li class="nav-auth" style="margin-left: auto; margin-right: 48px;"><a class="nav-link nav-auth__link" href="{% url 'account:signin' %}" style="background-color: var(--color-focus); color: var(--color-brand);">Sign In</a></li>
+                <li class="nav-auth" style="margin-left: auto; margin-right: 48px;"><a class="nav-link nav-auth__link" href="{% url 'users:signin' %}" style="background-color: var(--color-focus); color: var(--color-brand);">Sign In</a></li>
                 {%endif%}
             </ul>
         </nav>

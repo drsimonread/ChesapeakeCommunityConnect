@@ -66,7 +66,7 @@ class Req023DenyAForum(support.RequirementTest):
         self.deny(reason="This is an advertisement.")
         support.sign_in(self.client, self.author)
 
-        self.client.post(reverse("account:create_forum"), support.forum_form(title="Second attempt"))
+        self.client.post(reverse("users:create_forum"), support.forum_form(title="Second attempt"))
 
         self.assertTrue(MapPost.objects.filter(title="Second attempt", visibility=support.PENDING).exists())
 

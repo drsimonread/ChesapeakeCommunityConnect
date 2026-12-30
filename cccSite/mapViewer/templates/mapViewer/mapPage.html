@@ -11,7 +11,7 @@
 {% endblock head %}
 
 {% block content %}
-{% url 'account:create_forum' as contributor_create_url %}
+{% url 'users:create_forum' as contributor_create_url %}
 <div class="site-shell site-font">
   <div class="site-shell__aurora"></div>
   <div class="site-shell__pattern"></div>
@@ -170,7 +170,7 @@
                     action="{% url 'mapViewer:default' %}#post-form"
                     method="get">
                 <input type="hidden" name="guest_post" value="open">
-                <a class="map-filter-btn" href="{% url 'account:signin' %}?next={{ contributor_create_url|urlencode }}">
+                <a class="map-filter-btn" href="{% url 'users:signin' %}?next={{ contributor_create_url|urlencode }}">
                   <span class="map-filter-btn__text">Log in</span>
                 </a>
                 <button type="submit" class="map-filter-btn" id="continue-as-guest">

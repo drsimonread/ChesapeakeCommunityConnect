@@ -41,7 +41,7 @@ Notice that `.env.example` begins with a dot, so it is "hidden": plain `ls` does
 
 ### Step 2: Copy the example file
 
-1. Look at the list from Step 1. If it already shows a file called exactly `.env`, skip to Step 3. (On ChesapeakeCommunityConnect, `setup.sh` makes one if it has been run; guide 12 runs it.)
+1. Look at the list from Step 1. If it already shows a file called exactly `.env`, skip to Step 3. (`setup.sh`, which guide 12 runs, makes one for you if you have none, and keeps yours if you have.)
 2. Type `cp .env.example .env` and press **Enter** or **Return**.
 3. Type `ls -a` again and check that `.env` is now listed.
 
@@ -63,13 +63,11 @@ Django uses its "secret key" to sign cookies and password reset links. Each of y
 
 On ChesapeakeCommunityConnect, a `.env` made by `setup.sh` already has a key of its own on that line; you may leave it.
 
-### Step 4: Set the database password (CDSpecCollab only)
+### Step 4: Leave the database alone
 
-CDSpecCollab keeps its data in a PostgreSQL database on your VM, and Django needs that database's password.
+There is nothing for you to set for the database. Both projects keep their data in MariaDB, a database server that runs on your VM, and the finished site uses MariaDB too; developing on the same database means that what works on your VM works there. When you run `setup.sh` in guide 12, it installs MariaDB, makes the project's database and a user for Django to sign in as, chooses that user's password and writes all of it at the end of your `.env` (the lines begin `MARIADB_`).
 
-1. In `.env`, find the line beginning `POSTGRES_PASSWORD=`.
-2. If the database is already set up on your VM, replace everything after the equals sign with the password you gave the `postgres` user, and save the file.
-3. If it is not set up yet, leave the line as it is: guide 12, Part 1 sets the database up and sends you back here.
+BEWARE: do not edit the `MARIADB_` lines once they are there. The password on them is the only copy; change it and Django can no longer open its database.
 
 ### Step 5: Check that git cannot see your `.env`
 
@@ -194,7 +192,7 @@ Notice that the lines beginning `# EMAIL_` in `.env.example` stay commented out 
 
 **`ModuleNotFoundError: No module named 'dotenv'`.** The package that reads `.env` is not installed in your virtual environment. Check that the prompt begins with `(.venv)`, then type `pip install -r requirements.txt` in the folder from Step 1 and press **Enter** or **Return**.
 
-**`password authentication failed for user "postgres"` (CDSpecCollab).** The password in `.env` is not the one your database has. Correct the `POSTGRES_PASSWORD=` line (Step 4), save, and restart the server.
+**`Missing or empty MariaDB settings` when the site starts.** Your `.env` has no `MARIADB_` lines yet, because the database has not been set up on your VM. Run `bash setup.sh` (guide 12), which makes the database and writes them.
 
 **The site runs but shows no map, or says address lookup is unavailable.** `GOOGLE_API_KEY` is missing, or Django has not read it yet. Check the line in `.env` (Step 10), then stop and restart the development server.
 

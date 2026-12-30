@@ -30,11 +30,11 @@ class BrowserScriptErrors(browser.BrowserTest):
             self.forum.get_absolute_url,
             reverse("boiler:about"),
             reverse("boiler:help"),
-            reverse("account:account_list"),
+            reverse("users:account_list"),
             self.member.get_absolute_url,
-            reverse("account:signin"),
-            reverse("account:signin_form"),
-            reverse("account:signup"),
+            reverse("users:signin"),
+            reverse("users:signin_form"),
+            reverse("users:signup"),
         ])
 
     def test_req049_ac1_contributors_pages_have_no_script_errors(self):
@@ -42,9 +42,9 @@ class BrowserScriptErrors(browser.BrowserTest):
         self.sign_in(self.member)
 
         self.assertNoScriptErrors([
-            reverse("account:default"),
-            reverse("account:create_forum"),
-            reverse("account:account_list"),
+            reverse("users:default"),
+            reverse("users:create_forum"),
+            reverse("users:account_list"),
             self.forum.get_absolute_url,
         ])
 

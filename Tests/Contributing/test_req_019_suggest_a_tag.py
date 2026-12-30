@@ -22,7 +22,7 @@ class Req019SuggestATag(support.RequirementTest):
         """AC 1: the forum form says "If you think a tag is missing, let us know"."""
         support.sign_in(self.client, support.make_member("Ada Lovelace"))
 
-        response = self.client.get(reverse("account:create_forum"))
+        response = self.client.get(reverse("users:create_forum"))
 
         self.assertPageMatches(response, r"(?i)tag is missing, let us know")
 

@@ -28,7 +28,7 @@ class Req036ContributorProfile(support.RequirementTest):
     @support.not_yet_built
     def test_ac1_creating_an_account_prompts_for_a_description(self):
         """AC 1: sign-up asks for a description covering skills, needs and questions."""
-        response = self.client.get(reverse("account:signup"))
+        response = self.client.get(reverse("users:signup"))
 
         self.assertPageMatches(response, r"(?i)skills")
         self.assertPageMatches(response, r"(?i)needs")

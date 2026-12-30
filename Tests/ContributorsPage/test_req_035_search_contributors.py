@@ -20,7 +20,7 @@ class Req035SearchContributors(support.RequirementTest):
         support.make_member("Grace Hopper", about="We teach coding at the library.")
         support.make_member("Hedy Lamarr", about="Radio for everyone.")
         support.sign_in(self.client, support.make_member("Ada Lovelace"))
-        self.url = reverse("account:account_list")
+        self.url = reverse("users:account_list")
 
     def test_ac1_page_has_a_search_box(self):
         """AC 1: the contributors page has a search box."""

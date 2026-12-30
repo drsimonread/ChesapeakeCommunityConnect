@@ -14,7 +14,7 @@ from django.test import override_settings
 from django.urls import reverse
 from selenium.webdriver.common.keys import Keys
 
-from account.models import AccountCreation
+from users.models import AccountCreation
 from Janitor.models import PostReport
 from mapViewer.models import MapPost, PostComment
 
@@ -43,7 +43,7 @@ class BrowserJourneys(browser.BrowserTest):
         """REQ-012, REQ-021, REQ-022: a contributor fills in the five steps of the form; a
         moderator presses Approve; the forum is then listed on the map page."""
         self.sign_in(self.member)
-        self.open(reverse("account:create_forum"))
+        self.open(reverse("users:create_forum"))
 
         # Step 1: title and name.
         self.find("[name=title]").send_keys("Oyster reef restoration")
@@ -66,7 +66,7 @@ class BrowserJourneys(browser.BrowserTest):
         self.script("arguments[0].click();", self.find("[name=private_public][value=public]"))
         self.press_continue(5)
         # Step 5: review and submit.
-        with patch("account.forms.googlemaps.Client") as google_maps:
+        with patch("users.forms.googlemaps.Client") as google_maps:
             google_maps.return_value.geocode.return_value = [
                 {"geometry": {"location": support.ANNAPOLIS}}
             ]
@@ -96,7 +96,7 @@ class BrowserJourneys(browser.BrowserTest):
     def test_req012_ac2_wizard_does_not_move_on_without_a_title(self):
         """REQ-012, AC 2: with no title typed, Continue stays on the first step."""
         self.sign_in(self.member)
-        self.open(reverse("account:create_forum"))
+        self.open(reverse("users:create_forum"))
 
         self.find("#cf-wizard-next").click()
 
@@ -147,7 +147,7 @@ class BrowserJourneys(browser.BrowserTest):
         )
         account.set_password("correct horse battery")
         account.save()
-        self.open(reverse("account:signin_form"))
+        self.open(reverse("users:signin_form"))
 
         username = self.find("[name=username]")
         username.send_keys("ada")
@@ -158,7 +158,7 @@ class BrowserJourneys(browser.BrowserTest):
         password.send_keys(Keys.ENTER)
 
         self.wait_until(
-            lambda: reverse("account:signin_form") not in self.browser.current_url, "the sign-in page to be left"
+            lambda: reverse("users:signin_form") not in self.browser.current_url, "the sign-in page to be left"
         )
         menu = self.find("nav").text
         self.assertNotIn("Sign In", menu)

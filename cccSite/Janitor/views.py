@@ -4,7 +4,7 @@ from django.shortcuts import get_object_or_404, render, redirect
 from django.http import HttpResponse, HttpResponseBadRequest
 from django.urls import reverse
 from boiler.models import Message
-from account.models import Member
+from users.models import Member
 from .models import CommentReport, CommentReport, PostReport, UserReport
 from mapViewer.models import MapPost, PostComment, PostComment
 from .forms import MemberManager, TagAdder, TagRemover

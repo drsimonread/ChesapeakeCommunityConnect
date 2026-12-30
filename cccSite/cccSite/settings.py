@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 
 from pathlib import Path
 import os
+from datetime import timedelta
 from dotenv import load_dotenv
 from django.core.exceptions import ImproperlyConfigured
 from django.conf.global_settings import SECURE_CROSS_ORIGIN_OPENER_POLICY, SECURE_REFERRER_POLICY
@@ -20,7 +21,8 @@ BASE_DIR =  Path(__file__).resolve().parent.parent
 
 # Load private environment variables from the local .env file
 load_dotenv(BASE_DIR / ".env")
-CCCSITE_MODE = os.getenv('CCCSITE_MODE', 'development')
+# SITE_MODE is the name both team projects use; CCCSITE_MODE is this project's older name for it, still read
+CCCSITE_MODE = os.getenv('SITE_MODE') or os.getenv('CCCSITE_MODE', 'development')
 
 SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin-allow-popups" 
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
@@ -56,7 +58,13 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'account.apps.AccountConfig',
+    'users.apps.UsersConfig',
+    'django.contrib.sites',
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
+    'allauth.socialaccount.providers.google',
+    'axes',
     'mapViewer.apps.MapviewerConfig',
     'boiler.apps.BoilerConfig', 
     'Janitor.apps.JanitorConfig',
@@ -70,6 +78,9 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
+    'users.middleware.MemberSessionMiddleware',
+    'axes.middleware.AxesMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
@@ -121,42 +132,39 @@ WSGI_APPLICATION = 'cccSite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
-if CCCSITE_MODE == 'development':
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': os.getenv('CCCSITE_SQLITE_DB') or BASE_DIR / 'db.sqlite3',
-        }
-    }
-elif CCCSITE_MODE == 'production':
-    required_db_vars = ('MARIADB_HOST', 'MARIADB_NAME', 'MARIADB_USER', 'MARIADB_PASSWORD')
-    missing_db_vars = [name for name in required_db_vars if not os.getenv(name, '').strip()]
-    if missing_db_vars:
-        raise ImproperlyConfigured('Missing or empty MariaDB settings: ' + ', '.join(missing_db_vars))
-    if any(char.isspace() for char in os.environ['MARIADB_HOST']):
-        raise ImproperlyConfigured('MARIADB_HOST must not contain whitespace')
+# The database is MariaDB in development as on the live site, so that the two cannot differ.
+# "bash setup.sh" makes it and writes the MARIADB_ lines in .env. SITE_MODE now chooses only
+# whether Django's debug mode is on.
+if CCCSITE_MODE not in ('development', 'production'):
+    raise ImproperlyConfigured('SITE_MODE must be development or production')
 
-    db_port = os.getenv('MARIADB_PORT', '3306')
-    if not db_port.isascii() or not db_port.isdecimal() or len(db_port) > 5 or not 1 <= int(db_port) <= 65535:
-        raise ImproperlyConfigured('MARIADB_PORT must be an integer between 1 and 65535')
+required_db_vars = ('MARIADB_HOST', 'MARIADB_NAME', 'MARIADB_USER', 'MARIADB_PASSWORD')
+missing_db_vars = [name for name in required_db_vars if not os.getenv(name, '').strip()]
+if missing_db_vars:
+    raise ImproperlyConfigured('Missing or empty MariaDB settings: ' + ', '.join(missing_db_vars)
+                               + '. Run "bash setup.sh", which sets the database up and writes them in .env.')
+if any(char.isspace() for char in os.environ['MARIADB_HOST']):
+    raise ImproperlyConfigured('MARIADB_HOST must not contain whitespace')
 
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.mysql',
-            'HOST': os.environ['MARIADB_HOST'],
-            'PORT': int(db_port),
-            'NAME': os.environ['MARIADB_NAME'],
-            'USER': os.environ['MARIADB_USER'],
-            'PASSWORD': os.environ['MARIADB_PASSWORD'],
-            'OPTIONS': {
-                'charset': 'utf8mb4',
-                'connect_timeout': 5,
-                'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
-            },
-        }
+db_port = os.getenv('MARIADB_PORT', '3306')
+if not db_port.isascii() or not db_port.isdecimal() or len(db_port) > 5 or not 1 <= int(db_port) <= 65535:
+    raise ImproperlyConfigured('MARIADB_PORT must be an integer between 1 and 65535')
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'HOST': os.environ['MARIADB_HOST'],
+        'PORT': int(db_port),
+        'NAME': os.environ['MARIADB_NAME'],
+        'USER': os.environ['MARIADB_USER'],
+        'PASSWORD': os.environ['MARIADB_PASSWORD'],
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+            'connect_timeout': 5,
+            'init_command': "SET sql_mode='STRICT_TRANS_TABLES'",
+        },
     }
-else:
-    raise ImproperlyConfigured('CCCSITE_MODE must be development or production')
+}
 
 
 # Password validation
@@ -209,3 +217,43 @@ MEDIA_URL = 'media/'
 # https://docs.djangoproject.com/en/4.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# ---- signing in: Django's users, django-allauth and django-axes, as in CDSpecCollab ----
+# Django's own users hold each account's password and the signed-in session. django-allauth keeps each
+# account's email address, confirms it through a link, and keeps the link to a Google account.
+# django-axes locks the administration site after repeated wrong passwords.
+SITE_ID = 1
+
+# the user model is this project's own (users/models.py): Django's user with one more field, and exactly
+# the model CDSpecCollab has, so that the two sites keep their accounts in tables of the same shape
+AUTH_USER_MODEL = 'users.User'
+
+AUTHENTICATION_BACKENDS = [
+    'axes.backends.AxesStandaloneBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+
+LOGIN_URL = 'users:signin'
+
+# passwords are hashed with bcrypt, as this site has always hashed them; the others are listed so that
+# Django can still check a password stored another way (a staff user's, say) and then re-hash it
+PASSWORD_HASHERS = [
+    'django.contrib.auth.hashers.BCryptSHA256PasswordHasher',
+    'django.contrib.auth.hashers.PBKDF2PasswordHasher',
+    'django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher',
+    'django.contrib.auth.hashers.Argon2PasswordHasher',
+    'django.contrib.auth.hashers.ScryptPasswordHasher',
+]
+
+ACCOUNT_ADAPTER = 'users.adapters.AccountAdapter'
+ACCOUNT_SIGNUP_FIELDS = ['username*', 'email*', 'password1*', 'password2*']
+ACCOUNT_EMAIL_VERIFICATION = 'mandatory'
+ACCOUNT_CONFIRM_EMAIL_ON_GET = True          # opening the link in the email confirms the address
+ACCOUNT_EMAIL_CONFIRMATION_EXPIRE_DAYS = 1   # the link works for 24 hours
+ACCOUNT_EMAIL_SUBJECT_PREFIX = ''
+
+# the same limits as CDSpecCollab: five wrong passwords lock the administration site for 30 minutes.
+# The contributors' own sign-in page has its limits in cccSite/spam_protection.py
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = timedelta(minutes=30)
+AXES_ONLY_ADMIN_SITE = True

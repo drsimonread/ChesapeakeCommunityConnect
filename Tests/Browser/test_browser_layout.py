@@ -23,11 +23,11 @@ class BrowserLayout(browser.BrowserTest):
             forum.get_absolute_url,
             reverse("boiler:about"),
             reverse("boiler:help"),
-            reverse("account:account_list"),
+            reverse("users:account_list"),
             self.member.get_absolute_url,
-            reverse("account:signin"),
-            reverse("account:signin_form"),
-            reverse("account:signup"),
+            reverse("users:signin"),
+            reverse("users:signin_form"),
+            reverse("users:signup"),
         ]
 
     # No page has a "viewport" line in its head, so a phone lays each page
@@ -76,7 +76,7 @@ class BrowserLayout(browser.BrowserTest):
     def test_req034_ac3_letters_are_not_styled_as_links(self):
         """REQ-034, AC 3: the letters are not underlined and not the blue of a link."""
         self.sign_in(self.member)
-        self.open(reverse("account:account_list"))
+        self.open(reverse("users:account_list"))
 
         letter = self.find('a[href*="letter=B"]')
 
@@ -92,7 +92,7 @@ class BrowserLayout(browser.BrowserTest):
     def test_req034_ac3_letter_changes_under_the_pointer(self):
         """REQ-034, AC 3: a letter looks different while the pointer is over it."""
         self.sign_in(self.member)
-        self.open(reverse("account:account_list"))
+        self.open(reverse("users:account_list"))
         letter = self.find('a[href*="letter=B"]')
         look = "var style = getComputedStyle(arguments[0]); return style.color + ' on ' + style.backgroundColor;"
         before = self.script(look, letter)

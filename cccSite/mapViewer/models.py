@@ -1,5 +1,5 @@
 from django.db import models
-from account.models import Member
+from users.models import Member
 from django.urls import reverse
 
 

@@ -17,9 +17,9 @@ It runs every unit test, prints one row for each app, and saves the same table i
 | Test file | Tests | Test classes | What its tests check |
 |---|---|---|---|
 | `cccSite/Janitor/tests.py` | 10 | `ModerationDashboardTests`, `MemberManagementTests`, `PendingPostReviewTests`, `CommentModerationTests` | [what they check] |
-| `cccSite/account/test_sessions.py` | 10 | `SessionTests` | [what they check] |
-| `cccSite/account/test_slow_down_guessing.py` | 14 | `SlowDownGuessingTests`, `FormSpamTests`, `ClientIpTests` | [what they check] |
-| `cccSite/account/tests.py` | 77 | `UserReportViewTests`, `AccountViewsTest`, `GoogleIdentityLinkTests`, `SignupPasswordTest`, `PasswordChangeTest`, `LoginNextRedirectTests` and others | [what they check] |
+| `cccSite/users/test_sessions.py` | 10 | `SessionTests` | [what they check] |
+| `cccSite/users/test_slow_down_guessing.py` | 14 | `SlowDownGuessingTests`, `FormSpamTests`, `ClientIpTests` | [what they check] |
+| `cccSite/users/tests.py` | 77 | `UserReportViewTests`, `AccountViewsTest`, `GoogleIdentityLinkTests`, `SignupPasswordTest`, `PasswordChangeTest`, `LoginNextRedirectTests` and others | [what they check] |
 | `cccSite/boiler/tests.py` | 11 | `ExternalResourceParser`, `MessageModelTests`, `MessageFormTests`, `PrivacyNoticeTests` | [what they check] |
 | `cccSite/mapViewer/tests.py` | 42 | `ProductionFileServingTests`, `MapPostCreationTests`, `MapPostTagsTests`, `PostCommentTests`, `CommentAdminTests`, `GuestPostTests` and others | [what they check] |
 

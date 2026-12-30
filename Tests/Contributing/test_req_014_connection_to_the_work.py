@@ -23,7 +23,7 @@ class Req014ConnectionToTheWork(support.RequirementTest):
         super().setUp()
         self.member = support.make_member("Ada Lovelace")
         support.sign_in(self.client, self.member)
-        self.url = reverse("account:create_forum")
+        self.url = reverse("users:create_forum")
 
     def test_ac1_the_choice_is_required(self):
         """AC 1: a forum submitted without the choice is not saved."""
