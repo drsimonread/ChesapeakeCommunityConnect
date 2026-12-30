@@ -65,7 +65,6 @@ Testing stops if `development` does not start or its migrations fail. It starts 
 - The tests, in `Tests/`.
 - `Tests/Results/acceptance-summary.md`, written by `bash Tests/run-and-summarise.sh` (it is not committed; paste it into section 15).
 - The record of manual checks.
-- The QA lead's weekly reports.
 
 ## 10. Testing tasks and schedule
 
