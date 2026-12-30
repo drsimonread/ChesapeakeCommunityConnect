@@ -60,7 +60,7 @@ During the same iteration, the developers build the requirements made Ready in t
 4. The QA lead runs the acceptance tests against `development`, and moves a requirement's card to **Verified** when they pass.
 5. At the iteration review, the team demonstrates the Verified requirements to the client.
 
-The sizes are for planning and for the team's iteration report, where comparing them with what happened shows the team how well it judges its own work. They play no part in grading (section 9).
+The sizes are for planning and for the project lead's presentations, where comparing them with what happened shows the team how well it judges its own work. They play no part in grading (section 9).
 
 ### Handing work on
 
@@ -223,7 +223,7 @@ At each release (mid-semester and end of semester):
 | Mid-iteration | Requirements check-in with the client | 20 minutes | Agree the drafts for next iteration |
 | Last day | Review | 30 minutes | Demonstrate Verified requirements to the client |
 
-At the end of each iteration the team's report says plainly which of the iteration's goals were met and which were not ([template](../Reports/iteration-report-template.md) and [example](../Reports/iteration-report-example.md); the reports themselves are kept in [`Documentation/IterationReports`](../IterationReports/readme.md)). The instructor does not grade the team's overall progress (section 9), so there is nothing to gain by overstating it, and an honest report is what makes the next plan realistic.
+There is no written report from the team as a whole. In each progress presentation, and in the final one, the project lead says plainly which of the team's goals were met and which were not, and how good the team's sizing was: how the size given to each piece of work compared with what it took. The instructor does not grade the team's overall progress (section 9), so there is nothing to gain by overstating it, and an honest account is what makes the next plan realistic.
 
 A client's time varies, and a client is not always able to come to class. Clients will usually answer email, especially when there is a prototype that is visibly making progress. So the check-in and the review may be held by email: send the client what is to be agreed, with the working software to look at, and record the reply on the requirement's card. Showing progress is also how a team keeps its client's interest.
 
@@ -249,7 +249,7 @@ Your instructor supplies a template and a filled-in example of each of these doc
 
 Whether work was finished "on time", or within the size written on its issue, is never used in place of auditing how difficult the work actually was. A hard problem that overran may be the stronger contribution; an easy one finished early earns no credit for its punctuality. The sizes and the check-ins exist to help the team plan, not to grade it.
 
-The team's overall progress is not graded, which is what lets the iteration reports be honest about the goals that were missed.
+The team's overall progress is not graded, which is what lets the project lead be honest, in each presentation, about the goals that were missed.
 
 There is no team grade. Every part of the grade is each student's own. At a presentation each member of the team presents in turn, and is graded on their presentation skills, not on the progress they report: progress is assessed elsewhere, from the record above.
 

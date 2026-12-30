@@ -1,21 +1,18 @@
-# Reports: Templates and Examples
+# Bi-Weekly Reports: Templates and Examples
 
-At the end of every iteration, each member of the team writes a short "bi-weekly report" and hands it in through Blackboard, on the Monday the iteration ends, and the team together writes one "iteration report". This folder holds a template to copy for each kind of report, and a filled-in example of each.
+At the end of every iteration, each member of the team writes a short "bi-weekly report" and hands it in through Blackboard, on the Monday the iteration ends. This folder holds a template to copy for each kind of report, and a filled-in example of each.
 
 | Report | Who writes it | Template | Example |
 |---|---|---|---|
 | Bi-weekly report | Every student | [template](bi-weekly-report-student-template.md) | [example](bi-weekly-report-student-example.md) |
 | Project lead's bi-weekly report | The project lead | [template](bi-weekly-report-project-lead-template.md) | [example](bi-weekly-report-project-lead-example.md) |
 | QA lead's bi-weekly report | The QA lead | [template](bi-weekly-report-qa-lead-template.md) | [example](bi-weekly-report-qa-lead-example.md) |
-| Iteration report | The team | [template](iteration-report-template.md) | [example](iteration-report-example.md) |
 
-The examples all come from one invented project, "Shelfmark" (a town library's website for borrowing books), so that nothing in them can be copied into a real report; the people in them are invented too. The examples describe one iteration from four points of view, so reading them side by side shows what each report is for: the student's says what one person did; the project lead's says how the iteration is going and who needs help; the QA lead's says what the tests show; the iteration report says what the team as a whole achieved.
+The examples all come from one invented project, "Shelfmark" (a town library's website for borrowing books), so that nothing in them can be copied into a real report; the people in them are invented too. The three examples describe one iteration from three points of view, so reading them side by side shows what each report is for: the student's says what one person did; the project lead's says how the iteration is going and who needs help; the QA lead's says what the tests show.
 
-The iteration report is the exception to everything below: it names nobody, so it is committed, in [`Documentation/IterationReports`](../IterationReports/readme.md), which says how to write it.
+BEWARE: a filled-in report never goes into this repository. The repository is public, and a report names people and says how their work is going; the project lead's report says who has stalled. Think of the difference between a blank form on the counter, which anyone may pick up, and the form you have filled in, which goes in an envelope to one person. So you write your report on your laptop, outside the repository, as the steps below describe, and it reaches your instructor only through Blackboard.
 
-BEWARE: a filled-in bi-weekly report never goes into this repository. The repository is public, and a report names people and says how their work is going; the project lead's report says who has stalled. Think of the difference between a blank form on the counter, which anyone may pick up, and the form you have filled in, which goes in an envelope to one person. So you write your report on your laptop, outside the repository, as the steps below describe, and it reaches your instructor only through Blackboard.
-
-## Write and hand in your bi-weekly report
+## Write and hand in your report
 
 1. In a web browser on your laptop, open the template for your report from the table above.
 2. Click the **Download raw file** button (a downward arrow, above the top-right corner of the file's text). The template is saved in your laptop's **Downloads** folder.
