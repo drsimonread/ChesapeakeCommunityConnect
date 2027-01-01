@@ -1,0 +1,74 @@
+# Run every test whenever anything is pushed to development.
+#
+# An "action" is a job that GitHub runs for us on a computer of its own. This
+# one starts a clean Ubuntu machine, sets the project up on it with the same
+# setup.sh that you run on your VM, and then runs both sets of tests:
+#
+#   bash Tests/run-and-summarise.sh   the acceptance tests, by requirement
+#   bash Tests/run-unit-tests.sh      the unit tests, by app
+#
+# The two summary tables are shown on the run's page, under the Actions tab.
+# Whoever pushed is told by email if a test fails (your own GitHub settings,
+# under Notifications, then Actions, decide whether you are told).
+#
+# It does not deploy anything, and it uses no keys or passwords: the database
+# is made afresh on GitHub's machine each time and thrown away with it.
+
+name: Tests
+
+on:
+  push:
+    branches:
+      - development
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch replaces a run that is still going.
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Acceptance and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Fetch the code that was pushed
+        run: |
+          git init --quiet .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch --quiet --depth 1 origin "$GITHUB_SHA"
+          git checkout --quiet FETCH_HEAD
+          git log --oneline -1
+
+      - name: Remove the MySQL that GitHub's machine comes with
+        # The project uses MariaDB, which cannot be installed beside MySQL.
+        run: |
+          sudo systemctl stop mysql 2>/dev/null || true
+          sudo apt-get remove --purge --yes 'mysql-server*' 'mysql-client*' 'mysql-common' 2>/dev/null || true
+          sudo rm -rf /var/lib/mysql /etc/mysql
+
+      - name: Set the project up (bash setup.sh)
+        run: bash setup.sh
+
+      - name: Run the acceptance tests
+        run: bash Tests/run-and-summarise.sh
+
+      - name: Run the unit tests
+        # Run these even when an acceptance test failed, so that one run shows everything.
+        if: success() || failure()
+        run: bash Tests/run-unit-tests.sh
+
+      - name: Show the two summaries on the run's page
+        if: always()
+        run: |
+          for summary in Tests/Results/acceptance-summary.md Tests/Results/unit-summary.md; do
+              if [ -f "$summary" ]; then
+                  cat "$summary" >> "$GITHUB_STEP_SUMMARY"
+                  printf '\n' >> "$GITHUB_STEP_SUMMARY"
+              fi
+          done
