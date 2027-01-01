@@ -109,6 +109,13 @@ What happens next depends on the issue:
 1. In a web browser, open your team's repository ([CDSpecCollab](https://github.com/drsimonread/CDSpecCollab) or [ChesapeakeCommunityConnect](https://github.com/drsimonread/ChesapeakeCommunityConnect)).
 2. Switch the branch menu to **development**.
 3. Check that your change is there, and tell your team you have merged, so that they can pull it.
+4. Click the **Actions** tab, at the top of the repository's page.
+5. Click the newest run in the list, which carries the message of your last commit.
+6. Wait for it to finish (about two minutes), and check that it ends with a green tick.
+
+That run is GitHub checking your merge for you. Every push to `development` starts an "action": GitHub starts a clean computer of its own, sets the project up on it with `bash setup.sh`, and runs both sets of tests. The run's page shows the same two summary tables that you see on your VM. Notice that it is a second check, not a substitute for Step 6: by the time it runs, your change is already in `development`.
+
+BEWARE: a red cross means that a test failed on the clean machine. If it failed because of your change, it is yours to put right, today ("You break it, you fix it"). GitHub also emails whoever pushed, unless you have switched those emails off (your GitHub **Settings**, then **Notifications**, then **Actions**).
 
 ## Part 3: Keep your branch up to date
 
