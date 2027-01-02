@@ -120,7 +120,7 @@ You have finished onboarding when all of these are true:
 - you have taken an issue;
 - `check-my-progress.py` shows your commits, at least two of them pushed in each week.
 
-Nobody checks these off for you, and there is no deadline for the guides themselves. What your instructor does see is your record in the repository (guide 21), and what the first iteration asks of you is the skill quizzes and a first contribution.
+Nobody checks these off for you, and there is no deadline for the guides themselves. What your instructor does see is your record in the repository (guide 21), and what the first iteration asks of you is the skill quizzes and a first contribution. One of those quizzes is on these guides: guide 01, guide 14 and guides 16 to 21, the ones about how the team works.
 
 ## The development environment
 

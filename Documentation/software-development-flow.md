@@ -18,7 +18,7 @@ Both semesters are divided into two-week "iterations" (short, fixed periods of w
 | 11 to 12 | Iteration 6 | Iteration 6 (feature freeze at its end) |
 | 13 to 14 | Iteration 7, then the end-of-semester release | Iteration 7: stabilise, final release and handover to next year's teams |
 
-The first iteration has no separate deadline for the onboarding guides and no checklist. Instead, every student takes multiple-choice quizzes on the main skills the projects need: HTML, CSS, JavaScript, Python, Django and git. Setting up VS Code and the Google Cloud VM is assumed, not quizzed. The quizzes count towards the grade, and every student takes them in both semesters.
+The first iteration has no separate deadline for the onboarding guides and no checklist. Instead, every student takes multiple-choice quizzes on the main skills the projects need (HTML, CSS, JavaScript, Python, Django and git), and one more on how the team works, which is on the onboarding guides that are not about setting up (guide 01, guide 14 and guides 16 to 21). Setting up VS Code and the Google Cloud VM is assumed, not quizzed. The quizzes count towards the grade, and every student takes them in both semesters.
 
 Students write requirements from the start; there are no ready-made requirements to build first. They work from the specification already in the repository and from the guides and the worked example beside it, in `Documentation/Requirements`: the [requirements guidelines](Requirements/requirements-guidelines.md), the [SRS guide](Requirements/srs-guide.md) and the [SRS example](Requirements/srs-example-authentication.md). The instructor reviews each team's first requirements with them after the first iteration.
 
