@@ -101,6 +101,8 @@ BEWARE: a board belongs to a person or an organisation, not to a repository, so 
 
 The QA lead is the team's liaison with the client, so every answer from the client reaches the board through them.
 
+Notice that every card starts in Draft, including the cards for features that already exist. The specification your team has inherited was written from the earlier documents and the code, and no client has yet agreed it. In your first iteration the QA lead takes those requirements to the client and moves each card on as it is confirmed, so do not be surprised to find working features sitting in Draft.
+
 ### Move a card
 
 1. Find the requirement's card.
