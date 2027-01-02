@@ -21,7 +21,7 @@ Class time is the team's "core hours": the only time the whole team is in one ro
 | Middle | The requirements for the *next* iteration are agreed with the client |
 | Last day | Review: the working software is shown |
 
-Your first iteration is mostly these onboarding guides (if you are new to the project), learning the system you have inherited, and the skill quizzes (HTML, CSS, JavaScript, Python, Django and git; see the [training resources](reference-training-resources.md)).
+Your first iteration is mostly these onboarding guides (if you are new to the project), learning the system you have inherited, and the skill quizzes: six on HTML, CSS, JavaScript, Python, Django and git (see the [training resources](reference-training-resources.md)), and one on how the team works. That seventh quiz is on this guide, guide 14 and guides 16 to 21, so read them with care, whether or not you are new to the project.
 
 ## Roles
 
