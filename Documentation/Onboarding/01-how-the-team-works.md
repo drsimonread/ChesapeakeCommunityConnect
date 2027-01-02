@@ -112,7 +112,7 @@ BEWARE: `Documentation/faq.md` is a reference for the team, not a diary. "Looked
 
 ## What you write each iteration
 
-Each developer writes a short bi-weekly report, due on the Monday an iteration ends: what you did in the iteration, what you will do next and what is in your way. The leads write their own. You hand it in through Blackboard, where the assignment that collects it has a template for each kind of report, a filled-in example of each, and the steps for writing and handing in yours.
+Each developer writes a short bi-weekly report, due on the Monday an iteration ends: what you did in the iteration, what you will do next and what is in your way. The leads write their own. You hand it in through Blackboard, where the assignment that collects it has a template for each kind of report, a filled-in example of each, and the steps for writing and handing in yours. The templates and examples are Markdown files, and their tables are hard to read as plain text: open each one in VS Code and press **Ctrl+Shift+V** (on macOS, **Cmd+Shift+V**) to see it in the preview, with its headings and tables drawn. Nothing needs to be installed.
 
 BEWARE: a filled-in report never goes into the repository, which is public: a report names people and says how their work is going. Write yours on your laptop, and never commit it. The templates are kept on Blackboard, not here, for that reason.
 
