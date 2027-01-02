@@ -141,6 +141,8 @@ Each requirement has one card: an issue labelled `requirement`, whose title is t
 | Verified | Its acceptance tests pass on `development` | QA lead, when the client has seen it in a release and accepted it |
 | Accepted | The client has seen it working in a release, and said so | Nobody: it has arrived |
 
+Every card starts in Draft, including the cards for features that already exist: the specification each team inherits was written from the earlier documents and the code, and no client has yet agreed it. In its first iteration each team's QA lead takes those requirements to the client and moves each card on as it is confirmed.
+
 A requirement the client no longer wants is "withdrawn": its card is closed, and the requirement stays in the specification, in the section for withdrawn requirements, with the reason.
 
 ### Definition of Ready and Definition of Done
