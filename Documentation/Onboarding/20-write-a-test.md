@@ -12,7 +12,7 @@ The team keeps two kinds, and you ran both in guide 12.
 | How it looks at the site | From outside, as a user would: it visits a page, fills in a form, and looks at what comes back | From inside: it calls one function, method or form directly |
 | Written | Before the feature is built, from the acceptance criterion | With the code, by whoever writes the code |
 | Kept by | QA | The developers |
-| Where it lives | `Tests/`, one file for each requirement | Beside the code, in each app's `tests.py` or `tests` folder |
+| Where it lives | `Tests/`, one file for each requirement | Beside the code, in each app's `tests` folder, with one test file for each code file |
 
 Notice that an acceptance test knows nothing about how the code is written. That is what lets us write it before the code exists, and what keeps it true when a developer rewrites the code underneath.
 
@@ -130,7 +130,10 @@ A unit test checks one small piece of your own code, directly. Write one wheneve
 ### Step 1: Find where the app's unit tests live
 
 1. In the Explorer, open the project folder (`cccSite` or `cd_spec_viewer_web`), then the folder of the app you changed.
-2. Look for `tests.py`, or a folder called `tests`. Open it and read one test.
+2. Open its `tests` folder. Each file in it tests one of the app's code files: `test_forms.py` tests `forms.py`, and `test_views.py` tests `views.py`.
+3. Open the test file for the code you changed, and read one test. If there is no test file for that code yet, make one in the `tests` folder, named `test_` followed by the code file's name.
+
+BEWARE: Django starts every new app with a single file called `tests.py`. That file is a place to begin, not where our unit tests belong: one file soon holds hundreds of unrelated tests, nobody can find the ones for the code they changed, and two people adding to it at the same time collide. Some of our apps still have only a `tests.py`; issue #344 is to split each into a `tests` folder. An app cannot have both at once, so until that issue is done, add your test to the app's `tests.py`.
 
 ### Step 2: Write the test
 
