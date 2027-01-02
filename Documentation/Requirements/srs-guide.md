@@ -13,7 +13,9 @@ You need:
 
 ## Part 1: Set up your team's SRS
 
-Your team needs only one SRS, so only one person does this part, on an issue of its own. (Both of our projects already have one, `Documentation/Requirements/srs.md`; you need this part only when a project starts from nothing.)
+Do this part only if your project has no SRS yet. Look in the folder `Documentation/Requirements`: if it holds a file named `srs.md`, your team already has its SRS (both of our projects do), so skip this part and go to Part 2.
+
+A team needs only one SRS, so where there is none, only one person does this part, on an issue of its own.
 
 ### Step 1: Raise an issue
 
@@ -21,11 +23,14 @@ Your team needs only one SRS, so only one person does this part, on an issue of 
 2. Give it a title such as "Start the SRS from the template", and click **Submit new issue**.
 3. Note its number.
 
-### Step 2: Copy the template into the repository
+### Step 2: Copy the template into the repository, if there is no `srs.md`
 
 1. In VS Code, connected to your VM, make your branch for the issue from an up-to-date `development` ([guide 17](../Onboarding/17-a-typical-development-session.md), Part 2).
 2. In the Explorer, open the folder `Documentation/Requirements`.
-3. Copy `srs-template.md`, which is in that folder, and name the copy `srs.md`.
+3. Look for a file named `srs.md`. If there is one, stop here: close the issue you raised, with a comment saying that the SRS already exists, and go to Part 2.
+4. If there is none, copy `srs-template.md`, which is in that folder, and name the copy `srs.md`.
+
+BEWARE: never copy the template over an `srs.md` that exists. The copy would replace every requirement your team has written with an empty form.
 
 The SRS lives in the repository, beside the code, for a reason. Every change to a requirement then has an issue, a branch, an author and a date, recorded by git, which is exactly the history a specification needs; nobody has to email a Word document around and wonder which copy is the latest. That is also why the SRS has no revision history table: `git log Documentation/Requirements/srs.md` is the revision history.
 
