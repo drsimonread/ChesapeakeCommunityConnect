@@ -42,7 +42,7 @@ Hand this in through Blackboard on the Monday the iteration ends, and email a co
 
 ## Criteria that cannot be tested
 
-[Any acceptance criterion sent back to the requirements lead because no test could be written for it, and why.]
+[Any acceptance criterion you could write no test for, why, and what you have proposed to the client in its place.]
 
 ## Who is doing what in QA
 
@@ -54,4 +54,4 @@ Hand this in through Blackboard on the Monday the iteration ends, and email a co
 
 ## What I need
 
-[From the project lead, the requirements lead or the instructor. Write "Nothing" if nothing.]
+[From the project lead, the client or the instructor. Write "Nothing" if nothing.]

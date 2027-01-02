@@ -26,15 +26,14 @@ Notice that the first semester does not end the project: it ends a release. Ever
 
 ## 2. Roles
 
-Every student is a developer. On top of that, each team fills four roles. Roles are assigned for the whole semester, so that the team has continuity, and change at the end of it, so that over the two semesters of the course a student holds more than one.
+Every student is a developer. On top of that, each team has two leads. Roles are assigned for the whole semester, so that the team has continuity, and change at the end of it, so that over the two semesters of the course a student holds more than one.
 
 | Role | Responsibility |
 |---|---|
 | Client (the instructor, or the project's sponsor) | Says what the software is for; agrees requirements; accepts or rejects each release |
-| Requirements lead | Runs the requirements track: gathers the client's needs (through the QA lead, who is the team's liaison with the client), writes requirements, keeps the specification consistent |
-| QA lead | Is the team's liaison with the client: arranges the meetings, sends what is to be agreed, shows each release and collects the response, and approves issues on the client's behalf. Keeps the acceptance test plan. Turns each requirement's acceptance criteria into tests before it is built, and verifies it after. Finds work for the students working in QA. Writes a bi-weekly report on what the tests show |
+| QA lead | Is the team's liaison with the client: arranges the meetings, sends what is to be agreed, shows each release and collects the response, and approves issues on the client's behalf. Runs the requirements track: gathers the client's needs, writes requirements and keeps the specification consistent. Keeps the acceptance test plan. Turns each requirement's acceptance criteria into tests before it is built, with the developers' help, and verifies it after. Finds work for the students working in QA. Writes a bi-weekly report on what the tests show |
 | Project lead (who is also the development lead) | Runs the development track: leads the team in choosing which Ready requirements to build, and checks in with developers to see that their work is progressing. Reports every stall, any action taken on it and any change of plan to the instructor in a bi-weekly report. Keeps `development` working, prepares each release and its notes, and merges `development` into `main` to make it |
-| Developers (everyone) | Take issues, build on their own branches, merge into `development` under "You break it, you fix it." Keep the unit tests and the notes on them. Each writes a short bi-weekly report |
+| Developers (everyone) | Take issues, build on their own branches, merge into `development` under "You break it, you fix it." Keep the unit tests and the notes on them, and help the QA lead to write the acceptance tests. Each writes a short bi-weekly report |
 
 The project lead merges `development` into `main`, on their own initiative. They tell the QA lead, so that QA can ask the client for a response, and report the release to the instructor in their bi-weekly report, which nobody but the instructor sees.
 
@@ -42,12 +41,12 @@ The project lead merges `development` into `main`, on their own initiative. They
 
 ### The requirements track (one iteration ahead)
 
-During each iteration, the requirements lead and anyone not fully occupied with development prepare the requirements for the *next* iteration:
+During each iteration, the QA lead and anyone not fully occupied with development prepare the requirements for the *next* iteration:
 
 1. Meet the client (or read their feedback on the last demo) and record new needs as draft requirements.
 2. Write each one up with an identifier, a statement, a reason and acceptance criteria (section 4).
 3. Check it with the client until they agree it says what they mean.
-4. Hand it to the QA lead, who writes the acceptance tests.
+4. Write its acceptance tests (the QA lead, with the developers' help).
 5. Raise the GitHub issues that will build it, and move its card to **Ready** on the team's board (section 4).
 
 ### The development track (this iteration)
@@ -134,7 +133,7 @@ Each requirement has one card: an issue labelled `requirement`, whose title is t
 
 | Column | Meaning | Who moves the card on |
 |---|---|---|
-| Draft | Written down, not yet agreed | Requirements lead, after checking with the client |
+| Draft | Written down, not yet agreed | QA lead, after checking with the client |
 | Agreed | The client confirms it says what they mean | QA lead, once the acceptance tests exist |
 | Ready | Has acceptance criteria and tests, and issues to build it | The team, by choosing it at iteration planning |
 | In progress | Chosen for this iteration and being built | Its developers, when all its issues are merged into `development` |

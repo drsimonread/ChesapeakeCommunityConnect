@@ -50,7 +50,7 @@ M-012-1 (search speed with a full catalogue), done by Tim: passed, 1.2 seconds.
 
 ## Criteria that cannot be tested
 
-REQ-015, criterion 4: "the site is pleasant to use with a keyboard". Sent back to the requirements lead; "pleasant" cannot be checked. Suggested: "every control can be reached and used in a sensible order".
+REQ-015, criterion 4: "the site is pleasant to use with a keyboard". "Pleasant" cannot be checked. Proposed to the client in its place: "every control can be reached and used in a sensible order".
 
 ## Who is doing what in QA
 
@@ -62,7 +62,7 @@ REQ-015, criterion 4: "the site is pleasant to use with a keyboard". Sent back t
 
 ## What I need
 
-From the requirements lead: a decision on REQ-015, criterion 4, before Iteration 3 is planned.
+From the client: a decision on REQ-015, criterion 4, before Iteration 3 is planned.
 
 ---
 

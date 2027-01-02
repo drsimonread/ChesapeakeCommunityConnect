@@ -20,7 +20,7 @@ Hand this in through Blackboard on the Monday the iteration ends, and email a co
 
 ## What is in my way
 
-Criterion 3 of REQ-007 says a "reserved" book cannot be renewed, but reservations (REQ-009) are not built. The requirements lead has split it off as REQ-019, so it no longer holds REQ-007 up.
+Criterion 3 of REQ-007 says a "reserved" book cannot be renewed, but reservations (REQ-009) are not built. The QA lead has split it off as REQ-019, so it no longer holds REQ-007 up.
 
 ## Handovers
 

@@ -39,7 +39,7 @@ You need:
 | Says what the site does, shows, saves or refuses | An acceptance test (this part) |
 | Happens only in a browser (a click, a page's width, a drawn graph) | A browser test: see `Tests/readme.md` |
 | Needs a person's judgement ("the text is the client's") | A manual check: see `Tests/manual-checks.md` |
-| Cannot be sorted, because nobody could say when it is met ("the site shall be easy to use") | It is not a criterion yet; send it back to the requirements lead |
+| Cannot be sorted, because nobody could say when it is met ("the site shall be easy to use") | It is not a criterion yet; take it to the QA lead, who rewrites it and checks the new wording with the client |
 
 That last row matters. If you cannot write a check for a criterion, the fault is in the criterion, not in you.
 

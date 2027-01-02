@@ -35,7 +35,7 @@ None this iteration. The next is planned for the end of Iteration 3.
 
 - #47 moved from Linus to Edsger on Thursday, Feb. 4.
 - REQ-015 as a whole goes back to Ready for Iteration 3, as five issues, one for each page; the loans page was the only part started in this one, and it is not finished.
-- The requirements lead split REQ-007, so that criterion 3 (reserved books) waits for REQ-009 as REQ-019.
+- The QA lead split REQ-007, so that criterion 3 (reserved books) waits for REQ-009 as REQ-019.
 
 ## Handovers
 

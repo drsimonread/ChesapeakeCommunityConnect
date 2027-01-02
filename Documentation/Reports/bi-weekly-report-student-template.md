@@ -1,7 +1,7 @@
 # Bi-Weekly Report: [your name]
 
 **Team:** [project]
-**Role this semester:** [developer, requirements lead, QA lead or project lead]
+**Role this semester:** [developer, QA lead or project lead]
 **Iteration:** [number], [first day] to [last day]
 
 Hand this in through Blackboard on the Monday the iteration ends, and email a copy to your team's leads. Write it outside your team's repository and never commit it: the repository is public.
