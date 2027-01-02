@@ -108,7 +108,7 @@ The QA lead is the team's liaison with the client, so every answer from the clie
 3. Click the card's title to open it.
 4. Add a comment saying why it moved (for example "Agreed with the client at the check-in").
 
-A card moves one column at a time, and only forwards. If a requirement has to change after it is Built, do not drag its card back: write a new requirement that replaces it (the [software development flow](reference-software-development-flow.md), section 4, "Changing a requirement", says how).
+A card moves one column at a time, and only forwards. If a requirement has to change after it is Built, do not drag its card back: write a new requirement that replaces it (the [software development flow](../software-development-flow.md), section 4, "Changing a requirement", says how).
 
 ### Add a card for a new requirement
 

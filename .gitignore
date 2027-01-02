@@ -18,9 +18,6 @@ media/
 Tests/Results/
 
 # Filled-in bi-weekly reports are never committed: the repository is public, and a report names people.
-# This catches a report saved under its template's name anywhere in the repository. It cannot stop
-# somebody filling in a template in place, so write reports outside the repository
-# (Documentation/Reports/readme.md says how).
+# This catches a report saved under its template's name anywhere in the repository. Write reports
+# outside the repository: the templates, and the steps for handing a report in, are on Blackboard.
 *bi-weekly-report*
-!Documentation/Reports/bi-weekly-report-*-template.md
-!Documentation/Reports/bi-weekly-report-*-example.md

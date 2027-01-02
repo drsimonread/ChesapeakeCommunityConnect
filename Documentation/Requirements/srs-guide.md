@@ -9,7 +9,7 @@ Think of the SRS as the brief an architect agrees with a client before the build
 You need:
 
 - Your team repository cloned on your VM, and the routine for issues, branches and merging ([onboarding guides](../Onboarding/00-start-here.md) 13 to 18).
-- The course's [software development flow](../Onboarding/reference-software-development-flow.md), which explains the two tracks (requirements one iteration ahead of development) that this guide fits into.
+- The course's [software development flow](../software-development-flow.md), which explains the two tracks (requirements one iteration ahead of development) that this guide fits into.
 
 ## Part 1: Set up your team's SRS
 

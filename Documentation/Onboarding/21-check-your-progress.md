@@ -80,7 +80,7 @@ You cannot change a commit message once it is pushed, so a missing issue number 
 
 ## What to do next
 
-That is the end of the onboarding path. Check yourself against "When are you onboarded?" in [00 Start here](00-start-here.md), then read the [software development flow](reference-software-development-flow.md) in full: it will make more sense now than it would have on your first day.
+That is the end of the onboarding path. Check yourself against "When are you onboarded?" in [00 Start here](00-start-here.md), then read the [software development flow](../software-development-flow.md) in full: it will make more sense now than it would have on your first day.
 
 Run this script at the end of each iteration, and whenever you want to check that a session's work has arrived. From here on, the guides you will keep open are [17 A typical development session](17-a-typical-development-session.md), [18 Take your first issue](18-take-your-first-issue.md) and [19 Use the requirements board](19-use-the-requirements-board.md).
 

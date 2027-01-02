@@ -75,7 +75,7 @@ Simon says: when in doubt, leave it out of the specification and put it in your 
 You need:
 
 - Your team's specification, `Documentation/Requirements/srs.md`, and the guide to its format (the [SRS guide](srs-guide.md)).
-- The [software development flow](../Onboarding/reference-software-development-flow.md), which explains the two tracks: requirements are prepared one iteration ahead of the developers who build them.
+- The [software development flow](../software-development-flow.md), which explains the two tracks: requirements are prepared one iteration ahead of the developers who build them.
 - To know who holds each role this semester: the QA lead and the project lead.
 
 ## How the three activities fit an iteration
