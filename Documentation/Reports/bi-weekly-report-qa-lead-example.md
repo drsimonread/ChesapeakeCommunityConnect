@@ -6,6 +6,17 @@
 
 Hand this in through Blackboard on the Monday the iteration ends, and email a copy to your team's leads. Write it outside your team's repository and never commit it: the repository is public.
 
+## Requirements prepared for the next iteration
+
+| Requirement | Where it stands | Notes |
+|---|---|---|
+| REQ-009 Reserve a book that is on loan | Ready | Agreed on Monday, Feb. 1. Its tests are written, and #54 and #55 are raised to build it |
+| REQ-015 Every page works with the keyboard alone | Ready, with one criterion open | Goes back to Ready as five issues, one for each page. Criterion 4 cannot be tested as written (see "Criteria that cannot be tested") |
+| REQ-019 A reserved book cannot be renewed | Draft | Split from REQ-007, where it was criterion 3, because it waits for REQ-009. The client has not yet seen the new wording |
+| REQ-020 Tell a member when a reserved book comes back | Draft | Asked for by the client at the last review. Not yet checked with them |
+
+The client also asked whether members could pay fines on the site. It is not written as a requirement yet: I need to know whether the library takes payments online at all.
+
 ## Test results on `development`
 
 | Run | Result |

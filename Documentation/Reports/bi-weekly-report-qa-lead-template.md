@@ -6,6 +6,14 @@
 
 Hand this in through Blackboard on the Monday the iteration ends, and email a copy to your team's leads. Write it outside your team's repository and never commit it: the repository is public.
 
+## Requirements prepared for the next iteration
+
+| Requirement | Where it stands | Notes |
+|---|---|---|
+| REQ-[number] [title] | [Draft, Agreed or Ready] | [what the client said, what is still open, or the issues raised to build it] |
+
+[Anything the client asked for that is not yet written as a requirement, and any requirement you changed or split during the iteration, and why. Write "Nothing" if nothing.]
+
 ## Test results on `development`
 
 | Run | Result |
