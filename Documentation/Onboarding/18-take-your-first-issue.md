@@ -87,7 +87,7 @@ Then:
 Everybody gets stuck, and sometimes the right thing is to pass the work on: you are ill, another course has a deadline, or the problem needs somebody who knows a part of the code that you do not. Handing work on promptly is not a fault. Sitting on an issue you are not working on is the thing that hurts the team.
 
 1. Commit and push whatever you have, finished or not ([17 A typical development session](17-a-typical-development-session.md), Steps 10 and 11).
-2. On the issue, add a comment saying where the work stands: what is done, what is left, what you tried that did not work, and the name of your branch.
+2. On the issue, add a comment saying where the work stands: what is done, what is left, what you tried that did not work, and the name of your branch. The [issue handover note](../Issues/issue-handover-note-template.md) has the text to paste and fill in, and there is an [example](../Issues/issue-handover-note-example.md).
 3. Under **Assignees**, click the gear and untick your name.
 4. Tell your project lead.
 

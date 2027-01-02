@@ -193,6 +193,8 @@ Copilot is good at writing tests, and it is welcome here. Two cautions. First, r
 
 Finish onboarding by looking at the record of everything you have done so far: [21 Check your progress](21-check-your-progress.md).
 
+This guide is the short version. The fuller one, [writing and running tests for your requirements](../Testing/testing-guidelines.md), is in `Documentation/Testing`, with the [acceptance test plan](../Testing/acceptance-test-plan.md) and the [notes on the unit tests](../Testing/unit-tests.md). It adds browser tests, manual checks and what to do with a test an AI wrote.
+
 ## Sources
 
 - `Tests/readme.md` and `Tests/support.py`, in your repository

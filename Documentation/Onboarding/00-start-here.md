@@ -88,6 +88,21 @@ These are not steps on the path. Reach for them when you need them.
 | [Software development flow](reference-software-development-flow.md) | The full account of how the teams work, of which guide 01 is the short version |
 | [AI use statement](reference-ai-use-statement.md) | Whenever you hand in work for which AI is allowed and must be disclosed (the syllabus says which). Copy it, fill it in and submit it with the work |
 
+### The project's documents
+
+The guides get you started. The documents you work from, and add to, are kept apart from the guides, each kind in its own folder of `Documentation`.
+
+| Folder | What is in it | When you need it |
+|---|---|---|
+| [Requirements](../Requirements/) | The specification, [`srs.md`](../Requirements/srs.md); the guide to [finding, writing and checking requirements](../Requirements/requirements-guidelines.md); the [SRS guide](../Requirements/srs-guide.md) to the specification's format, with its [template](../Requirements/srs-template.md) and a [worked example](../Requirements/srs-example-authentication.md) | Whenever you read, write or change a requirement |
+| [Testing](../Testing/) | The [acceptance test plan](../Testing/acceptance-test-plan.md) and the [notes on the unit tests](../Testing/unit-tests.md); the guide to [writing and running tests](../Testing/testing-guidelines.md); a template and an example of the plan and of the notes | Whenever you write a test or read a result |
+| [Releases](../Releases/) | The notes for each release, with a [template](../Releases/release-notes-template.md) and an [example](../Releases/release-notes-example.md) | At each release (the project lead writes them) |
+| [Issues](../Issues/) | The issue handover note: [the text to paste](../Issues/issue-handover-note-template.md) and an [example](../Issues/issue-handover-note-example.md) | When you raise an issue, or pass one on |
+| [Reports](../Reports/) | A template and an example of each bi-weekly report. The reports you write are handed in through Blackboard and never committed here | At the end of each iteration |
+| [FAQ](../faq.md) | What the team has found out, so that nobody has to find it out twice | Before you ask, and after you learn |
+
+The results of the tests are not documents to keep: each run writes them fresh, to `Tests/Results` on your VM, and git ignores that folder.
+
 Start guide 02 as soon as you have read guide 01, even though nothing depends on it for a while: GitHub's student verification can take several days, and you can carry on with the other guides while you wait.
 
 Guides 02 to 16 are done once (or, for guides 15 and 16, until they feel familiar). Guide 17 is the one you will come back to every session, and guides 18 to 21 are the ones you will come back to every iteration.

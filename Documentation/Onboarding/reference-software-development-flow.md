@@ -20,7 +20,7 @@ Both semesters are divided into two-week "iterations" (short, fixed periods of w
 
 The first iteration has no separate deadline for the onboarding guides and no checklist. Instead, every student takes multiple-choice quizzes on the main skills the projects need: HTML, CSS, JavaScript, Python, Django and git. Setting up VS Code and the Google Cloud VM is assumed, not quizzed. The quizzes count towards the grade, and every student takes them in both semesters.
 
-Students write requirements from the start; there are no ready-made requirements to build first. They work from the specification already in the repository and from the guides, examples and analogies their instructor supplies. The instructor reviews each team's first requirements with them after the first iteration.
+Students write requirements from the start; there are no ready-made requirements to build first. They work from the specification already in the repository and from the guides and the worked example beside it, in `Documentation/Requirements`: the [requirements guidelines](../Requirements/requirements-guidelines.md), the [SRS guide](../Requirements/srs-guide.md) and the [SRS example](../Requirements/srs-example-authentication.md). The instructor reviews each team's first requirements with them after the first iteration.
 
 Notice that the first semester does not end the project: it ends a release. Everything the teams leave in the repository at the end of COSC 401 is what they pick up in COSC 402, so the end-of-semester release has to be in a state someone could work from in January.
 
@@ -244,7 +244,7 @@ Because everything goes through issues, branches and commits, each student's con
 - their own bi-weekly reports;
 - their role's duties for each iteration (planning notes, the project lead's and the QA lead's bi-weekly reports, release notes).
 
-Your instructor supplies a template and a filled-in example of each of these documents.
+A template and a filled-in example of each of these documents is in the folder it belongs to, under `Documentation` ("The project's documents" in [00 Start here](00-start-here.md) lists them).
 
 Whether work was finished "on time", or within the size written on its issue, is never used in place of auditing how difficult the work actually was. A hard problem that overran may be the stronger contribution; an easy one finished early earns no credit for its punctuality. The sizes and the check-ins exist to help the team plan, not to grade it.
 

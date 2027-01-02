@@ -151,6 +151,8 @@ BEWARE: an issue can have only one parent. Many of the issues raised from the re
 
 The board shows what has been asked for; the tests show whether it has been done. Write one of each kind: [20 Write a test](20-write-a-test.md).
 
+This guide covers the board. For the requirements themselves, the fuller documents are in `Documentation/Requirements`: [finding, writing and checking requirements with your client](../Requirements/requirements-guidelines.md), and the [SRS guide](../Requirements/srs-guide.md) to the format of the specification.
+
 ## Sources
 
 - [Quickstart for Projects (GitHub documentation)](https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/quickstart-for-projects)
