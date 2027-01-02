@@ -4,7 +4,7 @@
 
 Your onboarding issue (guide 10) was a rehearsal: you raised it, branched for it, committed, merged and closed it. This guide is the same journey with real work in it. Think of a relay race. The baton is the issue: at any moment exactly one runner is carrying it, everybody can see who, and it is passed on, never dropped.
 
-Everything in Parts 1, 2, 4 and 5 is done in a web browser, on GitHub. The full account of how the team plans its work is in the [software development flow](reference-software-development-flow.md).
+Everything in Parts 1, 2, 4 and 5 is done in a web browser, on GitHub. The full account of how the team plans its work is in the [software development flow](../software-development-flow.md).
 
 If anything does not go as this guide describes, look in **If something goes wrong** at the bottom of this page. **BEWARE:** marks a trap worth reading before you act; see [00 Start here](00-start-here.md) for what each marker means.
 
@@ -113,7 +113,7 @@ Your issue's requirement has a card on the board, and you have been reading the 
 
 ## Sources
 
-- [Software development flow](reference-software-development-flow.md), sections 2 and 3
+- [Software development flow](../software-development-flow.md), sections 2 and 3
 
 ---
 

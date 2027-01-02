@@ -2,7 +2,7 @@
 
 **Onboarding stage 1 of 7: Welcome.** When you finish this guide you will know the shape of the work you are joining: how the semester is divided, who does what, and how a piece of work travels from the client's wish to released software. There is nothing to install and nothing to type.
 
-This is the short version. The full one is the [software development flow](reference-software-development-flow.md), which you should read once you have finished onboarding and again whenever this guide leaves a question open.
+This is the short version. The full one is the [software development flow](../software-development-flow.md), which you should read once you have finished onboarding and again whenever this guide leaves a question open.
 
 ## The problem the routine solves
 
@@ -112,9 +112,9 @@ BEWARE: `Documentation/faq.md` is a reference for the team, not a diary. "Looked
 
 ## What you write each iteration
 
-Each developer writes a short bi-weekly report, due on the Monday an iteration ends: what you did in the iteration, what you will do next and what is in your way. The leads write their own. You hand it in through Blackboard. [`Documentation/Reports`](../Reports/readme.md) has a template to copy for each kind of report, a filled-in example of each, and the steps for writing and handing in yours.
+Each developer writes a short bi-weekly report, due on the Monday an iteration ends: what you did in the iteration, what you will do next and what is in your way. The leads write their own. You hand it in through Blackboard, where the assignment that collects it has a template for each kind of report, a filled-in example of each, and the steps for writing and handing in yours.
 
-BEWARE: a filled-in report never goes into the repository, which is public: a report names people and says how their work is going. Write yours on your laptop, as that page describes, and never commit it.
+BEWARE: a filled-in report never goes into the repository, which is public: a report names people and says how their work is going. Write yours on your laptop, and never commit it. The templates are kept on Blackboard, not here, for that reason.
 
 ## What to do next
 
