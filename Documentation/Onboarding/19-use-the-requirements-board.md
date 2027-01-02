@@ -91,7 +91,7 @@ BEWARE: a board belongs to a person or an organisation, not to a repository, so 
 
 | Column | What it means | Who moves the card on, and when |
 |---|---|---|
-| Draft | Written down, not yet agreed | The requirements lead, once the client has agreed it |
+| Draft | Written down, not yet agreed | The QA lead, once the client has agreed it |
 | Agreed | The client confirms it says what they mean | The QA lead, once its acceptance tests exist and its issues are raised |
 | Ready | Everything needed to build it is there | The team, by choosing it at iteration planning |
 | In progress | Chosen for this iteration and being built | Its developers, when all its issues are merged into `development` |

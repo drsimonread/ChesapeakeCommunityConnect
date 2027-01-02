@@ -25,14 +25,13 @@ Your first iteration is mostly these onboarding guides (if you are new to the pr
 
 ## Roles
 
-Every student is a developer. On top of that, each team has three leads, and the roles change hands during the year so that everyone writes requirements and everyone tests.
+Every student is a developer. On top of that, each team has two leads, and the roles change hands during the year so that everyone writes requirements and everyone tests.
 
 | Role | What they do |
 |---|---|
-| Requirements lead | Writes the requirements and keeps the specification consistent |
-| QA lead | Is the team's liaison with the client. Keeps the acceptance test plan, writes the acceptance tests before a requirement is built and checks it after |
+| QA lead | Is the team's liaison with the client. Writes the requirements and keeps the specification consistent. Keeps the acceptance test plan, writes the acceptance tests before a requirement is built (with the developers' help) and checks it after |
 | Project lead | Leads the development work: runs iteration planning, checks that work is progressing, keeps `development` working and makes each release |
-| Developer (everyone) | Takes issues, builds them on a branch, merges into `development`, and keeps the unit tests for their own code |
+| Developer (everyone) | Takes issues, builds them on a branch, merges into `development`, keeps the unit tests for their own code, and helps the QA lead to write the acceptance tests |
 
 "QA" is quality assurance: the people whose job is to find out whether the software does what was asked.
 
@@ -40,7 +39,7 @@ Every student is a developer. On top of that, each team has three leads, and the
 
 Here is the journey of one piece of work, and the guide that covers each step.
 
-1. The client wants something. The requirements lead writes it as a "requirement" in the specification (`Documentation/Requirements/srs.md`), with an identifier such as REQ-014 and numbered "acceptance criteria" that say how we shall know it works.
+1. The client wants something. The QA lead writes it as a "requirement" in the specification (`Documentation/Requirements/srs.md`), with an identifier such as REQ-014 and numbered "acceptance criteria" that say how we shall know it works.
 2. The requirement gets a card on the requirements board, in the Draft column (guide 19).
 3. The client agrees it, and the QA lead writes acceptance tests for it, which fail because nothing is built yet (guide 20).
 4. The work is divided into GitHub issues. Each issue names its requirement.
