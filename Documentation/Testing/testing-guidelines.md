@@ -23,7 +23,7 @@ Your repository has four kinds of check, and each has its own place.
 | Kind | What it checks | Where it lives | Who writes it |
 |---|---|---|---|
 | Requirement test | That the site does what one acceptance criterion says | `Tests/`, one file for each requirement | The QA lead, before the feature is built |
-| Unit test | That one piece of code (a function, a form) works | Inside the Django app, in `tests.py` or a `tests` directory | The developer, with the code |
+| Unit test | That one piece of code (a function, a form) works | Inside the Django app, in its `tests` folder, with one test file for each code file (`test_forms.py` tests `forms.py`) | The developer, with the code |
 | Browser test | What happens only in a browser: a click, a script, a page's width, a drawn graph | `Tests/Browser/` | The QA lead |
 | Manual check | What only a person can judge (whether text is the client's, whether a picture is suitable) | `Tests/manual-checks.md` | The QA lead |
 
@@ -150,7 +150,7 @@ This part is for the developer who builds the requirement.
 5. Repeat from step 2 until none fails.
 6. Run the tests without the switch. Each test you satisfied is now reported as an "unexpected success", and the run fails; that is the suite asking you to confirm.
 7. Delete the `@support.not_yet_built` line above each of those tests.
-8. Add unit tests, inside the app, for any code whose corners the requirement tests do not reach.
+8. Add unit tests, in the app's `tests` folder, for any code whose corners the requirement tests do not reach.
 9. Run the whole suite, and the app's own tests (`python manage.py test` in the project directory), before you merge.
 
 Simon says: never change a test to make it pass. If you think the test is wrong, or the requirement is, take it to the QA lead. A test that is bent to fit the code checks the code against itself, which is the scale weighing its own dial.
